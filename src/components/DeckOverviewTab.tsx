@@ -235,8 +235,16 @@ export const DeckOverviewTab: React.FC<DeckOverviewTabProps> = ({
 
       {/* Editable Deck Ratings */}
       <section className="rounded-xl border border-slate-800 bg-slatecard p-4">
-        <div className="mb-3 flex items-center justify-between">
-          <h4 className="text-sm font-semibold text-gold-400">Deck Ratings (Editable)</h4>
+        <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h4 className="text-sm font-semibold text-gold-400">Deck Ratings (Editable)</h4>
+            <p className="mt-0.5 text-[11px] text-slate-400">
+              Scored within {deck.format}
+              {deck.pendingUpgrades.length > 0
+                ? ' for the current list (before pending print-list buffs).'
+                : '.'}
+            </p>
+          </div>
           {meta.ratingsOverride && Object.keys(meta.ratingsOverride).length > 0 && (
             <button
               type="button"

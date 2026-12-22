@@ -16,10 +16,10 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
     ],
     "ratings": {
       "overall": 7,
-      "powerBracket": 3,
+      "powerBracket": 4,
       "consistency": 4,
       "interaction": 4,
-      "speed": 2,
+      "speed": 3,
       "resilience": 3,
       "complexity": 3
     },
@@ -191,9 +191,9 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       "overall": 6,
       "powerBracket": 3,
       "consistency": 3,
-      "interaction": 3,
+      "interaction": 2,
       "speed": 1,
-      "resilience": 5,
+      "resilience": 4,
       "complexity": 2
     },
     "bestCards": [
@@ -423,8 +423,8 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
     "ratings": {
       "overall": 8,
       "powerBracket": 4,
-      "consistency": 3,
-      "interaction": 3,
+      "consistency": 4,
+      "interaction": 4,
       "speed": 5,
       "resilience": 2,
       "complexity": 3
@@ -662,12 +662,12 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       "Fire Mass Polymorph or Synthetic Destiny off a wide Spirit board to drop every remaining threat at once."
     ],
     "ratings": {
-      "overall": 6,
-      "powerBracket": 3,
-      "consistency": 2,
-      "interaction": 4,
+      "overall": 7,
+      "powerBracket": 4,
+      "consistency": 3,
+      "interaction": 5,
       "speed": 3,
-      "resilience": 2,
+      "resilience": 3,
       "complexity": 4
     },
     "bestCards": [
@@ -833,12 +833,12 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       "Sweep combat with Insurrection, sacrificing any stolen threats with +1/+1 counters to keep the aftermath."
     ],
     "ratings": {
-      "overall": 7,
-      "powerBracket": 3,
+      "overall": 8,
+      "powerBracket": 4,
       "consistency": 4,
-      "interaction": 5,
+      "interaction": 4,
       "speed": 3,
-      "resilience": 4,
+      "resilience": 5,
       "complexity": 5
     },
     "bestCards": [
@@ -1092,7 +1092,7 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       "Flood the air with Tivash, Gloom Summoner Demon tokens backed by Alhammarret's Archive."
     ],
     "ratings": {
-      "overall": 6,
+      "overall": 5,
       "powerBracket": 3,
       "consistency": 3,
       "interaction": 3,
@@ -1307,12 +1307,12 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       "Finish with Cabal Coffers mana into a lethal Torment of Hailfire or Exsanguinate."
     ],
     "ratings": {
-      "overall": 6,
+      "overall": 5,
       "powerBracket": 3,
-      "consistency": 3,
+      "consistency": 2,
       "interaction": 4,
-      "speed": 3,
-      "resilience": 3,
+      "speed": 2,
+      "resilience": 2,
       "complexity": 4
     },
     "bestCards": [
@@ -1464,12 +1464,12 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       "Close grindy games with escaped Kroxa, Titan of Death's Hunger and creature-lands."
     ],
     "ratings": {
-      "overall": 7,
-      "powerBracket": 3,
+      "overall": 8,
+      "powerBracket": 4,
       "consistency": 4,
       "interaction": 5,
       "speed": 3,
-      "resilience": 3,
+      "resilience": 4,
       "complexity": 3
     },
     "bestCards": [
@@ -1580,10 +1580,10 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       "Chain card advantage and tempo through Mulldrifter, Peregrine Drake, Vampire Sovereign, and Dinrova Horror."
     ],
     "ratings": {
-      "overall": 6,
+      "overall": 7,
       "powerBracket": 3,
-      "consistency": 3,
-      "interaction": 3,
+      "consistency": 4,
+      "interaction": 4,
       "speed": 3,
       "resilience": 3,
       "complexity": 4
