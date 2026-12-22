@@ -3,16 +3,16 @@ import type { DeckPilotingGuide } from '../schema/deckSchema';
 export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
   "alela": {
     "deckId": "alela",
-    "summary": "Alela builds a wide evasive board by casting artifact and enchantment spells while she is on the battlefield, creating 1/1 blue Faerie tokens with flying. Recurring token engines, taxing draw effects, and stacked anthems develop that board into an aerial alpha strike supported by instant-speed protection.",
+    "summary": "Esper artifacts-and-enchantments tempo that turns cheap permanents into a wide flying Faerie board once Alela, Artful Provocateur hits the table. Stack taxing draw engines early, snowball tokens with anthems, and close in the air behind instant-speed protection.",
     "gamePlan": {
-      "early": "Use turns 1-3 for lands, Sol Ring, signets, and cheap setup such as Esper Sentinel, Mystic Remora, Bitterblossom, or Rhystic Study. These early artifact and enchantment casts do not create Faeries unless fast mana has already put Alela onto the battlefield; she normally enters on turn 4.",
-      "mid": "With Alela on the battlefield, cast cheap artifacts and enchantments to trigger her token production. Bitterblossom adds a Faerie during each of your upkeeps, Smothering Tithe creates Treasure when opponents draw without paying, and Anointed Procession doubles tokens created by your effects. Add anthems once a meaningful board exists.",
-      "late": "Turn a wide flying board into an alpha strike with stacked anthems or Akroma's Will. Cast Teferi's Protection during an opponent's turn so your permanents phase in before your untap step, then attack on your turn. Choose Farewell modes carefully because it exiles the selected card types, including your own permanents."
+      "early": "Lead with Esper lands, fast mana like Sol Ring and signets, and a cheap value engine such as Esper Sentinel, Mystic Remora, Bitterblossom, or Rhystic Study. Look to land Alela around turn 4 (or turn 2-3 with Sol Ring plus a signet).",
+      "mid": "Chain cheap artifacts and enchantments while Alela is out to flood the board with 1/1 flyers. Bitterblossom adds fresh bodies every upkeep, Smothering Tithe funds explosive multi-spell turns, and Anointed Procession doubles your output.",
+      "late": "Convert the swarm into a lethal air strike with Cathars' Crusade, Dictate of Heliod, Force of Virtue, or Akroma's Will. Hold Teferi's Protection for an opponent's turn so your board phases back in ready to swing, or reset uneven boards with selective Farewell modes."
     },
     "winConditions": [
-      "Overwhelm opponents with flying Faerie tokens enhanced by stacked anthems",
-      "Convert Smothering Tithe Treasure and repeated card draw into an overwhelming resource advantage",
-      "Alpha strike with Akroma's Will or stacked anthems after protecting the board with Teferi's Protection during an opponent's turn"
+      "Swarm the air with flying Faerie tokens backed by stacked anthems and Akroma's Will.",
+      "Pull far ahead on cards and mana with Rhystic Study, Mystic Remora, and Smothering Tithe.",
+      "Phase through a wipe on an opponent's turn with Teferi's Protection, untap, and swing for lethal."
     ],
     "ratings": {
       "overall": 7,
@@ -27,68 +27,66 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       {
         "cardName": "Alela, Artful Provocateur",
         "tier": "MVP",
-        "why": "While she is on the battlefield, your artifact and enchantment spells create flying Faerie tokens when cast, and she gives your other creatures with flying +1/+0."
+        "why": "Every artifact or enchantment you cast makes a 1/1 flying Faerie, and she buffs all your other flyers +1/+0."
       },
       {
         "cardName": "Rhystic Study",
         "tier": "Engine",
-        "why": "Draws cards whenever opponents cast spells unless they pay {1}, supplying resources while also functioning as an enchantment cast trigger for Alela."
+        "why": "The best draw engine in Esper. Opponents either slow down every turn or hand you fresh spells to trigger Alela."
       },
       {
         "cardName": "Bitterblossom",
         "tier": "Engine",
-        "why": "Creates a flying Faerie Rogue token during each of your upkeeps for 1 life, with no further spell casts needed."
+        "why": "Pumps out a flying Faerie every upkeep for 1 life, feeding anthems and Bident of Thassa draws even after a dry hand."
       },
       {
         "cardName": "Smothering Tithe",
         "tier": "Engine",
-        "why": "Creates Treasure whenever an opponent draws a card and does not pay {2}, funding later turns without triggering Alela when those Treasure tokens enter."
+        "why": "Snowballs Treasures as opponents draw so you can deploy Alela, dump your hand, and still hold countermagic."
       },
       {
         "cardName": "Cathars' Crusade",
         "tier": "Finisher",
-        "why": "Whenever a creature you control enters, puts a +1/+1 counter on every creature you control, rapidly turning repeated token creation into lethal power."
+        "why": "Puts a +1/+1 counter on your entire team every time a Faerie enters, turning small swarms into massive threats."
       },
       {
         "cardName": "Anointed Procession",
         "tier": "Engine",
-        "why": "Doubles tokens created by resolved Alela triggers, Bitterblossom, and your other token-producing effects."
+        "why": "Doubles every Faerie from Alela and Bitterblossom plus every Treasure from Smothering Tithe."
       },
       {
         "cardName": "Teferi's Protection",
         "tier": "Utility",
-        "why": "Protects your life total and phases out your permanents through an opponent's threatening turn; they phase in before your next untap step."
+        "why": "Saves your whole board through wipes or lethal attacks so you untap untouched for the swing back."
       }
     ],
     "mechanics": [
       {
-        "name": "Artifact and enchantment cast triggers",
-        "reminder": "While Alela is on the battlefield, each artifact or enchantment spell you cast creates a trigger that makes one 1/1 blue Faerie token with flying. Anointed Procession doubles that token creation.",
-        "gotcha": "Alela must be on the battlefield when the spell is cast. Removing her afterward does not counter the trigger, and countering the original spell does not stop it. Instants, sorceries, and artifact or enchantment tokens entering do not trigger her.",
+        "name": "Cast Triggers vs. Ongoing Token Makers",
+        "reminder": "Alela checks when you cast an artifact or enchantment, so killing her or countering the spell still leaves you the Faerie token.",
+        "gotcha": "Bitterblossom's upkeep trigger and Smothering Tithe's Treasures enter directly and do not re-trigger Alela after the initial cast.",
         "keyCards": [
           "Alela, Artful Provocateur",
           "Bitterblossom",
           "Smothering Tithe",
-          "Rhystic Study",
           "Anointed Procession"
         ]
       },
       {
-        "name": "Recurring tokens and anthem stacking",
-        "reminder": "Bitterblossom triggers during your upkeep, while Smothering Tithe reacts to opponents drawing cards. Track static anthem bonuses separately from the +1/+1 counters created by Cathars' Crusade.",
-        "gotcha": "Only casting Bitterblossom or Smothering Tithe triggers Alela; their later token production does not. Cathars' Crusade also puts counters on every creature you control whenever one creature enters, so older tokens can become much larger than newer ones.",
+        "name": "Anthem Math & Crusade Counters",
+        "reminder": "Keep static anthems (Intangible Virtue, Dictate of Heliod, Force of Virtue) separate from Cathars' Crusade counters.",
+        "gotcha": "Older tokens end up bigger than newly created ones under Cathars' Crusade, so track entry order in groups.",
         "keyCards": [
           "Cathars' Crusade",
           "Dictate of Heliod",
           "Force of Virtue",
-          "Intangible Virtue",
-          "Bitterblossom"
+          "Intangible Virtue"
         ]
       },
       {
-        "name": "Taxing draw engines",
-        "reminder": "Rhystic Study triggers on every opponent spell. Esper Sentinel triggers only on an opponent's first noncreature spell each turn, and its payment equals its current power. Mystic Remora triggers on opponents' noncreature spells unless they pay {4}.",
-        "gotcha": "Mystic Remora receives an age counter during each of your upkeeps and must be sacrificed unless you pay its cumulative upkeep cost for every age counter.",
+        "name": "Taxing Draw Engines",
+        "reminder": "Call out Rhystic Study on every opposing spell, Mystic Remora on noncreature spells, and Esper Sentinel on each opponent's first noncreature spell per turn.",
+        "gotcha": "Buffing Esper Sentinel's power raises its tax. Stop paying Mystic Remora's cumulative upkeep once it slows your own board down.",
         "keyCards": [
           "Rhystic Study",
           "Esper Sentinel",
@@ -97,9 +95,9 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         ]
       },
       {
-        "name": "Protection, phasing, and exile",
-        "reminder": "Use Teferi's Protection during an opponent's turn to preserve your board for your following turn. Farewell is a sorcery that exiles every permanent of each chosen type.",
-        "gotcha": "Phased-out creatures cannot attack, so do not cast Teferi's Protection immediately before your intended alpha strike. Indestructible does not protect permanents from Farewell's exile.",
+        "name": "Phasing & Exile Wipes",
+        "reminder": "Fire Teferi's Protection on an opponent's turn to dodge sweeps and phase back in before your untap step.",
+        "gotcha": "Farewell exiles through indestructible and hits your own artifacts and enchantments if you pick those modes.",
         "keyCards": [
           "Teferi's Protection",
           "Farewell",
@@ -109,12 +107,12 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       }
     ],
     "mulligan": {
-      "idealLands": "Three lands, or two lands with Sol Ring or a two-mana rock, with access to white, blue, and black by the time you want to cast Alela",
+      "idealLands": "3 lands covering {W}{U}{B}, or 2 lands with Sol Ring or a two-mana rock.",
       "keepCriteria": [
-        "A credible ramp or setup play during the first two turns",
-        "At least one cheap draw engine, token engine, or interactive spell",
-        "Enough colored sources to cast early white enchantments and eventually pay {1}{W}{U}{B} for Alela",
-        "At least one artifact or enchantment worth casting after Alela reaches the battlefield"
+        "Early ramp or a turn-1 tax piece (Sol Ring, Esper Sentinel, Mystic Remora).",
+        "At least one engine to keep cards or tokens flowing past turn 3.",
+        "Clean color access toward {1}{W}{U}{B} without awkward tapped sequencing.",
+        "Cheap artifacts or enchantments ready to fire off after Alela lands."
       ],
       "autoKeepCards": [
         "Sol Ring",
@@ -124,73 +122,70 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         "Mystical Tutor"
       ],
       "mulliganWarnings": [
-        "No ramp, no cheap engine, and no meaningful interaction",
-        "Six lands with no action before turn 4",
-        "Only expensive anthems with no way to develop a token board",
-        "Early artifacts and enchantments but insufficient mana to cast Alela in a reasonable timeframe"
+        "Slow hands with zero ramp and zero card draw.",
+        "6 lands and no plays before turn 4.",
+        "Top-heavy anthems with no token producers or cheap triggers."
       ],
-      "firstThreeTurns": "Turn 1: play a land and lead with Sol Ring, Esper Sentinel, or Mystic Remora; Sol Ring can also enable a two-mana rock. Turn 2: play a land and deploy Bitterblossom, a signet, or another cheap setup permanent. With Sol Ring, additional fast mana, and the right colors, Alela can enter as early as turn 2, after which your subsequent artifact and enchantment casts trigger her. Turn 3: otherwise continue setting up with Rhystic Study, Tocasia's Welcome, or ramp so that Alela can normally be cast on turn 4."
+      "firstThreeTurns": "Ideal opening: Turn 1 land into Sol Ring plus a two-mana rock (or Esper Sentinel / Mystic Remora). Turn 2 land into Bitterblossom, a signet, or Alela ahead of curve with fast mana. Turn 3 land into Rhystic Study or Tocasia's Welcome, setting up Alela on turn 4 with cheap triggers lined up."
     },
     "tutors": [
       {
         "tutorCard": "Demonic Tutor",
-        "canFind": "Any card, putting it into your hand before you shuffle",
+        "canFind": "Any card to hand",
         "topTargets": [
           {
             "cardName": "Rhystic Study",
-            "situation": "When you need sustained card advantage and have time to deploy an early engine"
+            "situation": "Early game when you want cards flowing for the rest of the match."
           },
           {
             "cardName": "Bitterblossom",
-            "situation": "When you want recurring token production during your upkeeps instead of relying only on spell casts"
+            "situation": "When you need a cheap, repeatable body source after a wipe."
           },
           {
             "cardName": "Cathars' Crusade",
-            "situation": "When repeated token creation can produce enough counters to close the game"
+            "situation": "Mid-to-late game when you are ready to turn new tokens into lethal power."
           }
         ]
       },
       {
         "tutorCard": "Mystical Tutor",
-        "canFind": "An instant or sorcery card, which you reveal and put on top of your library after shuffling",
+        "canFind": "Instant or sorcery to top of library",
         "topTargets": [
           {
             "cardName": "Teferi's Protection",
-            "situation": "When you expect a board wipe or other major threat before your next turn"
+            "situation": "When a board wipe or lethal combat is coming before your next turn."
           },
           {
             "cardName": "Fierce Guardianship",
-            "situation": "When your commander is on the battlefield and you want a free noncreature counterspell"
+            "situation": "Free protection for Alela once she is out."
           },
           {
             "cardName": "Dovin's Veto",
-            "situation": "When you need an uncounterable answer to a major noncreature spell"
+            "situation": "Uncounterable answer to a combo piece or opposing wipe."
           }
         ]
       }
     ],
     "turnReminders": [
-      "Alela triggers only when you cast an artifact or enchantment spell while she is already on the battlefield; removing her later does not counter that trigger",
-      "Faerie tokens created during your first main phase cannot attack that combat unless they gain haste",
-      "Announce Rhystic Study triggers for every opponent spell and Esper Sentinel only for each opponent's first noncreature spell each turn",
-      "Dictate of Heliod and Force of Virtue have flash; Force of Virtue's alternative cost is available only when it is not your turn and requires exiling a white card from your hand",
-      "Cast Teferi's Protection during an opponent's turn before your planned alpha strike, not immediately before your own combat",
-      "Farewell is a sorcery and exiles the chosen permanent types; indestructible does not prevent that exile"
+      "Call Rhystic Study, Mystic Remora, Esper Sentinel, and Smothering Tithe triggers every time.",
+      "Force of Virtue can be flashed in free on an opponent's turn by exiling a white card.",
+      "Keep Cathars' Crusade dice grouped by when batches of Faeries entered.",
+      "Save Teferi's Protection for an opponent's turn so your board phases back in before you untap."
     ],
-    "tablePoliticsNote": "Pitch yourself as a modest token deck, not an instant kill. Let opponents decide whether to pay Rhystic Study, Esper Sentinel, Mystic Remora, and Smothering Tithe taxes, track every trigger accurately, and save protection for the turn you can close the game."
+    "tablePoliticsNote": "Play low-profile while your taxes pile up cards and Treasures. Remind opponents they can pay the taxes at any time, then save your countermagic for the one turn you swing out to win."
   },
   "avacyn": {
     "deckId": "avacyn",
-    "summary": "Avacyn, Guardian Angel is a 5-mana mono-white commander who prevents damage from sources of a chosen color to another creature, or to a player or planeswalker with her more expensive ability. The deck combines damage prevention, attack restrictions, land-based card flow, equipment, and board wipes. Avacyn, Angel of Hope is the separate 8-mana card that supplies indestructible; she improves destroy-based wipes but does not stop sacrifice or exile.",
+    "summary": "Mono-white Angel pillowfort and damage-prevention control. Lock down ground attacks with Moat and Crawlspace, keep land drops flowing with Land Tax and Weathered Wayfarer, then finish in the air with equipped Angels and Avacyn, Angel of Hope.",
     "gamePlan": {
-      "early": "Use turns 1-3 for early creatures, Land Tax, Sensei's Divining Top, Sol Ring, Pearl Medallion, Wayfarer's Bauble, tutors, and cheap interaction. Build white sources and card flow without expecting Avacyn, Guardian Angel to be on the battlefield.",
-      "mid": "Develop Moat, Magus of the Moat, Crawlspace, Silent Arbiter, Smothering Tithe, and equipment. Cast Avacyn, Guardian Angel when you can pay {2}{W}{W}{W}, ideally with protection or sufficient mana to use her abilities, and tutor for the piece that addresses the current threat.",
-      "late": "Deploy Avacyn, Angel of Hope for flying, vigilance, and indestructible while giving your other permanents indestructible. Use destroy-based wipes selectively, recur threats with Emeria Shepherd or Emeria, the Sky Ruin, and win through evasive, equipped Angels."
+      "early": "Aim for turn-1 Land Tax, Esper Sentinel, Mother of Runes, Giver of Runes, or Sol Ring, followed by Pearl Medallion, Sensei's Divining Top, Wayfarer's Bauble, or Archaeomancer's Map to fix white pips and smooth draws toward five-plus mana.",
+      "mid": "Put up defensive walls (Moat, Magus of the Moat, Crawlspace, Silent Arbiter) and stick Smothering Tithe or Smuggler's Share. Land Avacyn, Guardian Angel once you have {2}{W}{W}{W} and mana to keep your best creatures or planeswalkers safe from red, green, or black damage.",
+      "late": "Close behind Avacyn, Angel of Hope making your board indestructible, pair her with destroy-based wipes like Wrath of God or Hour of Revelation, recur fallen Angels with Emeria, the Sky Ruin and Emeria Shepherd, and suit up a flyer with Blackblade Reforged or Commander's Plate."
     },
     "winConditions": [
-      "Win combat with flying Angels, led by Avacyn, Angel of Hope or supported by equipment such as Blackblade Reforged",
-      "Use Avacyn, Angel of Hope to make destroy-based board wipes one-sided while remembering that sacrifice and exile still work",
-      "Restrict ground attacks, prevent important damage, and out-resource opponents through repeated land drops, card draw, and recursion"
+      "Close in the air with equipped Angels once Moat or Silent Arbiter shuts down ground attacks.",
+      "Stick Avacyn, Angel of Hope and break symmetry with Wrath of God, Hour of Revelation, or Austere Command.",
+      "Out-grind the table on recursive Emeria, the Sky Ruin / Emeria Shepherd value and Smothering Tithe mana."
     ],
     "ratings": {
       "overall": 6,
@@ -205,44 +200,44 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       {
         "cardName": "Avacyn, Guardian Angel",
         "tier": "MVP",
-        "why": "For {1}{W}, she prevents all damage from sources of one chosen color that would be dealt to another target creature this turn. For {5}{W}{W}, she does so for a target player or planeswalker. She neither has nor grants indestructible."
+        "why": "Shields another creature for {1}{W}, or a player or planeswalker for {5}{W}{W}, against all damage from one color."
       },
       {
         "cardName": "Avacyn, Angel of Hope",
         "tier": "Finisher",
-        "why": "This 8-mana Angel has flying, vigilance, and indestructible and gives your other permanents indestructible. She enables one-sided destroy effects, but exile and forced sacrifices still remove permanents."
-      },
-      {
-        "cardName": "Teferi's Protection",
-        "tier": "Utility",
-        "why": "Until your next turn, your life total cannot change and you gain protection from everything, while all permanents you control phase out. You do not phase out, and Teferi's Protection exiles itself after its other effects."
+        "why": "Eight-mana flying closer that gives your whole board indestructible and turns destroy wipes one-sided."
       },
       {
         "cardName": "Moat",
         "tier": "Engine",
-        "why": "Creatures without flying cannot attack, while your flying Angels can continue attacking. Flying creatures and attack-limiting effects still need separate consideration."
+        "why": "Shuts down every ground attacker while letting your Angels swing freely overhead."
       },
       {
         "cardName": "Land Tax",
         "tier": "Engine",
-        "why": "At your upkeep, if an opponent controls more lands than you, it puts up to three basic land cards from your library into your hand. It provides consistent land drops not direct ramp onto the battlefield."
+        "why": "Guarantees every land drop and thins basics out of your deck whenever someone ramps ahead of you."
       },
       {
         "cardName": "Smothering Tithe",
         "tier": "Engine",
-        "why": "Whenever an opponent draws a card, that player may pay {2}; if they do not, you create a Treasure token. This can fund the deck's expensive Angels, equipment, and activated abilities."
+        "why": "Bridges the gap to your 7- and 8-mana Angels and fuels Avacyn's {5}{W}{W} activation."
+      },
+      {
+        "cardName": "Teferi's Protection",
+        "tier": "Utility",
+        "why": "Emergency reset button that saves your permanents and life total until your next turn."
       },
       {
         "cardName": "Enlightened Tutor",
         "tier": "Utility",
-        "why": "At instant speed, it finds an artifact or enchantment, reveals it, and puts it on top of your library not into your hand."
+        "why": "Instant-speed setup to grab Moat, Sensei's Divining Top, Lightning Greaves, or Smothering Tithe on end step."
       }
     ],
     "mechanics": [
       {
-        "name": "Damage prevention",
-        "reminder": "Avacyn, Guardian Angel prevents damage from a chosen color only to her ability's target. Prismatic Strands prevents all damage from sources of a chosen color. Comeuppance chooses no color and prevents damage to you and your planeswalkers from sources you do not control, with a reflexive damage effect for prevented damage.",
-        "gotcha": "Cast or activate prevention early enough for it to resolve before damage; damage already dealt is unaffected. Avacyn, Guardian Angel and Prismatic Strands cannot choose colorless, but Comeuppance can prevent colorless damage from sources you do not control. Prevention does not stop destruction, exile, or sacrifice.",
+        "name": "Damage Prevention Nuances",
+        "reminder": "Resolve prevention before damage is dealt. Prismatic Strands stops a whole color, while Comeuppance reflects damage aimed at you or your planeswalkers from any source including colorless.",
+        "gotcha": "Avacyn, Guardian Angel can only shield another creature (not herself) with {1}{W}, and neither she nor Prismatic Strands can name colorless.",
         "keyCards": [
           "Avacyn, Guardian Angel",
           "Prismatic Strands",
@@ -250,9 +245,9 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         ]
       },
       {
-        "name": "Pillowfort attack restriction",
-        "reminder": "Moat and Magus of the Moat stop every creature without flying from attacking. Silent Arbiter permits no more than one attacking creature and one blocking creature each combat. Crawlspace permits no more than two creatures to attack you each combat.",
-        "gotcha": "Flying bypasses Moat and Magus of the Moat, but being unblockable does not bypass any of these attack restrictions. Crawlspace does not limit attacks against your opponents, and Silent Arbiter also restricts your own attacks and blocks.",
+        "name": "Attack Locks & Bypass Rules",
+        "reminder": "Moat and Magus of the Moat stop non-flyers; Crawlspace caps attacks against you at two; Silent Arbiter caps combat to one attacker and one blocker for everyone.",
+        "gotcha": "Unblockable does not get around Moat, Arbiter, or Crawlspace. Flying beats Moat, and Silent Arbiter restricts your own Angels too.",
         "keyCards": [
           "Moat",
           "Magus of the Moat",
@@ -261,37 +256,37 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         ]
       },
       {
-        "name": "Land searching and card flow",
-        "reminder": "Land Tax and Endless Horizons provide lands to your hand over time. Weathered Wayfarer finds any land when an opponent controls more lands. Archaeomancer's Map first finds up to two basic Plains and can later put lands from your hand onto the battlefield under its stated condition. Burnished Hart sacrifices itself to put up to two basic lands onto the battlefield tapped.",
-        "gotcha": "Land Tax and Weathered Wayfarer do not directly ramp lands onto the battlefield. Emeria, the Sky Ruin requires seven or more Plains on the battlefield, not Plains held in hand. Scrying Sheets still taps for colorless, but all 28 Plains are non-snow and it is the only snow card in the deck, so do not rely on its snow-mana ability.",
-        "keyCards": [
-          "Land Tax",
-          "Endless Horizons",
-          "Weathered Wayfarer",
-          "Archaeomancer's Map",
-          "Scrying Sheets",
-          "Emeria, the Sky Ruin"
-        ]
-      },
-      {
-        "name": "Equipment protection",
-        "reminder": "Equip only as a sorcery and attach protection before expecting removal. Swiftfoot Boots grants hexproof against opponents' targeting. Lightning Greaves grants shroud, which also prevents your own spells and abilities from targeting the equipped creature. Commander's Plate gives Avacyn, Guardian Angel protection from black, blue, red, and green.",
-        "gotcha": "Summoning sickness does not prevent equipping or require reattachment. If an equipped creature leaves the battlefield, the equipment normally remains behind unattached. Protection, hexproof, and shroud do not make a creature indestructible or prevent its controller from sacrificing it.",
+        "name": "Protection, Shroud & Indestructible",
+        "reminder": "Commander's Plate gives Avacyn protection from black, blue, red, and green. Lightning Greaves grants shroud; Swiftfoot Boots and Champion's Helm grant hexproof.",
+        "gotcha": "Shroud blocks your own Mother of Runes, Giver of Runes, and Avacyn abilities. Indestructible beats Wrath of God, not Farewell, Promise of Loyalty, or Tragic Arrogance.",
         "keyCards": [
           "Lightning Greaves",
           "Swiftfoot Boots",
           "Champion's Helm",
           "Commander's Plate"
         ]
+      },
+      {
+        "name": "Emeria & Land-Flow Pieces",
+        "reminder": "Land Tax, Weathered Wayfarer, and Endless Horizons feed lands to hand; Archaeomancer's Map drops extra lands from hand when opponents stay ahead.",
+        "gotcha": "Emeria, the Sky Ruin checks for seven Plains on the battlefield at upkeep. Scrying Sheets taps for colorless here since all Plains are non-snow.",
+        "keyCards": [
+          "Land Tax",
+          "Endless Horizons",
+          "Weathered Wayfarer",
+          "Archaeomancer's Map",
+          "Emeria, the Sky Ruin",
+          "Scrying Sheets"
+        ]
       }
     ],
     "mulligan": {
-      "idealLands": "Two to four lands with enough white sources for early spells and eventual triple-white costs, plus an early ramp, draw, protection, tutor, or interaction spell",
+      "idealLands": "3-4 lands heavy on white pips, or 2 lands plus Sol Ring / Land Tax / Wayfarer's Bauble.",
       "keepCriteria": [
-        "At least two usable lands, or a credible early sequence involving Sol Ring or Wayfarer's Bauble",
-        "An early card-flow piece such as Land Tax, Esper Sentinel, or Sensei's Divining Top",
-        "Cheap interaction such as Swords to Plowshares, Path to Exile, or Blacksmith's Skill when you need an early answer",
-        "A realistic route to {2}{W}{W}{W} for Avacyn, Guardian Angel around turns 5-6"
+        "At least two white sources and a plan to reach triple white smoothly.",
+        "An early engine like Land Tax, Esper Sentinel, Mother of Runes, or Sensei's Divining Top.",
+        "One cheap answer (Swords to Plowshares, Path to Exile, Blacksmith's Skill) for aggressive tables.",
+        "Ramp or land flow to bridge into 5+ mana Angels."
       ],
       "autoKeepCards": [
         "Land Tax",
@@ -302,131 +297,128 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         "Swords to Plowshares"
       ],
       "mulliganWarnings": [
-        "Too many colorless utility lands can delay the three white mana required by Avacyn, Guardian Angel",
-        "One-land hands without a credible way to find or play additional lands",
-        "Multiple expensive Angels without lands, ramp, or early interaction",
-        "Expensive equipment and mana artifacts without early creatures, draw, or a plan for surviving the first turns"
+        "Colorless-heavy hands that stall on white pips.",
+        "Multiple 6-to-8-mana Angels with no ramp, Land Tax, or early blockers.",
+        "Equipment-only hands without creatures or card draw."
       ],
-      "firstThreeTurns": "Turn 1: play a land and cast Esper Sentinel, Land Tax, Mother of Runes, Giver of Runes, or Sol Ring. Turn 2: play a land and develop Pearl Medallion, Sensei's Divining Top, Wayfarer's Bauble, or another early piece; Enlightened Tutor is instant-speed, while Steelshaper's Gift must be cast as a sorcery. Turn 3: play a land and deploy Archaeomancer's Map, Crawlspace, or Thaumatic Compass, or hold up Swords to Plowshares or Path to Exile. Avacyn, Guardian Angel is not part of the expected turns 1-3 curve; plan for {2}{W}{W}{W} around turns 5-6 unless your actual acceleration allows otherwise."
+      "firstThreeTurns": "Ideal opening: Turn 1 Plains into Land Tax, Esper Sentinel, Mother of Runes, or Sol Ring. Turn 2 land into Pearl Medallion, Sensei's Divining Top, or Wayfarer's Bauble. Turn 3 land into Archaeomancer's Map, Crawlspace, or Thaumatic Compass, keeping Swords to Plowshares or Path to Exile ready. That sets up Avacyn, Guardian Angel cleanly on turn 4-5 with protection."
     },
     "tutors": [
       {
         "tutorCard": "Enlightened Tutor",
-        "canFind": "Non-land tutor (instant): search for an artifact or enchantment, reveal it, and put it on top of your library",
+        "canFind": "Artifact or enchantment to top of library",
         "topTargets": [
           {
-            "cardName": "Lightning Greaves",
-            "situation": "Draw and cast it, then equip at sorcery speed; remember that shroud also stops your own targeting"
+            "cardName": "Sensei's Divining Top",
+            "situation": "Early game to smooth out draws and pair with Land Tax shuffles."
           },
           {
-            "cardName": "Sensei's Divining Top",
-            "situation": "To arrange the top cards of your library and improve slow draws"
+            "cardName": "Lightning Greaves",
+            "situation": "To suit up your next Angel with haste and shroud."
           },
           {
             "cardName": "Smuggler's Share",
-            "situation": "To convert opponents' repeated card draw or multiple land drops into cards and Treasure"
+            "situation": "Against ramp-heavy or wheeling tables to keep pace on mana and cards."
           }
         ]
       },
       {
         "tutorCard": "Steelshaper's Gift",
-        "canFind": "Non-land tutor (sorcery): search for an Equipment card, reveal it, and put it into your hand",
+        "canFind": "Equipment card to hand",
         "topTargets": [
           {
-            "cardName": "Champion's Helm",
-            "situation": "To give a legendary equipped creature hexproof and +2/+2"
+            "cardName": "Commander's Plate",
+            "situation": "Gives Avacyn +3/+3 and protection from every non-white color."
           },
           {
-            "cardName": "Commander's Plate",
-            "situation": "To give Avacyn, Guardian Angel +3/+3 and protection from black, blue, red, and green"
+            "cardName": "Champion's Helm",
+            "situation": "Hexproof for a legendary Angel without shutting off your own Rune givers."
           },
           {
             "cardName": "Blackblade Reforged",
-            "situation": "To give an equipped creature +1/+1 for each land you control and build a large attacker"
+            "situation": "Turns a big mono-white land count into a fast commander-damage clock."
           }
         ]
       },
       {
         "tutorCard": "Weathered Wayfarer",
-        "canFind": "Land searcher: any land card to your hand, but only when an opponent controls more lands than you",
+        "canFind": "Any land card to hand (if an opponent has more lands)",
         "topTargets": [
           {
-            "cardName": "Plains",
-            "situation": "To secure a white-producing land drop; searching for it does not trigger Land Tax"
+            "cardName": "Emeria, the Sky Ruin",
+            "situation": "Mid-game recursion engine once you are climbing toward seven Plains."
           },
           {
             "cardName": "Maze of Ith",
-            "situation": "To untap an attacking creature and prevent combat damage to and from that creature"
+            "situation": "Stops a single huge commander or voltron attacker every combat."
           },
           {
-            "cardName": "Emeria, the Sky Ruin",
-            "situation": "To prepare for creature recursion once you will control seven or more Plains at your upkeep"
-          }
-        ]
-      },
-      {
-        "tutorCard": "Burnished Hart",
-        "canFind": "Land searcher: pay {3} and sacrifice Burnished Hart to put up to two basic lands onto the battlefield tapped",
-        "topTargets": [
-          {
             "cardName": "Plains",
-            "situation": "Find up to two copies to increase future land count; casting and activating Burnished Hart costs six mana in total"
+            "situation": "Keep white pips flowing when you miss natural land drops."
           }
         ]
       },
       {
         "tutorCard": "Land Tax",
-        "canFind": "Land searcher: at your upkeep, up to three basic land cards to your hand if an opponent controls more lands than you",
+        "canFind": "Up to 3 basic lands to hand at upkeep",
         "topTargets": [
           {
             "cardName": "Plains",
-            "situation": "Maintain future land drops and work toward seven Plains on the battlefield for Emeria, the Sky Ruin; Land Tax does not put them onto the battlefield"
+            "situation": "Guarantees every land drop and fuels Emeria, the Sky Ruin."
           }
         ]
       },
       {
         "tutorCard": "Endless Horizons",
-        "canFind": "Land searcher: exile any number of Plains cards when it enters, then put one exiled card into your hand at each of your upkeeps",
+        "canFind": "Plains cards exiled; 1 back to hand each upkeep",
         "topTargets": [
           {
             "cardName": "Plains",
-            "situation": "Store long-term land-drop card flow not immediate mana ramp"
+            "situation": "Banks future land drops while thinning basics off the top of your deck."
           }
         ]
       },
       {
         "tutorCard": "Archaeomancer's Map",
-        "canFind": "Land searcher: up to two basic Plains to your hand on entry, with a later triggered ability that can put a land from your hand onto the battlefield",
+        "canFind": "Up to 2 basic Plains to hand on ETB",
         "topTargets": [
           {
             "cardName": "Plains",
-            "situation": "Stock your hand for land drops and for the triggered ability when an opponent's land enters while that player controls more lands than you"
+            "situation": "Feeds its landfall-catchup ability whenever opponents ramp ahead."
+          }
+        ]
+      },
+      {
+        "tutorCard": "Burnished Hart",
+        "canFind": "Up to 2 basic lands to battlefield tapped",
+        "topTargets": [
+          {
+            "cardName": "Plains",
+            "situation": "Six total mana to jump two Plains toward Avacyn, Angel of Hope and Emeria."
           }
         ]
       }
     ],
     "turnReminders": [
-      "Cast or activate damage prevention and let it resolve before damage; Avacyn, Guardian Angel cannot target herself with her creature ability",
-      "Mother of Runes and Giver of Runes must be untapped and able to tap; Giver of Runes targets another creature and can choose colorless, while Mother of Runes cannot",
-      "Equip only as a sorcery, and account for Lightning Greaves stopping your own Mother of Runes or Giver of Runes from targeting the equipped creature",
-      "Avacyn, Angel of Hope protects against destruction but not Promise of Loyalty, Tragic Arrogance, or exile effects",
-      "Comeuppance protects only you and planeswalkers you control from sources you do not control; it does not use a chosen color and cannot shield another player",
-      "Teferi's Protection phases out your permanents, not you; your life total cannot change and you gain protection from everything"
+      "Giver of Runes can name colorless; Mother of Runes cannot.",
+      "Remember Lightning Greaves shroud blocks your own Mother of Runes and Avacyn abilities.",
+      "Check upkeep count for Emeria, the Sky Ruin and Land Tax before drawing.",
+      "Call out Smothering Tithe and Smuggler's Share triggers every turn."
     ],
-    "tablePoliticsNote": "Avacyn, Guardian Angel can use her {5}{W}{W} ability to protect another willing player or a planeswalker, and Prismatic Strands can reduce damage across the table from a problematic color. Comeuppance cannot protect other players. Present Moat and the other attack restrictions as defenses against the current aggressor, while acknowledging that flying threats and Silent Arbiter's global restrictions still affect political outcomes."
+    "tablePoliticsNote": "Offer Avacyn's {5}{W}{W} shield or Prismatic Strands as table saves to stop whoever is ahead, keeping attention off your slow march toward Avacyn, Angel of Hope. Comeuppance only covers you and your planeswalkers."
   },
   "kaalia": {
     "deckId": "kaalia",
-    "summary": "Legality first: Mana Crypt, Jeweled Lotus, and Dockside Extortionist are banned in Commander as of September 2024 and must be removed before this is a legal Commander deck. Kaalia of the Vast is a four-mana attack-trigger deck. When she is declared attacking an opponent and her trigger resolves, you may put an Angel, Demon, or Dragon creature card from your hand onto the battlefield tapped and attacking that opponent. ETB abilities happen, but ordinary attack triggers of the dropped creature do not.",
+    "summary": "High-speed Mardu ambush deck built around dropping huge Angels, Demons, and Dragons straight from hand tapped and attacking whenever Kaalia of the Vast swings. Ramp into haste boots early, cheat out your deadliest threat before blockers, and back it up with tutors and Sneak Attack.",
     "gamePlan": {
-      "early": "Use legal fast mana and two-mana ramp to cast Kaalia of the Vast from the command zone on turn 3 with a specific Sol Ring and zero-equip start, or more commonly on turn 4. Keep a qualifying creature in hand and look first for Lightning Greaves, Swiftfoot Boots, or Mother of Runes for haste and protection.",
-      "mid": "Resolve Kaalia's attack trigger before blockers and choose the creature whose ETB, unblocked, combat-damage, or continuing battlefield effect best fits the situation. Use Isshin, Two Heavens as One or Strionic Resonator for additional Kaalia triggers. Declare Aurelia, the Warleader or Scourge of the Throne as an attacker when seeking an extra combat; dropping either with Kaalia does not trigger its attack ability.",
-      "late": "Use the full tutor suite to find a cheat target, protection, or Sneak Attack as a backup outlet. Convert life loss into cards with Vilis, Broker of Blood, generate Treasures through combat damage with Ancient Copper Dragon, and preserve enough resources to rebuild after removal or a wipe."
+      "early": "Look for Mardu colors, two-mana ramp or Sol Ring, haste/protection (Lightning Greaves, Swiftfoot Boots, Mother of Runes), and one bomb Angel, Demon, or Dragon. Dream curve puts Kaalia out swinging on turn 3 behind Greaves; normal curve swings on turn 4.",
+      "mid": "Chain Kaalia attack triggers before blockers are declared. Pick creatures with killer ETB, combat-damage, or static payoffs (Rune-Scarred Demon, Burning-Rune Demon, Master of Cruelties, Ancient Copper Dragon, Gisela, Vilis). Multiply triggers with Isshin or Strionic Resonator.",
+      "late": "Use tutors and Vilis card draw to refill, pivot to Sneak Attack if Kaalia gets taxed out, and finish cleanly with extra combats from a hard-cast Aurelia or Scourge of the Throne."
     },
     "winConditions": [
-      "Put Master of Cruelties onto the battlefield attacking with Kaalia of the Vast and leave it unblocked to set that player's life total to 1; an unblocked Kaalia or another damage source must then finish the player because Master of Cruelties assigns no combat damage.",
-      "Declare Aurelia, the Warleader as an attacker for an extra combat, or declare Scourge of the Throne against a player with the most or tied for the most life while satisfying its condition. Their first-attack-each-turn limits still apply.",
-      "Accumulate overwhelming advantage through repeated Kaalia attacks, Ancient Copper Dragon Treasure generation, and Vilis, Broker of Blood card draw whenever you lose life."
+      "Drop Master of Cruelties with an unblocked Kaalia to knock a player to 1 and finish them with Kaalia's damage.",
+      "Snowball combat with Gisela, Blade of Goldnight, Ancient Copper Dragon, and Isshin / Strionic Resonator.",
+      "Close with extra combats once Aurelia, the Warleader or Scourge of the Throne is declared as an attacker."
     ],
     "ratings": {
       "overall": 8,
@@ -441,92 +433,91 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       {
         "cardName": "Kaalia of the Vast",
         "tier": "MVP",
-        "why": "Her declare-attackers trigger puts a qualifying creature from hand onto the battlefield tapped and attacking without paying its mana cost. Combat damage is not required for this trigger."
+        "why": "Every time she swings at an opponent, you drop an Angel, Demon, or Dragon from hand tapped and attacking for free."
       },
       {
         "cardName": "Master of Cruelties",
         "tier": "Finisher",
-        "why": "If it attacks a player and is not blocked, that player's life total becomes 1 and it assigns no combat damage that combat. Its attack-alone restriction does not prohibit Kaalia from putting it onto the battlefield attacking alongside her."
+        "why": "Unblocked beside Kaalia, it drops that opponent to 1 life so Kaalia's combat damage finishes them on the spot."
       },
       {
         "cardName": "Gisela, Blade of Goldnight",
         "tier": "Finisher",
-        "why": "She doubles damage dealt to opponents and permanents they control, while preventing half the damage dealt to you and permanents you control, rounded up."
+        "why": "Doubles all damage dealt to opponents and halves (rounded up) everything coming back at you."
       },
       {
         "cardName": "Ancient Copper Dragon",
         "tier": "Finisher",
-        "why": "When it deals combat damage to a player, it creates Treasure tokens equal to a d20 roll. This is a combat-damage trigger, not an ETB or attack trigger."
+        "why": "Rolls a d20 worth of Treasures on combat damage, funding your whole hand or Sneak Attack turns."
       },
       {
         "cardName": "Vilis, Broker of Blood",
         "tier": "Engine",
-        "why": "Whenever you lose life, Vilis draws that many cards. His activated ability also converts black mana and life into both a -1/-1 effect and card draw."
+        "why": "Turns every life loss into fresh cards and doubles as removal plus draw for {B} and 2 life."
       },
       {
         "cardName": "Serra's Emissary",
         "tier": "Utility",
-        "why": "As it enters, choose a card type. You and creatures you control have protection from that type, which can stop targeting, damage, and blocking as applicable but does not stop untargeted wipes or exile."
+        "why": "Name creatures to make your board unblockable and damage-proof in combat, or instants/sorceries to dodge targeted removal."
       },
       {
         "cardName": "Sneak Attack",
         "tier": "Engine",
-        "why": "For {R}, it puts any creature card from hand onto the battlefield with haste, then sacrifices that creature at the beginning of the next end step. ETB abilities still trigger."
+        "why": "Backup {R} cheat engine when Kaalia gets answered, putting any creature down with haste until end step."
       }
     ],
     "mechanics": [
       {
-        "name": "Attack-trigger cheat",
-        "reminder": "Declare Kaalia of the Vast attacking an opponent. Her trigger goes on the stack during the declare-attackers step and resolves before blockers are declared. On resolution, choose an Angel, Demon, or Dragon creature card from hand and put it onto the battlefield tapped and attacking that same opponent. ETB abilities trigger, but abilities that require the creature to be declared as an attacker do not.",
-        "gotcha": "Haste is unnecessary for the dropped creature to attack in that combat, though you will want it on later turns. Lightning Greaves grants shroud, preventing Mother of Runes from targeting equipped Kaalia; Swiftfoot Boots grants hexproof and does not prevent your own targeting. Master of Cruelties is a special case whose attacks-and-isn't-blocked ability is checked around the declare-blockers step and works when dropped by Kaalia.",
+        "name": "ETB vs. Attack Triggers",
+        "reminder": "Kaalia's trigger resolves during declare-attackers before blockers. Creatures dropped in trigger their ETB abilities and Master of Cruelties still works.",
+        "gotcha": "Creatures cheated onto the field attacking miss 'whenever this creature attacks' triggers, so Aurelia, Scourge of the Throne, and Varragoth's Boast only fire when declared on a later combat.",
         "keyCards": [
           "Kaalia of the Vast",
+          "Aurelia, the Warleader",
+          "Scourge of the Throne",
+          "Master of Cruelties"
+        ]
+      },
+      {
+        "name": "Trigger Multipliers & Master of Cruelties",
+        "reminder": "Isshin gives an extra Kaalia trigger automatically, while Strionic Resonator copies one for {2}. You can also copy a declared Aurelia or Scourge trigger for extra combats.",
+        "gotcha": "Master of Cruelties deals zero combat damage itself; keep another source like unblocked Kaalia to deal the final 1 point.",
+        "keyCards": [
+          "Isshin, Two Heavens as One",
+          "Strionic Resonator",
+          "Aurelia, the Warleader",
+          "Scourge of the Throne"
+        ]
+      },
+      {
+        "name": "Shroud vs. Hexproof on Kaalia",
+        "reminder": "Lightning Greaves equips for {0} and grants haste immediately; Swiftfoot Boots keeps Kaalia targetable by your own protection.",
+        "gotcha": "Greaves gives shroud, so Mother of Runes cannot target Kaalia while she is wearing them.",
+        "keyCards": [
           "Lightning Greaves",
           "Swiftfoot Boots",
           "Mother of Runes"
         ]
       },
       {
-        "name": "Extra combat steps",
-        "reminder": "Aurelia, the Warleader untaps all creatures you control, while Scourge of the Throne untaps all attacking creatures and requires its highest-life condition. Each triggers only the first time that creature attacks each turn. Isshin, Two Heavens as One causes qualifying attack abilities to trigger an additional time; Strionic Resonator copies a triggered ability.",
-        "gotcha": "Aurelia or Scourge put onto the battlefield attacking by Kaalia was never declared as an attacker, so its attack ability does not trigger and that entrance creates no extra combat. Declare it as an attacker in a later combat or have it already on the battlefield for the initial attack.",
-        "keyCards": [
-          "Aurelia, the Warleader",
-          "Scourge of the Throne",
-          "Isshin, Two Heavens as One",
-          "Strionic Resonator"
-        ]
-      },
-      {
-        "name": "Tutors and combat timing",
-        "reminder": "Razaketh, the Foulblooded requires paying 2 life and sacrificing another creature to search a card into hand. Varragoth, Bloodsky Sire has no sacrifice ability; its Boast costs {1}{B}, requires Varragoth to have attacked that turn, works only once each turn, and puts the searched card on top of the target player's library.",
-        "gotcha": "A Varragoth dropped by Kaalia did not attack and cannot Boast that turn. Rune-Scarred Demon and Burning-Rune Demon are ETB tutors and do trigger when cheated onto the battlefield. Vilis, Broker of Blood is a card-draw engine, not a tutor.",
+        "name": "Tutor & Wipe Timing",
+        "reminder": "Razaketh pays 2 life and sacrifices another creature to tutor straight to hand; Rune-Scarred and Burning-Rune trigger on ETB when cheated in.",
+        "gotcha": "Avacyn and Flawless Maneuver stop Damnation and lethal damage, not Farewell's exile. Keep Sneak Attack in reserve against wipe-heavy tables.",
         "keyCards": [
           "Razaketh, the Foulblooded",
-          "Varragoth, Bloodsky Sire",
           "Rune-Scarred Demon",
-          "Burning-Rune Demon"
-        ]
-      },
-      {
-        "name": "Board wipe recovery",
-        "reminder": "Avacyn, Angel of Hope and Flawless Maneuver provide indestructible against appropriate destruction and lethal-damage effects. Avacyn affects other permanents you control; Flawless Maneuver affects only creatures you control. Farewell exiles its selected card types and ignores indestructible.",
-        "gotcha": "No timing allows Avacyn or Flawless Maneuver to protect against Farewell. After a wipe, holding a cheat target helps only if Kaalia of the Vast, Sneak Attack, or another way to deploy that target remains available.",
-        "keyCards": [
-          "Damnation",
-          "Farewell",
-          "Avacyn, Angel of Hope",
-          "Flawless Maneuver"
+          "Burning-Rune Demon",
+          "Farewell"
         ]
       }
     ],
     "mulligan": {
-      "idealLands": "Three lands that together can produce {R}, {W}, and {B}, plus Sol Ring and Lightning Greaves for a legal turn-three Kaalia attack; otherwise focus on colored mana and ramp for a turn-four attack.",
+      "idealLands": "3 lands making {R}{W}{B}, plus a ramp rock or Lightning Greaves.",
       "keepCriteria": [
-        "Enough colored sources and legal ramp to cast Kaalia of the Vast from the command zone by turn 3 or 4",
-        "At least one Angel, Demon, or Dragon creature card suitable for Kaalia's trigger",
-        "Haste or protection that can realistically be deployed before attacking",
-        "A draw or tutoring plan if the opening hand lacks a suitable cheat target"
+        "Fast access to {1}{R}{W}{B} by turn 3 or 4.",
+        "At least one Angel, Demon, or Dragon worth cheating in.",
+        "Haste or protection so Kaalia gets to swing at least once.",
+        "A tutor or card-draw bomb if your hand is light on threats."
       ],
       "autoKeepCards": [
         "Sol Ring",
@@ -536,142 +527,139 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         "Enlightened Tutor"
       ],
       "mulliganWarnings": [
-        "Mana Crypt, Jeweled Lotus, and Dockside Extortionist are banned in Commander and cannot be part of a legal keep or ramp plan",
-        "Kaalia of the Vast needs no slot in the opening hand because she begins in the command zone",
-        "Multiple seven- and eight-mana creatures without a cheat target plan or sufficient ramp",
-        "Sneak Attack is not an automatic keep by itself because it costs four mana and needs a worthwhile creature in hand",
-        "Haste or protection without the colored mana needed to cast Kaalia of the Vast"
+        "All 7- and 8-drop bombs with no colored mana or ramp.",
+        "Swap out the flagged banned fast mana (see banner above) before official Commander nights.",
+        "Haste boots with no way to fix {R}{W}{B} early."
       ],
-      "firstThreeTurns": "Turn 1: play Command Tower and cast Sol Ring. Turn 2: play Badlands and spend Sol Ring's two colorless mana to cast Lightning Greaves. Turn 3: play Scrubland; tap Command Tower, Badlands, Scrubland, and Sol Ring to cast Kaalia of the Vast, then equip Lightning Greaves for {0}. Attack immediately, resolve Kaalia's trigger before blockers, and put a held Rune-Scarred Demon onto the battlefield tapped and attacking; its ETB tutor then searches a card into hand."
+      "firstThreeTurns": "Dream opening: Turn 1 Command Tower into Sol Ring. Turn 2 Badlands into Lightning Greaves. Turn 3 Scrubland into Kaalia, equip Greaves for {0}, swing, and drop Rune-Scarred Demon (tutoring Master of Cruelties or Gisela) or Ancient Copper Dragon straight onto the board. Without Sol Ring, ramp or play Mother of Runes on turns 1-2 and land Kaalia turn 3-4."
     },
     "tutors": [
       {
         "tutorCard": "Demonic Tutor",
-        "canFind": "Any card from your library into your hand, followed by a shuffle. It is a sorcery, so cast it before combat when preparing an immediate Kaalia target.",
+        "canFind": "Any card to hand",
         "topTargets": [
           {
             "cardName": "Master of Cruelties",
-            "situation": "Before attacking, when Kaalia of the Vast and Master of Cruelties can both remain unblocked to reduce the player to 1 and then deal lethal damage"
+            "situation": "Instant knockout line when an opponent has no flyers or blockers."
           },
           {
             "cardName": "Gisela, Blade of Goldnight",
-            "situation": "When a large unblocked attack becomes lethal through doubled damage"
+            "situation": "To double up an already lethal board."
           },
           {
             "cardName": "Sneak Attack",
-            "situation": "When Kaalia of the Vast has been removed and a backup way to deploy creatures from hand is needed"
+            "situation": "Backup cheat engine once Kaalia's commander tax gets steep."
           }
         ]
       },
       {
         "tutorCard": "Vampiric Tutor",
-        "canFind": "Any card onto the top of your library after shuffling, at instant speed, with a loss of 2 life. It does not put the card into your hand, so arrange a draw before it is needed.",
+        "canFind": "Any card to top of library (lose 2 life)",
         "topTargets": [
           {
             "cardName": "Ancient Copper Dragon",
-            "situation": "When your next draw can prepare a combat-damage Treasure engine for a later Kaalia attack"
+            "situation": "Queue up huge Treasure generation for your next Kaalia swing."
           },
           {
             "cardName": "Vilis, Broker of Blood",
-            "situation": "When you can deploy Vilis and then convert subsequent life loss into cards"
+            "situation": "Refill your hand off life-loss spells, lands, and activations."
           }
         ]
       },
       {
         "tutorCard": "Enlightened Tutor",
-        "canFind": "An artifact or enchantment card, revealed and put on top of your library after shuffling. It does not put the card into your hand.",
+        "canFind": "Artifact or enchantment to top of library",
         "topTargets": [
           {
             "cardName": "Lightning Greaves",
-            "situation": "When you can draw, cast, and equip it before attacking to give Kaalia of the Vast haste and shroud"
+            "situation": "Set up turn-ahead haste and shroud for Kaalia."
           },
           {
             "cardName": "Sneak Attack",
-            "situation": "When your next draw can establish a backup cheat outlet"
+            "situation": "Build a wipe-resistant backup plan."
           },
           {
             "cardName": "Strionic Resonator",
-            "situation": "When you can draw and deploy it before Kaalia attacks, leaving {2} and a tap available to copy her trigger"
+            "situation": "Double up Kaalia attacks when you have mana to spare."
           }
         ]
       },
       {
         "tutorCard": "Burning-Rune Demon",
-        "canFind": "On ETB, exactly two cards with different names and not named Burning-Rune Demon. Reveal them; an opponent chooses one for your hand, the other goes to your graveyard, and then you shuffle.",
+        "canFind": "2 differently named cards on ETB (opponent picks 1 to hand, 1 to grave)",
         "topTargets": [
           {
             "cardName": "Master of Cruelties",
-            "situation": "Offer it alongside another useful card when either opponent-selected outcome advances your plan, remembering that only one card reaches your hand"
+            "situation": "Pair with another must-answer finisher so either card advances your clock."
           },
           {
             "cardName": "Ancient Copper Dragon",
-            "situation": "Offer it as a future Treasure-producing Kaalia target while accounting for the opponent's choice"
+            "situation": "Strong second half in any pile when you want mana next turn."
           }
         ]
       },
       {
         "tutorCard": "Rune-Scarred Demon",
-        "canFind": "Any card from your library into your hand on ETB, followed by a shuffle. The ETB ability works when Kaalia of the Vast or Sneak Attack puts it onto the battlefield.",
+        "canFind": "Any card to hand on ETB",
         "topTargets": [
           {
             "cardName": "Ancient Copper Dragon",
-            "situation": "To prepare a Treasure-producing Dragon for a subsequent Kaalia attack"
+            "situation": "Chain into Treasures on the following combat."
           },
           {
             "cardName": "Gisela, Blade of Goldnight",
-            "situation": "To prepare a damage-doubling finisher for a later attack"
+            "situation": "Lock down incoming damage while doubling your counterpunch."
           }
         ]
       },
       {
         "tutorCard": "Razaketh, the Foulblooded",
-        "canFind": "Any card into your hand by paying 2 life and sacrificing another creature, followed by a shuffle. Razaketh cannot be sacrificed to pay for its own ability.",
+        "canFind": "Any card to hand (pay 2 life, sacrifice another creature)",
         "topTargets": [
           {
             "cardName": "Master of Cruelties",
-            "situation": "To place a finisher in hand for a later Kaalia trigger or Sneak Attack activation"
+            "situation": "Grab a quick knockout target once you have expendable bodies."
           },
           {
             "cardName": "Ancient Copper Dragon",
-            "situation": "Put Treasure generation in hand for a future attack; Razaketh does not deploy the Dragon itself."
+            "situation": "Line up your next explosive turn through combat Treasures."
           }
         ]
       },
       {
         "tutorCard": "Varragoth, Bloodsky Sire",
-        "canFind": "Through Boast for {1}{B}, target player searches their library for a card, shuffles, and puts it on top. Activate only if Varragoth attacked that turn and only once each turn.",
+        "canFind": "Boast {1}{B}: target player tutors to top of library",
         "topTargets": [
           {
             "cardName": "Vilis, Broker of Blood",
-            "situation": "To place Vilis on top for your next draw after Varragoth has actually been declared as an attacker"
+            "situation": "Stack Vilis on top after attacking with Varragoth naturally."
           },
           {
             "cardName": "Ancient Copper Dragon",
-            "situation": "To queue a future Kaalia target on top; Varragoth cannot do this on the turn Kaalia puts him onto the battlefield attacking"
+            "situation": "Line up a bomb for next turn's Kaalia attack."
           }
         ]
       }
     ],
     "turnReminders": [
-      "Kaalia of the Vast triggers when declared attacking and that trigger resolves before blockers; she does not need to connect or deal combat damage.",
-      "Master of Cruelties assigns no combat damage when its ability sets a player's life total to 1, so preserve another unblocked damage source to finish that player.",
-      "Demonic Tutor, Rune-Scarred Demon, and Razaketh, the Foulblooded put cards into hand; Vampiric Tutor, Enlightened Tutor, and Varragoth, Bloodsky Sire put cards on top and require a draw.",
-      "Avacyn, Angel of Hope and Flawless Maneuver do not protect against Farewell because exile ignores indestructible."
+      "Pick your Kaalia drop before blockers are declared; ETBs fire, attack triggers do not.",
+      "Pair unblocked Master of Cruelties with Kaalia or another damage source to close from 1 life.",
+      "Hold Flawless Maneuver for destroy wipes and Sneak Attack in hand if Farewell is expected."
     ],
-    "tablePoliticsNote": "You may become the archenemy as soon as Kaalia of the Vast attacks with a dangerous creature in hand, even if she never deals damage. Negotiate over attack targets and blockers honestly, but expect opponents to aim removal straight at Kaalia or stop her attack trigger."
+    "tablePoliticsNote": "The table treats Kaalia as public enemy number one the moment she hits the board. Hold protection before casting her into open mana, and swing early at whichever player threatens wipes or fast combo wins."
   },
   "kykar": {
     "deckId": "kykar",
-    "summary": "Kykar, Wind's Fury is a Polymorph deck built around casting noncreature spells while he is on the battlefield to create Spirit tokens. Those tokens can become red mana or targets for transformation effects that reveal creature cards from the library and put them directly onto the battlefield. He does not create Spirits for spells cast before he resolves, and Mass Polymorph effects require careful timing because they exile every creature you control.",
+    "summary": "Jeskai spells-into-Polymorph lottery deck. Land Kykar, Wind's Fury, spin noncreature spells into flying Spirit tokens, then cash in a Spirit with Polymorph, Transmogrify, Proteus Staff, or Mass Polymorph to flip straight into monsters like Avacyn, Gisela, Consecrated Sphinx, Blazing Archon, or Stormtide Leviathan.",
     "gamePlan": {
-      "early": "Use turns 1-3 for Ponder, Brainstorm, Sol Ring, signets, and other setup. Ponder is a sorcery and Brainstorm is an instant. Do not expect Spirits from spells cast before Kykar resolves; line up the mana and colors for his {1}{U}{R}{W} cost first.",
-      "mid": "Resolve Kykar, then cast noncreature spells to create Spirits. Use an existing creature as Polymorph fodder: Polymorph destroys its target, Transmogrify exiles its target, and Proteus Staff puts its target on the bottom of its owner's library at sorcery speed. Treat Mass Polymorph and Synthetic Destiny as full-board transformations that also exile Kykar.",
-      "late": "Protect an established jackpot with counterspells, Flawless Maneuver, Lazotep Plating, or Teferi's Protection. Use another transformation only after checking which creatures remain in the library and whether exiling the current board would actually improve it."
+      "early": "Sculpt your hand and ramp hard on turns 1-3 with Sol Ring, Arcane Signet, signets, Ponder, and Brainstorm. Dig for Jeskai mana, one Polymorph spell, and cheap interaction so Kykar comes down turn 3 (with Sol Ring + rock) or turn 4 protected.",
+      "mid": "Turn every noncreature spell into a 1/1 flying Spirit with Kykar. Once you have fodder ready, flip a Spirit with Polymorph, Transmogrify, or Proteus Staff while keeping Swan Song, Arcane Denial, or Fierce Guardianship up to protect the jackpot you hit.",
+      "late": "Build a wide Spirit wall and cash it all in with Mass Polymorph or Synthetic Destiny to flood the board with game-ending threats at once, then lock the door behind Teferi's Protection or Flawless Maneuver."
     },
     "winConditions": [
-      "Reveal Avacyn, Angel of Hope or Gisela, Blade of Goldnight with a transformation effect and protect the resulting battlefield",
-      "Restrict combat with Blazing Archon or Stormtide Leviathan while attacking with flying creatures",
-      "Use Mass Polymorph when the number of creatures you control justifies exiling that entire board, then reveal until that many creature cards and put them onto the battlefield"
+      "Flip into Avacyn, Angel of Hope or Gisela, Blade of Goldnight and protect them with cheap countermagic.",
+      "Shut down opposing combat with Blazing Archon or Stormtide Leviathan while closing in the air.",
+      "Fire Mass Polymorph or Synthetic Destiny off a wide Spirit board to drop every remaining threat at once."
     ],
     "ratings": {
       "overall": 6,
@@ -686,44 +674,44 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       {
         "cardName": "Kykar, Wind's Fury",
         "tier": "MVP",
-        "why": "While he is on the battlefield, casting a noncreature spell triggers the creation of a 1/1 white Spirit with flying. His sacrifice ability can later turn a Spirit into {R}."
+        "why": "Every noncreature spell you cast while he is out makes a flying Spirit that doubles as red mana or Polymorph fodder."
       },
       {
         "cardName": "Polymorph",
         "tier": "Engine",
-        "why": "Destroys a target creature without allowing regeneration, then has its controller reveal cards until finding a creature card and put that card onto the battlefield. The target must exist when Polymorph is cast."
+        "why": "Four-mana ticket to spin any expendable Spirit straight into a top-end bomb from your library."
       },
       {
         "cardName": "Mass Polymorph",
         "tier": "Finisher",
-        "why": "Exiles all creatures you control, including Kykar, then reveals until that many creature cards have been revealed and puts those creatures onto the battlefield."
+        "why": "Turns a board of Spirits (plus Kykar) into that many massive creatures from your deck in one shot."
       },
       {
         "cardName": "Smothering Tithe",
         "tier": "Engine",
-        "why": "Whenever an opponent draws a card, that opponent may pay {2}; if they do not, you create a Treasure token that can help fund later turns."
+        "why": "Prints Treasures every time opponents draw without paying {2}, funding big Polymorph and counterspell turns."
       },
       {
         "cardName": "Consecrated Sphinx",
         "tier": "Engine",
-        "why": "Whenever an opponent draws a card, you may draw two cards. It supplies substantial card advantage and is itself a possible transformation result."
+        "why": "Buries the table in cards (draw 2 whenever an opponent draws) and is one of your best flips."
       },
       {
         "cardName": "Avacyn, Angel of Hope",
         "tier": "Finisher",
-        "why": "A flying, vigilant, indestructible jackpot that gives other permanents you control indestructible. This does not protect them from exile, sacrifice, or return-to-hand effects."
+        "why": "Indestructible flying centerpiece that shields your whole board from destroy-based wipes."
       },
       {
         "cardName": "Teferi's Protection",
         "tier": "Utility",
-        "why": "Gives you protection from everything, prevents your life total from changing, and phases out all permanents you control until your next turn. Cast it to protect an established board, not to phase out a creature currently targeted by your own unresolved Polymorph."
+        "why": "Saves your jackpot board and life total through lethal swings or exile wipes like Farewell."
       }
     ],
     "mechanics": [
       {
-        "name": "Noncreature spell to Spirit",
-        "reminder": "While Kykar is on the battlefield, casting any noncreature spell triggers him. After that trigger resolves, the Spirit exists while the original noncreature spell is still on the stack, but that Spirit was not present when the original spell's targets were chosen.",
-        "gotcha": "You may sacrifice the newly created Spirit for {R} after Kykar's trigger resolves, even while the original spell remains on the stack. You cannot retroactively choose that Spirit as the target of an already-cast Polymorph.",
+        "name": "Polymorph Targeting & Stack Order",
+        "reminder": "Cast Polymorph or Transmogrify only after a Spirit (or other creature) is already on the board to target.",
+        "gotcha": "The Spirit Kykar makes from casting Polymorph arrives too late to be its own target, though you can sac it for {R} afterward. Do not sac Polymorph's target before it resolves or the spell fizzles.",
         "keyCards": [
           "Kykar, Wind's Fury",
           "Polymorph",
@@ -732,9 +720,9 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         ]
       },
       {
-        "name": "Polymorph mass transformation",
-        "reminder": "Mass Polymorph exiles all creatures you control and performs its reveal immediately. Synthetic Destiny is an instant that also exiles all creatures you control immediately, but its reveal occurs at the beginning of the next end step. Divergent Transformations instead exiles exactly two target creatures.",
-        "gotcha": "Mass Polymorph and Synthetic Destiny include Kykar and every existing jackpot creature. Reality Scramble puts a target permanent you own on the bottom of your library and finds a card sharing a card type with it, which need not be a creature. Proteus Staff activates only as a sorcery.",
+        "name": "Single vs. Mass Transformations",
+        "reminder": "Polymorph destroys, Transmogrify exiles, Proteus Staff bottoms (sorcery speed), and Divergent Transformations exiles two targets. Reality Scramble hits any card sharing a type with the permanent you bottom.",
+        "gotcha": "Mass Polymorph and Synthetic Destiny exile all your creatures including Kykar and any jackpots already out; Synthetic Destiny waits until the next end step to reveal.",
         "keyCards": [
           "Mass Polymorph",
           "Synthetic Destiny",
@@ -744,9 +732,9 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         ]
       },
       {
-        "name": "Miracle timing",
-        "reminder": "Terminus can be cast for its {W} miracle cost when you draw it as the first card you drew that turn. Ponder is a sorcery, whereas Brainstorm is an instant and can enable a draw during another player's turn.",
-        "gotcha": "On a normal main phase you already drew for your turn, so Ponder cannot trigger miracle right away. Instead, leave Terminus on top for your next draw step, or cast Brainstorm during an opponent's turn to trigger miracle there. Shuffling randomizes the library and does not specifically bury Terminus.",
+        "name": "Miracle Setup with Terminus",
+        "reminder": "Terminus casts for {W} as a miracle when it is the first card you draw in a turn.",
+        "gotcha": "Leave Terminus on top with Ponder for your next draw step, or put it on top with Brainstorm and draw it during an opponent's turn to miracle it at instant speed.",
         "keyCards": [
           "Terminus",
           "Ponder",
@@ -754,9 +742,9 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         ]
       },
       {
-        "name": "Spirit sacrifice mana",
-        "reminder": "Sacrifice a Spirit to Kykar's mana ability to add {R}. Produce the mana before paying Polymorph's cost if it is needed to cast that spell, and retain a separate existing creature if that Spirit was intended to be Polymorph's target.",
-        "gotcha": "Sacrificing Polymorph's only target before it resolves causes the spell to fail to resolve for lack of a legal target. Sacrificing your last Spirit does not prevent a later noncreature spell from creating another one.",
+        "name": "Cashing Spirits for Red Mana",
+        "reminder": "Sacrifice Spirits via Kykar for {R} to chain extra cantrips, cast Impact Tremors, or hit Transmogrify ahead of curve.",
+        "gotcha": "Make the mana before putting Polymorph on the stack, and keep at least one separate body alive to target.",
         "keyCards": [
           "Kykar, Wind's Fury",
           "Impact Tremors",
@@ -765,12 +753,11 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       }
     ],
     "mulligan": {
-      "idealLands": "Three lands, or two lands with early artifact ramp, providing the colors needed for Kykar plus a one-mana cantrip or another setup spell",
+      "idealLands": "3 Jeskai lands, or 2 lands with Sol Ring or Arcane Signet, plus a cantrip.",
       "keepCriteria": [
-        "Ponder or Brainstorm for early card selection, remembering that Ponder is a sorcery",
-        "Sol Ring or a two-mana artifact such as Arcane Signet to accelerate Kykar",
-        "Interaction such as Swan Song or Fierce Guardianship for the first important transformation",
-        "A realistic plan to resolve Kykar or another token source before expecting Polymorph fodder"
+        "Early cantrips (Ponder, Brainstorm) or ramp to hit {1}{U}{R}{W} smoothly.",
+        "A Polymorph effect or Mystical Tutor / Gamble to find one.",
+        "Cheap interaction (Swan Song, Fierce Guardianship, Arcane Denial) for the big turn."
       ],
       "autoKeepCards": [
         "Ponder",
@@ -780,73 +767,70 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         "Mystical Tutor"
       ],
       "mulliganWarnings": [
-        "No cantrips and no ramp",
-        "Only expensive creatures with no transformation effect or token-producing plan",
-        "Polymorph without a realistic way to establish a creature target",
-        "Hands that cannot produce {1}{U}{R}{W} for Kykar in a reasonable timeframe"
+        "No ramp and no cantrips to sculpt your opening turns.",
+        "Stranded 7- and 8-drop monsters clogging your hand without Polymorph.",
+        "Lands missing blue, red, or white pips with no rock to fix them."
       ],
-      "firstThreeTurns": "Turn 1: play a land and cast Ponder or Sol Ring. Turn 2: play a land and cast Arcane Signet or another two-mana artifact, or continue setting up with a cantrip. Turn 3: with three lands and a mana artifact that together supply four mana including {U}, {R}, and {W}, cast Kykar; otherwise keep developing. These early spells create no Spirits before Kykar resolves. On a later turn, cast a noncreature spell with Kykar present, let his trigger create a Spirit, and only then cast Polymorph with an existing legal target."
+      "firstThreeTurns": "Ideal opening: Turn 1 land into Sol Ring or a one-mana cantrip (Ponder / Brainstorm) to line up colors and hunt for a Polymorph effect. Turn 2 land into Arcane Signet or a signet (or hold up Swan Song / Arcane Denial). Turn 3 land into Kykar ahead of schedule if you hit fast mana, otherwise drop Impact Tremors or keep sculpting for turn-4 Kykar plus immediate protection."
     },
     "tutors": [
       {
         "tutorCard": "Mystical Tutor",
-        "canFind": "Instant: search for an instant or sorcery card, reveal it, shuffle, and put it on top of your library.",
+        "canFind": "Instant or sorcery to top of library",
         "topTargets": [
           {
             "cardName": "Polymorph",
-            "situation": "Set up your next draw when Kykar or another creature is ready to be transformed."
+            "situation": "Line up your next draw when Kykar already has Spirit fodder waiting."
           },
           {
             "cardName": "Mass Polymorph",
-            "situation": "Queue a board-wide flip once you have enough fodder creatures to justify exiling Kykar too."
+            "situation": "Queue a board-wide flip once you have a wide Spirit army."
           },
           {
             "cardName": "Teferi's Protection",
-            "situation": "Protect an established jackpot board before an opponent's sweep or lethal attack."
+            "situation": "Lock in protection after landing a game-winning bomb."
           }
         ]
       },
       {
         "tutorCard": "Gamble",
-        "canFind": "Sorcery: search for any card and put it into your hand, shuffle, then discard a card at random (which can hit the card you just found).",
+        "canFind": "Any card to hand (then discard 1 at random)",
         "topTargets": [
           {
             "cardName": "Smothering Tithe",
-            "situation": "Jump ahead on mana when your hand has extra cards to absorb the random discard risk."
+            "situation": "Early ramp jump while your hand is full enough to absorb the discard."
           },
           {
             "cardName": "Proteus Staff",
-            "situation": "Find repeatable sorcery-speed transformation that can stay useful after a wipe."
+            "situation": "Repeatable flip engine that sticks around across creature wipes."
           },
           {
             "cardName": "Mass Polymorph",
-            "situation": "Fetch a closing board flip when you already have a wide Spirit board."
+            "situation": "Swing for the game once you have plenty of Spirits out."
           }
         ]
       }
     ],
     "turnReminders": [
-      "Choose Polymorph's target when casting it; the Spirit created by casting that same Polymorph arrives too late to be its target",
-      "Polymorph destroys its target, Transmogrify exiles its target, and Mass Polymorph exiles every creature you control including Kykar",
-      "Do not sacrifice Polymorph's only target before it resolves",
-      "Proteus Staff can be activated only as a sorcery, while Synthetic Destiny's reveal waits until the next end step",
-      "Hold counterspell mana when possible to protect the creature revealed by your transformation",
-      "Track how many creature cards remain in your library before committing the whole board to Mass Polymorph or Synthetic Destiny"
+      "Make sure a creature target is already on board before casting Polymorph or Transmogrify.",
+      "Count how many jackpots are still left in your library before firing Mass Polymorph or Synthetic Destiny.",
+      "Call out Smothering Tithe and Consecrated Sphinx triggers whenever opponents draw.",
+      "Hold up cheap countermagic before protecting a freshly flipped bomb."
     ],
-    "tablePoliticsNote": "Call each transformation a random top-of-library flip instead of promising a specific jackpot, and keep countermagic ready for the creature that actually changes the game."
+    "tablePoliticsNote": "Keep the mystery fun: frame each single Polymorph as a random lottery spin instead of advertising the best hit left in your deck, and save counterspells for the one flip that actually wins the table."
   },
   "marchesa": {
     "deckId": "marchesa",
-    "summary": "This deck steals, sacrifices, and recurs creatures to keep stolen cards under your control while dethrone supplies +1/+1 counters. Its central loop requires Marchesa, the Black Rose to be present when a counter-bearing creature dies and returns that card at the beginning of the next end step. It wins through recursive value, Grave Titan tokens, or a decisive Insurrection combat.",
+    "summary": "Grixis theft-and-recursion engine centered on Marchesa, the Black Rose. Give your creatures +1/+1 counters via dethrone or Unspeakable Symbol, sacrifice them (and your opponents' best threats) at will, and watch them all return under your control at the next end step.",
     "gamePlan": {
-      "early": "Use turns 1-3 to establish a sacrifice outlet, mana, and card selection. Cast Marchesa, the Black Rose for {1}{U}{B}{R} on turn 4 on a normal curve; she needs haste to attack the turn she enters.",
-      "mid": "Steal a creature and give it a +1/+1 counter through dethrone or Unspeakable Symbol. While Marchesa, the Black Rose is on the battlefield, sacrifice that creature before its control effect expires; it returns under your control at the beginning of the next end step.",
-      "late": "Recur threats with Sheoldred, Whispering One during your upkeep, overwhelm opponents with Grave Titan and its Zombie tokens, or cast Insurrection and convert counter-bearing stolen creatures into lasting control by sacrificing them before the turn ends."
+      "early": "Open with a cheap sacrifice outlet (Carrion Feeder, Viscera Seer), mana rocks, or card draw (Rhystic Study, Necropotence). Aim to drop Marchesa on turn 4 with {1}{U}{B}{R} and a free sac outlet already online so she protects your whole board.",
+      "mid": "Attack the life leader for dethrone counters, or pay life with Unspeakable Symbol to protect important creatures on demand. Steal opposing threats with Sower of Temptation, Thalakos Deceiver, or Dack Fayden, put a +1/+1 counter on them, and sacrifice them before control expires to keep them permanently.",
+      "late": "Grind the table out with Mikaeus, the Unhallowed undying loops, Sheoldred, Whispering One upkeep recursion, and Grave Titan Zombie tokens. End the game with an Insurrection alpha strike, sacrificing everyone's best countered creatures before end of turn."
     },
     "winConditions": [
-      "Keep stolen creatures under your control by sacrificing them with +1/+1 counters while Marchesa, the Black Rose is on the battlefield",
-      "Win one combat with Insurrection by untapping all creatures, gaining control of them, and giving them haste",
-      "Out-value opponents with recursive Grave Titan tokens and the undying package provided by Mikaeus, the Unhallowed"
+      "Steal opponents' best creatures, counter them, and sacrifice them under Marchesa to keep them forever.",
+      "Loop Grave Titan, River Kelpie, Glen Elendra Archmage, and Mikaeus, the Unhallowed through free sac outlets.",
+      "Sweep combat with Insurrection, sacrificing any stolen threats with +1/+1 counters to keep the aftermath."
     ],
     "ratings": {
       "overall": 7,
@@ -861,44 +845,44 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       {
         "cardName": "Marchesa, the Black Rose",
         "tier": "MVP",
-        "why": "Gives your other creatures dethrone and returns each creature you control that dies with a +1/+1 counter to the battlefield under your control at the beginning of the next end step."
+        "why": "Gives all your other creatures dethrone and brings back any creature you control that dies with a +1/+1 counter at the next end step."
       },
       {
         "cardName": "Mikaeus, the Unhallowed",
         "tier": "Engine",
-        "why": "Gives other non-Human creatures you control a static +1/+1 bonus and undying; he does not grant either ability to himself."
+        "why": "Gives your other non-Human creatures +1/+1 and undying, turning every sacrifice loop into absurd value."
       },
       {
         "cardName": "Grave Titan",
         "tier": "Finisher",
-        "why": "Creates two Zombie tokens whenever it enters or attacks, supplying sacrifice targets, attackers, and a growing battlefield presence."
+        "why": "Floods the board with Zombies every time it enters or attacks, giving endless bodies to sac and swing."
       },
       {
         "cardName": "Sheoldred, Whispering One",
         "tier": "Engine",
-        "why": "At the beginning of your upkeep, returns a target creature card from your graveyard to the battlefield; at each opponent's upkeep, that opponent sacrifices a creature."
+        "why": "Brings a creature back from your graveyard on your upkeep and forces every opponent to sac one on theirs."
       },
       {
         "cardName": "Insurrection",
         "tier": "Finisher",
-        "why": "Untaps all creatures, gives you control of them, and grants them haste until end of turn; sacrifice stolen creatures bearing +1/+1 counters while Marchesa, the Black Rose is present to return the best cards under your control at the next end step."
+        "why": "Steals every creature on the board for a lethal swing; sac the countered ones before end step to keep them."
       },
       {
         "cardName": "Ashnod's Altar",
         "tier": "Engine",
-        "why": "Sacrifices creatures for {C}{C} without tapping, enabling theft, recursion, and mana-producing loops."
+        "why": "Free tapless sac outlet that prints {C}{C} to fuel endless loops and big finishes."
       },
       {
         "cardName": "Demonic Tutor",
         "tier": "Utility",
-        "why": "Finds any missing sacrifice outlet, theft effect, recursion piece, or finisher and puts it into your hand."
+        "why": "Patches whichever piece of your engine is missing: sac outlet, counter maker, theft, or finisher."
       }
     ],
     "mechanics": [
       {
-        "name": "Dethrone counters",
-        "reminder": "When declaring attackers, each creature with dethrone that attacks the player with the most life or tied for the most life triggers and receives its own +1/+1 counter.",
-        "gotcha": "Dethrone checks life totals when the creature attacks. One qualifying attacker does not put counters on the rest of your team.",
+        "name": "Dethrone & End-Step Return",
+        "reminder": "Each creature with dethrone gets its own +1/+1 counter when attacking the player tied for highest life. Dead creatures with a +1/+1 counter come back under your control at the next end step.",
+        "gotcha": "Exile effects dodge Marchesa, and tokens vanish instead of returning. If Marchesa herself has a +1/+1 counter when she dies, she brings herself back too.",
         "keyCards": [
           "Marchesa, the Black Rose",
           "Herald of Secret Streams",
@@ -907,9 +891,9 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         ]
       },
       {
-        "name": "Persist, undying, and Marchesa recursion",
-        "reminder": "Marchesa, the Black Rose returns a creature you control that dies with a +1/+1 counter at the beginning of the next end step. Undying requires the dying creature to have no +1/+1 counters, while persist requires no -1/-1 counters.",
-        "gotcha": "Mikaeus, the Unhallowed gives only other non-Human creatures +1/+1 and undying. He does not grant undying to himself or to Marchesa, the Black Rose, and his +1/+1 bonus is not a counter.",
+        "name": "Undying, Persist & Mikaeus",
+        "reminder": "Undying triggers when a creature dies with no +1/+1 counters; persist triggers with no -1/-1 counters. Sac a Glen Elendra Archmage or River Kelpie back and forth with dethrone or Unspeakable Symbol.",
+        "gotcha": "Mikaeus only covers your other non-Human creatures (so he skips himself and Marchesa), and his +1/+1 boost is static, not a counter.",
         "keyCards": [
           "Mikaeus, the Unhallowed",
           "River Kelpie",
@@ -918,9 +902,20 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         ]
       },
       {
-        "name": "Sacrifice outlets",
-        "reminder": "Before temporary theft expires, sacrifice a stolen creature with a +1/+1 counter while Marchesa, the Black Rose is on the battlefield. Its card returns under your control at the beginning of the next end step.",
-        "gotcha": "Tokens cease to exist after being sacrificed and are not cards that Marchesa, the Black Rose can return. Exiling a creature also does not cause it to die.",
+        "name": "Permanent Theft Tricks",
+        "reminder": "Insurrection expires at end of turn and Sower of Temptation only lasts while Sower stays out. Sacrifice stolen threats bearing a +1/+1 counter while Marchesa is out to return them permanently under your control.",
+        "gotcha": "Dack Fayden's -2 steals artifacts only, and Dack's Duplicate copies a creature instead of stealing it.",
+        "keyCards": [
+          "Sower of Temptation",
+          "Thalakos Deceiver",
+          "Insurrection",
+          "Dack Fayden"
+        ]
+      },
+      {
+        "name": "Free Tapless Sac Outlets",
+        "reminder": "Carrion Feeder, Viscera Seer, Goblin Bombardment, Ashnod's Altar, and Phyrexian Altar all work at instant speed without tapping.",
+        "gotcha": "Keep your own life slightly behind the table leader if you want reliable dethrone triggers every turn.",
         "keyCards": [
           "Carrion Feeder",
           "Viscera Seer",
@@ -928,26 +923,14 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
           "Ashnod's Altar",
           "Phyrexian Altar"
         ]
-      },
-      {
-        "name": "Theft duration and return",
-        "reminder": "Insurrection ends at end of turn, Thalakos Deceiver's control effect lasts indefinitely, and Sower of Temptation's control effect lasts only while Sower of Temptation remains on the battlefield.",
-        "gotcha": "Dack Fayden's -2 ability targets only an artifact. If a stolen creature is no longer under your control when it dies, Marchesa, the Black Rose cannot use that death to return its card under your control.",
-        "keyCards": [
-          "Sower of Temptation",
-          "Thalakos Deceiver",
-          "Insurrection",
-          "Dack Fayden"
-        ]
       }
     ],
     "mulligan": {
-      "idealLands": "3-4 lands with a one-mana sacrifice outlet, early mana acceleration, or a tutor",
+      "idealLands": "3-4 lands covering {U}{B}{R} plus a 1-mana sac outlet, rock, or tutor.",
       "keepCriteria": [
-        "Carrion Feeder or Viscera Seer",
-        "Enough colored mana and ramp to cast Marchesa, the Black Rose",
-        "At least one theft or recursion piece",
-        "Interaction or evasion that lets your creatures keep attacking."
+        "An early sacrifice outlet (Carrion Feeder, Viscera Seer) or tutor to grab one.",
+        "Smooth colors for {1}{U}{B}{R} and a bit of ramp.",
+        "At least one counter generator, theft spell, or recursion piece."
       ],
       "autoKeepCards": [
         "Sol Ring",
@@ -957,158 +940,156 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         "Reanimate"
       ],
       "mulliganWarnings": [
-        "No sacrifice outlet and no tutor",
-        "Only theft effects with no way to add a counter or sacrifice the stolen creature",
-        "All high-cost finishers with slow or incorrectly colored lands"
+        "No sac outlet and no tutor to find one.",
+        "Theft spells without a counter maker or sac outlet to lock them down.",
+        "All 6- and 7-drop finishers behind slow tapped lands."
       ],
-      "firstThreeTurns": "Turn 1: play a land and cast Carrion Feeder, Viscera Seer, or Sol Ring. Turn 2: play a land and cast a two-mana artifact or Demonic Tutor. Turn 3: play a land and develop Rhystic Study, Necropotence, or Unspeakable Symbol, or hold up Cyclonic Rift. On a normal curve, cast Marchesa, the Black Rose on turn 4 and attack the life leader on a later turn unless she has haste."
+      "firstThreeTurns": "Ideal opening: Turn 1 land into Carrion Feeder, Viscera Seer, or Sol Ring. Turn 2 land into a signet/rock or Demonic Tutor for your missing piece. Turn 3 land into Rhystic Study, Necropotence, or Unspeakable Symbol (or hold up Cyclonic Rift), setting up a protected Marchesa on turn 4."
     },
     "tutors": [
       {
         "tutorCard": "Demonic Tutor",
-        "canFind": "Any card, put into your hand",
+        "canFind": "Any card to hand",
         "topTargets": [
           {
             "cardName": "Mikaeus, the Unhallowed",
-            "situation": "To give other non-Human creatures undying and support recursive sacrifice loops"
+            "situation": "Unlock looping sacrifice value across every non-Human creature."
           },
           {
             "cardName": "Grave Titan",
-            "situation": "To build a recursive token engine"
+            "situation": "Snowball bodies and pressure across every end step."
           },
           {
             "cardName": "Insurrection",
-            "situation": "To set up a decisive combat"
+            "situation": "Set up a game-ending combat swing."
           }
         ]
       },
       {
         "tutorCard": "Diabolic Intent",
-        "canFind": "Any card, put into your hand after sacrificing a creature as an additional cost",
+        "canFind": "Any card to hand (sacrifice a creature)",
         "topTargets": [
           {
             "cardName": "Ashnod's Altar",
-            "situation": "When you need a repeatable sacrifice outlet immediately"
+            "situation": "Upgrade a single-use sac into an instant-speed mana engine."
           },
           {
             "cardName": "Sheoldred, Whispering One",
-            "situation": "To establish upkeep recursion from your graveyard"
+            "situation": "Close out a grindy match with upkeep recursion and edicts."
           }
         ]
       },
       {
         "tutorCard": "Mystical Tutor",
-        "canFind": "An instant or sorcery card, revealed and put on top of your library",
+        "canFind": "Instant or sorcery to top of library",
         "topTargets": [
           {
             "cardName": "Demonic Tutor",
-            "situation": "To chain into any missing card on a later draw"
+            "situation": "Chain into whichever permanent or artifact your board needs."
           },
           {
             "cardName": "Cyclonic Rift",
-            "situation": "To clear nonland permanents before a decisive combat"
+            "situation": "Clear blockers and hate pieces right before swinging out."
           },
           {
             "cardName": "Reanimate",
-            "situation": "To put a creature card from a graveyard directly onto the battlefield under your control"
+            "situation": "Pull the best dead creature from any graveyard onto your board."
           }
         ]
       },
       {
         "tutorCard": "Muddle the Mixture",
-        "canFind": "Any card with mana value 2 through Transmute, which can be activated only as a sorcery; as a spell, it counters an instant or sorcery",
+        "canFind": "Any MV 2 card via Transmute (sorcery speed)",
         "topTargets": [
           {
             "cardName": "Demonic Tutor",
-            "situation": "To find any missing piece"
+            "situation": "Turn Transmute into any card in your deck."
           },
           {
             "cardName": "Diabolic Intent",
-            "situation": "To convert a creature into an unrestricted tutor"
+            "situation": "Pair with a countered creature to fetch a finisher for free."
           },
           {
             "cardName": "Goblin Bombardment",
-            "situation": "To find a two-mana sacrifice outlet that also deals damage"
+            "situation": "Lock in a free sac outlet that pings players and creatures."
           }
         ]
       },
       {
         "tutorCard": "Fabricate",
-        "canFind": "An artifact card, revealed and put into your hand",
+        "canFind": "Artifact card to hand",
         "topTargets": [
           {
             "cardName": "Ashnod's Altar",
-            "situation": "To enable repeatable sacrifice loops"
+            "situation": "Engine piece for big mana and instant sac triggers."
           },
           {
             "cardName": "Phyrexian Altar",
-            "situation": "To sacrifice creatures while producing colored mana"
+            "situation": "Fixes Grixis colors while looping creatures."
           },
           {
             "cardName": "Skullclamp",
-            "situation": "To draw cards when equipped creatures die"
+            "situation": "Refills your hand every turn off sacrificed tokens or bodies."
           }
         ]
       },
       {
         "tutorCard": "Trinket Mage",
-        "canFind": "An artifact card with mana value 1 or less, revealed and put into your hand when Trinket Mage enters",
+        "canFind": "Artifact card with MV 1 or less to hand",
         "topTargets": [
           {
             "cardName": "Sol Ring",
-            "situation": "To accelerate your mana"
+            "situation": "Accelerate toward Mikaeus, Sheoldred, or Insurrection."
           },
           {
             "cardName": "Sensei's Divining Top",
-            "situation": "Arrange the top three cards of your library and set up draws."
+            "situation": "Pairs cleanly with Scroll Rack to smooth every draw."
           },
           {
             "cardName": "The Ozolith",
-            "situation": "To store counters from creatures that leave the battlefield and later move all of them onto one target creature"
+            "situation": "Banks counters whenever creatures leave so you can reload one attacker at combat."
           }
         ]
       },
       {
         "tutorCard": "Sidisi, Undead Vizier",
-        "canFind": "Any card, put into your hand when Sidisi, Undead Vizier exploits a creature",
+        "canFind": "Any card to hand (Exploit a creature)",
         "topTargets": [
           {
             "cardName": "Mikaeus, the Unhallowed",
-            "situation": "To establish an undying package for your other non-Human creatures"
+            "situation": "Start chaining Sidisi back every turn for repeatable tutors."
           },
           {
             "cardName": "Grave Titan",
-            "situation": "To create a durable sacrifice and token engine"
+            "situation": "Flood the board with bodies to exploit and swing."
           },
           {
             "cardName": "Consecrated Sphinx",
-            "situation": "To draw cards whenever opponents draw"
+            "situation": "Out-draw the entire table if combat stalls."
           }
         ]
       }
     ],
     "turnReminders": [
-      "When declaring attackers, check which opponents have the most or are tied for the most life; each qualifying attacker with dethrone gets its own +1/+1 counter.",
-      "Sacrifice temporarily stolen creatures before their control effects expire.",
-      "Carrion Feeder, Viscera Seer, Goblin Bombardment, Ashnod's Altar, and Phyrexian Altar have sacrifice abilities that do not require tapping.",
-      "Marchesa, the Black Rose must be present when a creature you control with a +1/+1 counter dies; that card returns under your control at the beginning of the next end step.",
-      "Track +1/+1 and -1/-1 counters and whether removal causes creatures to die; exile does not trigger Marchesa, the Black Rose."
+      "Check who holds the highest life total before declaring attacks so dethrone triggers fire.",
+      "Sacrifice temporarily stolen creatures with counters before end of turn.",
+      "Watch for exile removal and graveyard hate before sacrificing your last piece."
     ],
-    "tablePoliticsNote": "Use theft as pressure against the life leader, and be explicit about which control effects expire and which stolen creatures you intend to sacrifice for the return trigger of Marchesa, the Black Rose. Opponents can negotiate around combat targets and life totals."
+    "tablePoliticsNote": "Aim your early theft and dethrone swings at whoever holds the life lead. The rest of the table will usually leave you alone while you police the archenemy."
   },
   "willowdusk": {
     "deckId": "willowdusk",
-    "summary": "A Golgari life-swing deck built around turning big single-turn life gain or life loss into +1/+1 counters with Willowdusk, Essence Seer. It wins by putting those counters on an evasive or lifelink creature, draining the table with Vito, Sanguine Bond, and Dina, or finishing with Blossoming Bogbeast.",
+    "summary": "Golgari life-swing deck that turns big single-turn bursts of life gain or life loss into stacks of +1/+1 counters via Willowdusk, Essence Seer. Pump flying or unblockable lifelinkers, drain the table with Vito and Sanguine Bond, or swing wide with Blossoming Bogbeast.",
     "gamePlan": {
-      "early": "On turns 1-3, deploy ramp (Sol Ring, Arcane Signet, Rampant Growth, Cultivate), early lifegain or drain pieces like Dina, Soul Steeper, Creeping Bloodsucker, or Vampire Nighthawk, and set up a colored mana base for {1}{B}{G}. Willowdusk normally enters on turn 3 and has summoning sickness, so do not expect her tap ability on the same turn she enters.",
-      "mid": "Build a turn where you either lose a chunk of life on purpose (Greed, Castle Locthwain, Bloodtracker, Reckless Spite, Toxic Deluge) or gain life in bursts (Pulse of Murasa, Radiant Fountain, Food tokens, Verdant Sun's Avatar), then activate Willowdusk at sorcery speed on another creature with flying, lifelink, or unblockable access from Rogue's Passage. Pair Alhammarret's Archive or Well of Lost Dreams to turn lifegain into card draw.",
-      "late": "Assemble Urborg, Tomb of Yawgmoth with Cabal Coffers to fund huge turns with Tivash, Gloom Summoner, Defiant Bloodlord, Sanguine Bond, or Damnable Pact. Blossoming Bogbeast turns a big lifegain turn into a trampling team kill, and Revival Experiment can rebuild multiple permanent types while setting up a massive Willowdusk life-loss activation."
+      "early": "Ramp cleanly on turns 1-3 with Sol Ring, Arcane Signet, Rampant Growth, and Cultivate, while sticking cheap lifegain or drain threats like Dina, Soul Steeper, Creeping Bloodsucker, or Vampire Nighthawk. Drop Willowdusk on turn 3 ready to tap the following turn.",
+      "mid": "Set up one big life swing each turn, either by paying life (Greed, Castle Locthwain, Bloodtracker, Reckless Spite, Toxic Deluge) or gaining it (Pulse of Murasa, Foods, Verdant Sun's Avatar), then tap Willowdusk at sorcery speed to pile counters onto an evasive lifelinker or Rogue's Passage target. Pair Alhammarret's Archive with Well of Lost Dreams to refill your hand.",
+      "late": "Assemble Urborg, Tomb of Yawgmoth plus Cabal Coffers to power huge Tivash, Gloom Summoner, Defiant Bloodlord, Sanguine Bond, or Damnable Pact turns. Close with a massive Blossoming Bogbeast attack or reload the board with Revival Experiment."
     },
     "winConditions": [
-      "Pump an evasive or lifelink creature (Vampire Nighthawk, Bloodthirsty Aerialist, or anything backed by Rogue's Passage) with Willowdusk, Essence Seer.",
-      "Stack lifegain bursts with Vito, Thorn of the Dusk Rose, Sanguine Bond, Defiant Bloodlord, Dina, Soul Steeper, and Epicure of Blood.",
-      "Attack with Blossoming Bogbeast after gaining a large amount of life to give your team trample and +X/+X.",
-      "Snowball tokens and life with Tivash, Gloom Summoner, Trudge Garden, and Alhammarret's Archive while protecting your main threats with Gyome, Master Chef or Obscuring Haze."
+      "Load Willowdusk counters onto Vampire Nighthawk, Bloodthirsty Aerialist, or an unblockable Rogue's Passage attacker.",
+      "Trigger massive life-loss chains with Vito, Thorn of the Dusk Rose, Sanguine Bond, Defiant Bloodlord, and Dina.",
+      "Swing wide with Blossoming Bogbeast after a huge lifegain turn for trampling lethal.",
+      "Flood the air with Tivash, Gloom Summoner Demon tokens backed by Alhammarret's Archive."
     ],
     "ratings": {
       "overall": 6,
@@ -1123,44 +1104,44 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       {
         "cardName": "Willowdusk, Essence Seer",
         "tier": "MVP",
-        "why": "For {1} and {T} at sorcery speed, puts +1/+1 counters on another target creature equal to your life gained or lost this turn, whichever is higher."
+        "why": "Converts your biggest life-gain or life-loss turn into permanent +1/+1 counters on another creature."
       },
       {
         "cardName": "Sheoldred, the Apocalypse",
         "tier": "Engine",
-        "why": "Gains you 2 life on each card you draw and makes opponents lose 2 life on each card they draw, feeding both Willowdusk and drain payoffs."
+        "why": "Gains you 2 life per draw while taxing opposing draws, feeding Willowdusk and every drain payoff."
       },
       {
         "cardName": "Dina, Soul Steeper",
         "tier": "Engine",
-        "why": "Causes each opponent to lose 1 life every time you gain life. Her {1}, sacrifice-a-creature ability only buffs Dina's power; it is not a pay-life outlet."
+        "why": "Chips each opponent for 1 life on every lifegain event and threatens huge commander swings late."
       },
       {
         "cardName": "Vito, Thorn of the Dusk Rose",
         "tier": "Finisher",
-        "why": "Whenever you gain life, target opponent loses that much life. His {3}{B}{B} activation grants lifelink to your whole team for massive combat swings."
+        "why": "Turns every point of life gained into direct life loss on an opponent, and grants team lifelink for {3}{B}{B}."
       },
       {
         "cardName": "Sanguine Bond",
         "tier": "Finisher",
-        "why": "Redundant life-loss trigger matching Vito: whenever you gain life, target opponent loses that much life. It causes life loss, not damage."
+        "why": "Redundant Vito trigger that converts lifegain spikes straight into lethal life loss."
       },
       {
         "cardName": "Alhammarret's Archive",
         "tier": "Engine",
-        "why": "Doubles all lifegain and doubles every card you draw except the first card in each of your draw steps. Huge alongside Well of Lost Dreams, Sheoldred, and Greed."
+        "why": "Doubles every lifegain event and every draw past your first card in each draw step."
       },
       {
         "cardName": "Blossoming Bogbeast",
         "tier": "Finisher",
-        "why": "Gains 2 life on attack, then gives all your creatures trample and +X/+X until end of turn where X is the total life you gained this turn."
+        "why": "Gains 2 life on attack and pumps your entire board +X/+X with trample based on life gained that turn."
       }
     ],
     "mechanics": [
       {
-        "name": "Life-Swing Counters",
-        "reminder": "Track total life gained and total life lost separately each turn. Willowdusk compares those two totals when her ability resolves and uses the larger number, not the net change.",
-        "gotcha": "Willowdusk costs {1}{B}{G}, activates only as a sorcery, obeys summoning sickness, and must target another creature (never herself). Past turns do not count.",
+        "name": "Life-Swing Tracking",
+        "reminder": "Track life gained and life lost separately each turn. Willowdusk compares those totals at resolution and uses whichever number is bigger (not the net).",
+        "gotcha": "Activate Willowdusk at sorcery speed on another creature (never herself) after you finish paying life for the turn.",
         "keyCards": [
           "Willowdusk, Essence Seer",
           "Vampire Nighthawk",
@@ -1169,9 +1150,9 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         ]
       },
       {
-        "name": "Each Opponent vs. Target Opponent Drain",
-        "reminder": "Dina, Soul Steeper and Epicure of Blood make each opponent lose 1 life per lifegain event regardless of the amount gained. Vito, Thorn of the Dusk Rose, Sanguine Bond, and Defiant Bloodlord make one target opponent lose life equal to the amount gained.",
-        "gotcha": "All five cause loss of life, not damage, so damage prevention will not stop them. Gaining 5 life in one spell triggers Dina once (1 life each), not five times.",
+        "name": "Drain Payoff Targeting",
+        "reminder": "Dina and Epicure of Blood ping each opponent for 1 per lifegain event. Vito, Sanguine Bond, and Defiant Bloodlord hit one target opponent for the full amount gained.",
+        "gotcha": "All five cause loss of life, not damage, so damage prevention will not stop them.",
         "keyCards": [
           "Dina, Soul Steeper",
           "Epicure of Blood",
@@ -1181,9 +1162,9 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         ]
       },
       {
-        "name": "Pay-Life Setup Before Willowdusk",
-        "reminder": "Activate pay-life abilities and cast life-loss spells before activating Willowdusk so the life lost is already counted on your turn total when her ability resolves.",
-        "gotcha": "Toxic Deluge pays X life as an additional cost, so that life loss still counts even if the spell gets countered. Castle Locthwain costs life equal to your hand size after drawing the card.",
+        "name": "Paying Life Before Willowdusk",
+        "reminder": "Use Greed, Castle Locthwain, Bloodtracker, Reckless Spite, or Toxic Deluge before tapping Willowdusk so the lost life counts toward your counters.",
+        "gotcha": "Toxic Deluge pays X life as an additional cost, so the loss still counts even if the wipe is countered.",
         "keyCards": [
           "Greed",
           "Castle Locthwain",
@@ -1193,9 +1174,9 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         ]
       },
       {
-        "name": "Graveyard Value and Free Commander Spells",
-        "reminder": "Moldervine Reclamation gains 1 life and draws a card whenever a creature you control dies. Veinwitch Coven lets you pay {B} on each lifegain event to return a creature card from your graveyard to hand.",
-        "gotcha": "Deadly Rollick (exiles a creature) and Obscuring Haze (prevents damage from opponents' creatures) are free only while you control your commander. Boseiju, Who Endures uses Channel, making it hard to counter, and gets {1} cheaper per legendary creature you control.",
+        "name": "Graveyard Value & Free Defense",
+        "reminder": "Moldervine Reclamation gains 1 and draws whenever your creature dies; Veinwitch Coven buys creatures back to hand for {B} on lifegain.",
+        "gotcha": "Deadly Rollick and Obscuring Haze are free with Willowdusk out. Boseiju Channel gets {1} cheaper per legendary creature you control.",
         "keyCards": [
           "Moldervine Reclamation",
           "Veinwitch Coven",
@@ -1208,12 +1189,11 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       }
     ],
     "mulligan": {
-      "idealLands": "3-4 lands with both black and green sources, plus one early play or ramp piece.",
+      "idealLands": "3-4 lands covering {B}{G} plus early ramp or a cheap lifelink body.",
       "keepCriteria": [
-        "At least 3 lands (or 2 lands plus Sol Ring or Rampant Growth) with both {B} and {G}.",
-        "An early body or engine such as Dina, Soul Steeper, Creeping Bloodsucker, Vampire Nighthawk, or Leyline Prowler.",
-        "A way to trigger a real life swing once Willowdusk is ready to tap.",
-        "Interaction or card draw so you do not fold to the first removal spell on Willowdusk."
+        "Access to both {B} and {G} without stalling on colorless utility lands.",
+        "An early body or payoff like Dina, Creeping Bloodsucker, or Vampire Nighthawk.",
+        "A source of life gain or life loss to jump-start your first Willowdusk turn."
       ],
       "autoKeepCards": [
         "Sol Ring",
@@ -1223,111 +1203,108 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         "Deadly Rollick"
       ],
       "mulliganWarnings": [
-        "Hands full of 5-to-7-mana payoffs without ramp or early plays.",
-        "Colorless-heavy hands (Cabal Coffers, Temple of the False God, Radiant Fountain) lacking black and green sources.",
-        "Keeping Worldly Tutor expecting to grab Sanguine Bond (it only finds creatures and puts them on top)."
+        "Hands loaded with 5-to-7-mana payoffs and zero ramp.",
+        "Colorless-heavy lands (Cabal Coffers, Temple of the False God) without {B}/{G}.",
+        "No creatures to catch Willowdusk's counters."
       ],
-      "firstThreeTurns": "Turn 1: play a land and cast Sol Ring or hold up Worldly Tutor for an opponent's end step. Turn 2: play a land and cast Rampant Growth, Arcane Signet, Talisman of Resilience, Dina, Soul Steeper, or Creeping Bloodsucker. Turn 3: cast Willowdusk, Essence Seer if you have {1}{B}{G} and a follow-up creature, or deploy Cultivate, Vampire Nighthawk, or Vito, Thorn of the Dusk Rose. Remember Willowdusk must wait a turn cycle before tapping."
+      "firstThreeTurns": "Ideal opening: Turn 1 land into Sol Ring (or hold Worldly Tutor for end step). Turn 2 land into Rampant Growth, Arcane Signet, Dina, Soul Steeper, or Creeping Bloodsucker. Turn 3 land into Willowdusk with a threat already down (or Cultivate / Vampire Nighthawk / Vito) so turn 4 kicks off your first big counter turn."
     },
     "tutors": [
       {
         "tutorCard": "Worldly Tutor",
-        "canFind": "Non-land tutor (instant): search for a creature card only, reveal it, shuffle, and put it on top of your library. It cannot find Sanguine Bond or go straight to hand.",
+        "canFind": "Creature card to top of library",
         "topTargets": [
           {
             "cardName": "Vito, Thorn of the Dusk Rose",
-            "situation": "When you have a lifegain burst coming and want to turn it into targeted life loss or team lifelink."
+            "situation": "Turn a big lifegain burst into lethal life loss."
           },
           {
             "cardName": "Sheoldred, the Apocalypse",
-            "situation": "When you want recurring lifegain on every draw while taxing opponents who draw cards."
+            "situation": "Snowball draws and life swings every turn cycle."
           },
           {
             "cardName": "Blossoming Bogbeast",
-            "situation": "When you have a wide board and want a trampling alpha strike on a big lifegain turn."
+            "situation": "Close out the match on a wide board with trampling lethal."
           }
         ]
       },
       {
         "tutorCard": "Rushed Rebirth",
-        "canFind": "Non-land tutor (instant): choose target creature; when it dies this turn, search for a creature card with strictly lesser mana value and put it onto the battlefield tapped.",
+        "canFind": "Creature with strictly lesser MV to battlefield tapped (on creature death)",
         "topTargets": [
           {
             "cardName": "Dina, Soul Steeper",
-            "situation": "When a 3+ mana creature dies and you need your cheapest drain payoff back on board."
+            "situation": "Trade off a 3+ mana creature to reload your cheapest drain engine."
           },
           {
             "cardName": "Creeping Bloodsucker",
-            "situation": "When a 3+ mana creature dies and you want free upkeep life swings every turn."
+            "situation": "Bring down free upkeep life swings when a 3+ mana creature dies."
           },
           {
             "cardName": "Vito, Thorn of the Dusk Rose",
-            "situation": "When a 4+ mana creature dies and you are ready to push targeted life loss from lifegain."
+            "situation": "Upgrade a dying 4+ mana creature straight into a table closer."
           }
         ]
       },
       {
         "tutorCard": "Cultivate",
-        "canFind": "Land searcher (sorcery): up to two basic lands; one enters tapped and the other goes to your hand.",
+        "canFind": "Up to 2 basic lands (1 tapped to board, 1 to hand)",
         "topTargets": [
           {
             "cardName": "Swamp",
-            "situation": "Count toward Cabal Coffers while guaranteeing black mana for Greed, Vito, and Sheoldred."
+            "situation": "Power up Cabal Coffers and black-pip finishers."
           },
           {
             "cardName": "Forest",
-            "situation": "Fix green mana for Willowdusk, Cultivate follow-ups, and Gingerbread Cabin checks."
+            "situation": "Smooth green mana early."
           }
         ]
       },
       {
         "tutorCard": "Rampant Growth",
-        "canFind": "Land searcher (sorcery): one basic land onto the battlefield tapped.",
+        "canFind": "1 basic land to battlefield tapped",
         "topTargets": [
           {
             "cardName": "Swamp",
-            "situation": "Fix double-black costs early and boost Cabal Coffers."
+            "situation": "Fix double-black costs and grow Cabal Coffers."
           },
           {
             "cardName": "Forest",
-            "situation": "Fix green sources for early ramp or Worldly Tutor."
+            "situation": "Keep green mana flowing on curve."
           }
         ]
       },
       {
         "tutorCard": "Nissa's Renewal",
-        "canFind": "Land searcher (sorcery): up to three basic lands onto the battlefield tapped, and you gain 7 life.",
+        "canFind": "Up to 3 basic lands tapped plus gain 7 life",
         "topTargets": [
           {
             "cardName": "Swamp",
-            "situation": "Jump Swamp count for Cabal Coffers while putting at least 7 life gained on the turn counter for Willowdusk."
+            "situation": "Jump Coffers math while queueing 7+ life gained for Willowdusk."
           }
         ]
       }
     ],
     "turnReminders": [
-      "Track life gained and life lost separately each turn; Willowdusk uses the larger total, not the net.",
-      "Pay life (Greed, Castle Locthwain, Bloodtracker, Toxic Deluge) before activating Willowdusk at sorcery speed.",
-      "Worldly Tutor finds only a creature and puts it on top of your library; Rushed Rebirth enters tapped with strictly lesser mana value.",
-      "Check whether each payoff hits target opponent (Vito, Sanguine Bond, Defiant Bloodlord) or each opponent (Dina, Epicure of Blood).",
-      "Pair Urborg, Tomb of Yawgmoth with Cabal Coffers before spending big mana on Tivash, Well of Lost Dreams, or Damnable Pact.",
-      "With Alhammarret's Archive out, every draw after your first draw-step card doubles, and every lifegain event doubles too."
+      "Track life gained and life lost separately; Willowdusk uses whichever total is larger.",
+      "Pay life first (Greed, Castle Locthwain, Toxic Deluge) before tapping Willowdusk.",
+      "Watch for Urborg, Tomb of Yawgmoth plus Cabal Coffers to fund huge late turns.",
+      "With Alhammarret's Archive out, double every lifegain trigger and every extra card draw."
     ],
-    "tablePoliticsNote": "Early on you look harmless while chipping in small life swings. Point Vito and Sanguine Bond triggers at the table leader, and keep instant-speed answers like Obscuring Haze and Deadly Rollick held back until someone tries to end the game or remove Willowdusk before a big pump turn."
+    "tablePoliticsNote": "Stay quiet early with small chip swings. Point Vito and Sanguine Bond triggers at the table leader, and keep free Obscuring Haze or Deadly Rollick tucked back for game-ending turns."
   },
   "xantcha": {
     "deckId": "xantcha",
-    "summary": "Rakdos Commander group-slug and forced-combat deck. Xantcha, Sleeper Agent enters directly under a chosen opponent's control while you remain her owner. Any player can pay {3} to make Xantcha's current controller lose 2 life and make the activating player draw a card. Goad, attack restrictions, curses, conditional slug triggers, and Rakdos big-mana spells pressure the table without relying on a single combo.",
+    "summary": "Rakdos group-slug and forced-combat chaos. Hand Xantcha, Sleeper Agent to whichever opponent will swing her around the table, reward everyone else for brawling with goad and curses, and close with Cabal Coffers into Torment of Hailfire or Exsanguinate.",
     "gamePlan": {
-      "early": "Develop black and red sources, cast inexpensive ramp or Bloodchief Ascension and Curse of Opulence, and use Sol Ring to enable three-mana plays ahead of schedule. Cast Xantcha, Sleeper Agent for {1}{B}{R} when you can choose an opponent whose combat development benefits from being forced to attack; she enters under that opponent's control without a separate donation trigger.",
-      "mid": "Use Disrupt Decorum, Kardur, Doomscourge, Karazikar, the Eye Tyrant, and Shiny Impetus to impose attack requirements, while Vow of Lightning and Vow of Malice only prevent their enchanted creatures from attacking you or your planeswalkers. Establish Mogis, God of Slaughter, Painful Quandary, Phyrexian Arena, or Marchesa's Decree according to the table's actions. Activate Xantcha when spending {3} for one card and 2 life lost by her controller is worthwhile, remembering that every other player may activate her too.",
-      "late": "Convert Swamp-based mana from Cabal Coffers, Urborg, Tomb of Yawgmoth, and Crypt Ghast into Exsanguinate or Torment of Hailfire. Havoc Festival halves life totals through upkeep-triggered life loss, Archfiend of Despair punishes opponents again at each end step for life they lost that turn, and Sire of Insanity discards everyone's hand at each end step. Captive Audience is controlled by the chosen opponent and gives that player a new unchosen mode at each of their upkeeps."
+      "early": "Lead with Bloodchief Ascension, Curse of Opulence, Sol Ring, or a two-mana Rakdos rock. Drop Xantcha on turn 3 onto the opponent most likely to keep attacking away from you, or hold up Terminate / Rakdos Charm if the table comes out fast.",
+      "mid": "Keep combat pointed away from your face with Disrupt Decorum, Kardur, Doomscourge, Karazikar, and Shiny Impetus, while punishing normal Magic with Mogis, Painful Quandary, and Marchesa's Decree. Spend spare {3} chunks activating Xantcha to draw cards and bleed her controller.",
+      "late": "Halve life totals with Havoc Festival, double every turn's bleed with Archfiend of Despair, strip hands with Sire of Insanity, and end the table off Cabal Coffers + Urborg + Crypt Ghast into a huge Torment of Hailfire or Exsanguinate."
     },
     "winConditions": [
-      "Conditional group-slug attrition: Mogis, God of Slaughter deals damage unless opponents sacrifice creatures, Painful Quandary taxes opposing spells, Havoc Festival causes upkeep life loss, and Archfiend of Despair repeats life loss at each end step based on life already lost that turn.",
-      "Forced combat and defensive restrictions: Disrupt Decorum, Kardur, Doomscourge, and Shiny Impetus require attacks away from you when able, while Kardur drains opponents whenever an attacking creature dies and Karazikar rewards opponents attacking other opponents.",
-      "Repeated Xantcha activations: each activation makes her current controller lose 2 life and lets the activating player draw, with Heartstone reducing the activation's generic cost from {3} to {2}.",
-      "Swamp-powered Exsanguinate or sufficiently large Torment of Hailfire, using Cabal Coffers and Crypt Ghast while accounting for opponents' ability to discard or sacrifice permanents to Torment."
+      "Bleed the table out through Mogis, Painful Quandary, Havoc Festival, Archfiend of Despair, and Bloodchief Ascension.",
+      "Force opponents to knock each other out with Disrupt Decorum, Kardur, Karazikar, and curses.",
+      "Finish with Cabal Coffers mana into a lethal Torment of Hailfire or Exsanguinate."
     ],
     "ratings": {
       "overall": 6,
@@ -1342,53 +1319,53 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       {
         "cardName": "Xantcha, Sleeper Agent",
         "tier": "MVP",
-        "why": "She enters under an opponent's control, must attack each combat if able, and cannot attack you or your planeswalkers. Any player may activate her {3} ability; Xantcha's controller loses 2 life and the activating player draws a card."
+        "why": "Enters under an opponent's control, attacks every combat away from you, and lets anyone pay {3} to draw while draining her controller 2."
       },
       {
         "cardName": "Mogis, God of Slaughter",
         "tier": "Engine",
-        "why": "At each opponent's upkeep, Mogis deals 2 damage to that player unless they sacrifice a creature. Indestructible makes the enchantment difficult to remove, although Mogis is not always a creature."
+        "why": "Hard-to-remove enchantment that taxes every opponent for 2 damage or a sacrificed creature each upkeep."
       },
       {
         "cardName": "Painful Quandary",
         "tier": "Engine",
-        "why": "Whenever an opponent casts a spell, that opponent chooses between discarding a card and losing 5 life. Empty-handed opponents cannot choose the discard option."
+        "why": "Forces opponents to pay 5 life or discard a card every time they cast a spell."
       },
       {
         "cardName": "Disrupt Decorum",
         "tier": "Finisher",
-        "why": "For four mana, it goads every creature you do not control until your next turn. Those creatures attack each combat if able and attack a player other than you if able."
+        "why": "Goads the whole table's boards until your next turn, opening up wide kills and dropping life totals fast."
       },
       {
         "cardName": "Torment of Hailfire",
         "tier": "Finisher",
-        "why": "Each of X repetitions gives every opponent a choice among losing 3 life, sacrificing a nonland permanent, or discarding a card. Enough Swamp-based mana can exhaust those resources and finish the table."
+        "why": "Turns Cabal Coffers mana into a brutal board-and-hand wipe that closes games cleanly."
       },
       {
         "cardName": "Phyrexian Arena",
         "tier": "Engine",
-        "why": "At the beginning of your upkeep only, you draw a card and lose 1 life, keeping cards flowing toward answers and finishers."
+        "why": "Keeps cards flowing every upkeep so you never run out of disruption or late finishers."
       },
       {
         "cardName": "Sire of Insanity",
         "tier": "Utility",
-        "why": "At the beginning of each end step, every player discards their hand. This disrupts stored resources but leaves each player free to use cards drawn during the following turn before that turn's end step."
+        "why": "Wipes all hands at every end step, locking down combo and control players while your board engines keep ticking."
       }
     ],
     "mechanics": [
       {
-        "name": "Xantcha Ownership, Control, and Activation",
-        "reminder": "Xantcha enters under a chosen opponent's control, but you remain her owner. She cannot attack her owner or planeswalkers her owner controls. Any player may activate {3}: Xantcha's controller loses 2 life and the activating player draws a card.",
-        "gotcha": "The word 'you' in the activated ability refers to the player activating it, not automatically Xantcha's owner. There is no persistent donation trigger to counter, and you cannot activate her for free merely because she is your commander. Heartstone reduces the activation to {2}.",
+        "name": "Xantcha Ownership vs. Control",
+        "reminder": "You stay Xantcha's owner while the chosen opponent controls her, so she cannot swing at you or your planeswalkers. Anyone can pay {3} on any turn to draw a card and make her controller lose 2 life.",
+        "gotcha": "Heartstone cuts the activation to {2} for everyone at the table. Xantcha enters donated automatically (no ETB trigger to counter).",
         "keyCards": [
           "Xantcha, Sleeper Agent",
           "Heartstone"
         ]
       },
       {
-        "name": "Goad, Attack Requirements, and Attack Restrictions",
-        "reminder": "Disrupt Decorum affects all creatures you do not control until your next turn. Kardur affects opponents' creatures until your next turn, and Karazikar taps and goads a defending player's creature when you attack that player. Shiny Impetus goads only its enchanted creature.",
-        "gotcha": "Vow of Lightning and Vow of Malice do not goad or force attacks; they only prohibit attacking you or your planeswalkers. Goad does not override an inability to attack, and Silent Arbiter limits the entire combat to one attacker.",
+        "name": "Goad vs. Vows",
+        "reminder": "Disrupt Decorum and Kardur force opposing creatures to attack away from you until your next turn; Shiny Impetus does the same while attached. Karazikar taps and goads whenever you swing at someone.",
+        "gotcha": "Vow of Lightning and Vow of Malice only stop attacks at you (they do not force attacks). Silent Arbiter overrides big goad boards down to one attacker total.",
         "keyCards": [
           "Disrupt Decorum",
           "Kardur, Doomscourge",
@@ -1400,9 +1377,9 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         ]
       },
       {
-        "name": "Curses and Attack Triggers",
-        "reminder": "Curse of Opulence and Curse of Disturbance trigger whenever the enchanted player is attacked. Opulence creates a Gold token for you and for each opponent attacking that player; Disturbance similarly creates 2/2 Zombies. Shiny Impetus instead creates a Treasure when its enchanted creature attacks.",
-        "gotcha": "Gold and Treasure are different tokens: Gold sacrifices without tapping to add one mana of any color, while Treasure taps and sacrifices. Marchesa's Decree triggers once per creature attacking you or your planeswalkers, not merely once per combat.",
+        "name": "Curses & Gold vs. Treasure",
+        "reminder": "Curse of Opulence and Curse of Disturbance trigger whenever the cursed player is attacked, rewarding both you and any opponent swinging at them.",
+        "gotcha": "Opulence makes Gold (sac without tapping), whereas Shiny Impetus makes Treasure. Marchesa's Decree triggers once per creature swinging at you.",
         "keyCards": [
           "Curse of Opulence",
           "Curse of Disturbance",
@@ -1411,35 +1388,26 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         ]
       },
       {
-        "name": "Slug Timing and Life Loss",
-        "reminder": "Mogis triggers at opponents' upkeeps, Painful Quandary triggers when opponents cast spells, Havoc Festival triggers at every player's upkeep, Sire of Insanity triggers at every end step, and Archfiend of Despair checks life lost during the turn at every end step.",
-        "gotcha": "Mogis deals damage instead of directly causing life loss, while Archfiend counts life lost from any source. Havoc Festival stops life gain and makes its controller lose half their life rounded up on their own upkeep just like everyone else.",
+        "name": "Slug Timing & Captive Audience",
+        "reminder": "Mogis hits opponents' upkeeps, Havoc Festival hits every player's upkeep (including yours), Sire of Insanity empties hands at every end step, and Archfiend of Despair repeats all life lost that turn at end step.",
+        "gotcha": "Captive Audience enters under an opponent's control, so its Zombie mode gives five 2/2 Zombies to you and the other players.",
         "keyCards": [
           "Mogis, God of Slaughter",
           "Painful Quandary",
           "Havoc Festival",
           "Sire of Insanity",
           "Archfiend of Despair",
-          "Bloodchief Ascension"
-        ]
-      },
-      {
-        "name": "Opponent-Controlled Captive Audience",
-        "reminder": "Captive Audience enters under an opponent's control. Its upkeep trigger therefore uses 'your' to mean that opponent. On each of their upkeeps they choose a mode that has not yet been chosen.",
-        "gotcha": "Setting the controller's life total to 4 can help or hurt them depending on their current total. The Zombie mode gives five Zombies to each of that controller's opponents, which normally includes you.",
-        "keyCards": [
           "Captive Audience",
-          "Havoc Festival"
+          "Bloodchief Ascension"
         ]
       }
     ],
     "mulligan": {
-      "idealLands": "Three functional lands with access to both black and red, plus either Sol Ring or a two-mana artifact and an inexpensive early play. Do not treat Cabal Coffers or Temple of the False God as reliable early colored mana.",
+      "idealLands": "3 functional lands making {B}{R} plus Sol Ring or a two-mana rock (treat Cabal Coffers as late ramp).",
       "keepCriteria": [
-        "You can produce black and red by turn 3 without relying on a land that enters tapped at every relevant step.",
-        "You have Sol Ring, Rakdos Signet, Talisman of Indulgence, Arcane Signet, or Fellwar Stone and a reasonable spell to cast with the acceleration.",
-        "An early play like Bloodchief Ascension, Curse of Opulence, or Phyrexian Arena instead of only expensive finishers.",
-        "You have interaction or a defensive card appropriate to the expected early pressure, such as Terminate, Rakdos Charm, Crawlspace, or No Mercy."
+        "Clean {B}{R} mana by turn 3.",
+        "Ramp plus a cheap slug or setup piece (Bloodchief Ascension, Curse of Opulence, Phyrexian Arena).",
+        "One piece of defense or removal (Terminate, Rakdos Charm, Crawlspace, No Mercy)."
       ],
       "autoKeepCards": [
         "Sol Ring",
@@ -1448,56 +1416,52 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         "Curse of Opulence"
       ],
       "mulliganWarnings": [
-        "Hands containing only five- to eight-mana permanents without sufficient acceleration will not affect the early table.",
-        "Cabal Coffers needs {2} and a tap activation and is strongest only after several Swamps are already available.",
-        "Keeping a one-land hand because it contains Xantcha is unreliable without a very specific fast-mana sequence.",
-        "A hand that can cast Xantcha but has no plan for the opponent-controlled creature or opposing counterattacks still needs interaction or defensive development."
+        "Top-heavy hands of 5-to-8-mana enchantments with zero ramp.",
+        "Hands leaning on Cabal Coffers without early Swamps or colored fixing.",
+        "No defensive plan against early crackback."
       ],
-      "firstThreeTurns": "Turn 1: Play a land and cast Sol Ring, Bloodchief Ascension, or Curse of Opulence if available. Turn 2: Play a land and cast a two-mana rock; with Sol Ring acceleration, Curse of Disturbance or Phyrexian Arena is also possible. Turn 3: Play a land and cast Xantcha, Sleeper Agent if you have {1}{B}{R}, otherwise continue developing with a three-mana enchantment or interaction. Casting Xantcha and activating her once requires six total mana, and holding up Rakdos Charm or Terminate takes two more."
+      "firstThreeTurns": "Ideal opening: Turn 1 land into Sol Ring, Bloodchief Ascension, or Curse of Opulence. Turn 2 land into Rakdos Signet, Talisman of Indulgence, or Curse of Disturbance / Phyrexian Arena off Sol Ring. Turn 3 land into Xantcha onto the biggest board (or drop a slug enchantment and hold Terminate)."
     },
     "tutors": [
       {
         "tutorCard": "Demonic Tutor",
-        "canFind": "Any card in your library. It costs {1}{B}, is cast as a sorcery, puts the chosen card into your hand, and requires no life payment.",
+        "canFind": "Any card to hand",
         "topTargets": [
           {
             "cardName": "Torment of Hailfire",
-            "situation": "You have enough Swamp-based mana for a large X and have assessed how many discards and nonland sacrifices each opponent can make."
+            "situation": "End the table once Cabal Coffers or Crypt Ghast is online."
           },
           {
             "cardName": "Mogis, God of Slaughter",
-            "situation": "You need an indestructible upkeep engine against opponents with few creatures or limited ability to absorb repeated damage."
+            "situation": "Start ticking down creature-light or slow control decks early."
           },
           {
             "cardName": "Disrupt Decorum",
-            "situation": "Opponents have built up boards and forcing attacks away from you beats immediate life loss."
+            "situation": "Turn everyone's crowded boards against each other for a lethal round."
           }
         ]
       }
     ],
     "turnReminders": [
-      "Announce Xantcha's current controller separately from her owner, and remember that any player may activate her ability on any player's turn.",
-      "Track each goad duration separately; Disrupt Decorum, Kardur, and Karazikar last until your next turn not at cleanup.",
-      "Do not treat the Vows as goad effects, and check Silent Arbiter before assuming every goaded creature can attack.",
-      "Announce the actual trigger conditions for Mogis, Painful Quandary, Marchesa's Decree, Bloodchief Ascension, Havoc Festival, and Archfiend of Despair not as unconditional upkeep drains.",
-      "Count Swamps before activating Cabal Coffers and remember that Urborg, Tomb of Yawgmoth makes additional lands Swamps and Crypt Ghast adds mana only when you tap a Swamp.",
-      "At each end step with Sire of Insanity, every player discards; Captive Audience instead triggers on its opponent-controller's upkeep."
+      "Remind players they can pay {3} on any turn to draw off Xantcha and drain her controller.",
+      "Count Swamps with Urborg, Tomb of Yawgmoth before firing Cabal Coffers.",
+      "Track Havoc Festival halving life totals rounded up on your own upkeep too.",
+      "Check Bloodchief Ascension quest counters at every single end step."
     ],
-    "tablePoliticsNote": "Deals should use precise language: Xantcha's controller, not her owner, loses 2 life, and any opponent can activate her to draw a card while making that controller lose life. You can agree not to spend your own mana activating her, but you cannot promise that nobody else will. Curses reward attacks against their enchanted players, while goad only imposes its stated attack requirements when those creatures are able to attack."
+    "tablePoliticsNote": "Drop Xantcha onto whoever can afford to absorb 2 life at a time, and remind the table that anyone can draw a card off her. Use curses to steer attacks without painting yourself as the target."
   },
   "rakdosmidrange": {
     "deckId": "rakdosmidrange",
-    "summary": "Sixty-card one-on-one Pioneer Rakdos midrange with an eight-card sideboard, no commander, and a normal 20 starting life total. Thoughtseize and Liliana of the Veil disrupt resources, cheap removal clears the way, and Fable of the Mirror-Breaker // Reflection of Kiki-Jiki, Sheoldred, the Apocalypse, Kroxa, Titan of Death's Hunger, and creature-lands provide the late advantage.",
+    "summary": "Classic 60-card Pioneer Rakdos Midrange. Tear apart your opponent's best plays with Thoughtseize and cheap removal, pull ahead on cards with Fable of the Mirror-Breaker and Liliana of the Veil, then close behind Sheoldred, the Apocalypse, escaped Kroxa, and creature-lands.",
     "gamePlan": {
-      "early": "Use a black source on turn 1 for Thoughtseize or hold Fatal Push. On turn 2, deploy Bloodtithe Harvester or Misery's Shadow, cast Dreadbore only at sorcery speed, or keep mana available for Fatal Push, Abrade, Spikefield Hazard // Spikefield Cave, or the Stomp half of Bonecrusher Giant // Stomp.",
-      "mid": "Cast Fable of the Mirror-Breaker // Reflection of Kiki-Jiki, Graveyard Trespasser // Graveyard Glutton, or Liliana of the Veil according to your colors and the matchup. Use Fable's chapter II to discard Kroxa or unwanted lands, but remember that Treasure comes from the chapter-I Goblin attacking. Liliana's +1 also makes you discard, while her -2 makes a target player sacrifice a creature.",
-      "late": "Resolve Sheoldred, the Apocalypse to gain 2 life from each card you draw and make each opponent lose 2 life per card they draw. Escape Kroxa for {B}{B}{R}{R} while exiling five other graveyard cards, and use Mutavault, Hive of the Eye Tyrant, or Den of the Bugbear when animating a land will not expose you to an inefficient removal exchange."
+      "early": "Open turn 1 with Thoughtseize or hold Fatal Push. Turn 2 deploy Bloodtithe Harvester or Misery's Shadow, or answer threats cleanly with Dreadbore, Abrade, Stomp, or Spikefield Hazard.",
+      "mid": "Land Fable of the Mirror-Breaker, Graveyard Trespasser, or Liliana of the Veil. Use Fable chapter II to bin Kroxa or extra lands while attacking with the Goblin Shaman for Treasures, and force bad trades with Liliana's +1 and -2.",
+      "late": "Stick Sheoldred, the Apocalypse to flip the race in one or two draw steps, escape Kroxa for {B}{B}{R}{R} and five graveyard cards, and finish through removal with Mutavault, Hive of the Eye Tyrant, or Den of the Bugbear."
     },
     "winConditions": [
-      "Sheoldred, the Apocalypse creates a life swing from ordinary draw steps and punishes opposing additional card draw with life loss.",
-      "Fable of the Mirror-Breaker // Reflection of Kiki-Jiki provides filtering, an attacking Treasure producer, and temporary copies of another nonlegendary creature.",
-      "Escaped Kroxa, Titan of Death's Hunger repeatedly attacks while forcing discard and conditional 3-point life loss without requiring the non-escaped version to remain on the battlefield.",
-      "Mutavault, Hive of the Eye Tyrant, and Den of the Bugbear close games after opposing removal and blockers have been managed."
+      "Stick Sheoldred, the Apocalypse and let draw steps drain the opponent out while keeping your life padded.",
+      "Out-resource the table with Fable of the Mirror-Breaker and Reflection copies of Bloodtithe Harvester or Graveyard Trespasser.",
+      "Close grindy games with escaped Kroxa, Titan of Death's Hunger and creature-lands."
     ],
     "ratings": {
       "overall": 7,
@@ -1512,58 +1476,39 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       {
         "cardName": "Thoughtseize",
         "tier": "MVP",
-        "why": "For {B} and 2 life, you inspect a target player's hand and make them discard a nonland card of your choice, giving information before you choose a line."
+        "why": "Peeks at their hand on turn 1, rips their best play, and maps out your whole sequence."
       },
       {
         "cardName": "Sheoldred, the Apocalypse",
         "tier": "Finisher",
-        "why": "Each card you draw gains you 2 life, and each card an opponent draws makes that opponent lose 2 life. Deathtouch also makes Sheoldred difficult to attack into profitably."
+        "why": "Gains 2 life per draw, hits them for 2 per draw, and walls ground threats with deathtouch."
       },
       {
         "cardName": "Fable of the Mirror-Breaker // Reflection of Kiki-Jiki",
         "tier": "Engine",
-        "why": "Chapter I creates an attacking Treasure producer, chapter II filters up to two cards, and chapter III transforms the Saga into a copy engine for another nonlegendary creature."
+        "why": "Ramp Goblin on I, card filtering on II, and a copy machine for nonlegendary creatures on III."
       },
       {
         "cardName": "Fatal Push",
         "tier": "Utility",
-        "why": "It destroys a creature with mana value 2 or less, or mana value 4 or less when a permanent left the battlefield under your control that turn."
+        "why": "One-mana answer for almost every early threat in Pioneer, reaching 4-drops with Blood/Harvester revolt."
       },
       {
         "cardName": "Liliana of the Veil",
         "tier": "Engine",
-        "why": "Her +1 makes each player discard, her -2 makes a target player sacrifice a creature, and her ultimate divides a target player's permanents before they choose which pile to keep."
+        "why": "Shrinks both players' hands while deleting solo finishers with her -2 edict."
       },
       {
         "cardName": "Bonecrusher Giant // Stomp",
         "tier": "Utility",
-        "why": "Stomp is an instant that deals 2 damage to any target and prevents damage prevention that turn, while Bonecrusher Giant supplies a body that punishes opposing spells targeting it."
+        "why": "Kills early creatures while shutting off damage prevention, then comes down as a 4/3 clock."
       }
     ],
     "mechanics": [
       {
-        "name": "Discard and Sacrifice Are Different",
-        "reminder": "Thoughtseize and Liliana's +1 affect hands. Liliana's -2 instead targets a player, who chooses and sacrifices a creature. Sacrifice gets around indestructible but is not destruction.",
-        "gotcha": "Liliana's +1 can make you discard even when you activate it primarily to attack an opponent's hand. A player with no cards simply discards nothing. Her -2 never causes a discard.",
-        "keyCards": [
-          "Thoughtseize",
-          "Liliana of the Veil"
-        ]
-      },
-      {
-        "name": "Fable Chapters and Reflection Copies",
-        "reminder": "Chapter I creates a 2/2 Goblin Shaman whose attack trigger creates a Treasure. Chapter II optionally discards up to two cards and draws that many. Chapter III exiles the Saga and returns it transformed.",
-        "gotcha": "Reflection of Kiki-Jiki targets another nonlegendary creature you control, so Sheoldred and Kroxa are illegal targets. The token copy has haste and is sacrificed at the beginning of the next end step.",
-        "keyCards": [
-          "Fable of the Mirror-Breaker // Reflection of Kiki-Jiki",
-          "Kroxa, Titan of Death's Hunger",
-          "Sheoldred, the Apocalypse"
-        ]
-      },
-      {
-        "name": "Revolt, Daybound, and Nightbound",
-        "reminder": "Fatal Push's revolt condition requires a permanent to have left the battlefield under your control that turn. Blood-token sacrifices, Bloodtithe Harvester's sacrifice ability, and Fable's chapter III can enable it. Graveyard Trespasser transforms through the stated day/night rules.",
-        "gotcha": "An opponent losing a permanent does not enable your revolt. Daybound checks for zero spells during a player's own turn; Nightbound checks for at least two spells during a player's own turn.",
+        "name": "Revolt, Day/Night & Blood",
+        "reminder": "Crack a Blood token, sac Bloodtithe Harvester, or flip Fable chapter III to turn on Fatal Push revolt for 4-drops.",
+        "gotcha": "Day turns to night when a player casts zero spells on their own turn; night returns to day when a player casts two or more. Harvester's -X/-X activates only as a sorcery.",
         "keyCards": [
           "Fatal Push",
           "Graveyard Trespasser // Graveyard Glutton",
@@ -1572,33 +1517,33 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         ]
       },
       {
-        "name": "Kroxa Escape and Graveyard Competition",
-        "reminder": "A non-escaped Kroxa is sacrificed when it enters, but its enters-or-attacks trigger still resolves. Escape costs {B}{B}{R}{R} plus exiling five other cards from your graveyard. Each opponent discards and then loses 3 life only if they did not discard a nonland card.",
-        "gotcha": "Discarding a land still causes the 3 life loss, and an opponent with no cards also fails to discard a nonland card. Graveyard Trespasser, Graveyard Glutton, and Hive of the Eye Tyrant can remove cards you intended to use for escape.",
+        "name": "Reflection Copies & Kroxa Escape",
+        "reminder": "Reflection of Kiki-Jiki copies nonlegendary threats like Bloodtithe Harvester or Graveyard Trespasser for end-step sacrifice value (and easy revolt).",
+        "gotcha": "Reflection cannot target legendary Sheoldred or Kroxa. Reserve five graveyard cards for Kroxa's escape before eating everything with Trespasser or Hive of the Eye Tyrant.",
         "keyCards": [
+          "Fable of the Mirror-Breaker // Reflection of Kiki-Jiki",
           "Kroxa, Titan of Death's Hunger",
-          "Graveyard Trespasser // Graveyard Glutton",
-          "Hive of the Eye Tyrant",
-          "Fable of the Mirror-Breaker // Reflection of Kiki-Jiki"
+          "Sheoldred, the Apocalypse",
+          "Hive of the Eye Tyrant"
         ]
       },
       {
-        "name": "Blood Tokens and Adventure Timing",
-        "reminder": "Bloodtithe Harvester's Blood token costs {1}, a tap, a discard, and sacrificing the token to draw. Harvester's own tap-and-sacrifice removal ability gives a creature -X/-X, where X is twice your Blood-token count, and activates only as a sorcery.",
-        "gotcha": "Stomp is an instant but can be countered; only damage prevention is prohibited. After a non-countered Stomp resolves, exile it as the Adventure resolves so you can later cast Bonecrusher Giant from exile.",
+        "name": "Discard vs. Edict & Adventure Timing",
+        "reminder": "Liliana's +1 makes both players discard, while her -2 forces a target player to sacrifice a creature (bypassing hexproof and indestructible).",
+        "gotcha": "If Stomp resolves, Bonecrusher Giant waits in exile to cast later; if countered, it goes to the graveyard. Stomp stops damage prevention but can still be countered.",
         "keyCards": [
-          "Bloodtithe Harvester",
+          "Thoughtseize",
+          "Liliana of the Veil",
           "Bonecrusher Giant // Stomp"
         ]
       }
     ],
     "mulligan": {
-      "idealLands": "Two or three lands with black available immediately and a realistic route to red by turn 2 or 3. Account for Blood Crypt's 2-life untap option and Haunted Ridge entering untapped only when you control two or more other lands.",
+      "idealLands": "2-3 lands with early black mana and red available by turn 2-3 (watch Blood Crypt shock math and Haunted Ridge sequencing).",
       "keepCriteria": [
-        "An immediate black source for Thoughtseize or Fatal Push.",
-        "You have a turn-2 play such as Bloodtithe Harvester or Misery's Shadow, or inexpensive interaction worth holding.",
-        "Your lands support the relevant turn-3 cost: {1}{B}{B} for Liliana, {2}{B} for Graveyard Trespasser, or {2}{R} for Fable or Bonecrusher Giant.",
-        "You have a credible route to four mana before relying on Sheoldred as the hand's primary payoff."
+        "An immediate black source for turn-1 Thoughtseize or Fatal Push.",
+        "A proactive turn-2 or turn-3 play (Harvester, Shadow, Fable, Trespasser, or Liliana).",
+        "Colors lined up for {1}{B}{B} Liliana or {2}{R} Fable."
       ],
       "autoKeepCards": [
         "Thoughtseize",
@@ -1607,38 +1552,32 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         "Fable of the Mirror-Breaker // Reflection of Kiki-Jiki"
       ],
       "mulliganWarnings": [
-        "A single nonblack land does not make Thoughtseize a functional turn-1 keep.",
-        "Multiple four-mana cards without enough lands or early interaction leave the deck unable to execute its midrange plan.",
-        "Five or more lands with no pressure or interaction will not recover just on topdecks.",
-        "Do not keep a hand whose double-black turn-3 spell is unsupported by its actual land sequence."
+        "No turn-1 or turn-2 interaction against fast aggro or combo.",
+        "Clunky hands packed with 4-drops and only two lands.",
+        "5+ land hands with zero action."
       ],
-      "firstThreeTurns": "Turn 1: Play a black-producing land and cast Thoughtseize if appropriate, or keep {B} available for Fatal Push. Turn 2: Cast Bloodtithe Harvester or Misery's Shadow, use Dreadbore at sorcery speed if necessary, or hold instant interaction. Turn 3: Cast Fable of the Mirror-Breaker // Reflection of Kiki-Jiki, Graveyard Trespasser // Graveyard Glutton, Bonecrusher Giant, or Liliana of the Veil only if your sources support its cost. Thoughtseize information should determine which line best protects your development."
+      "firstThreeTurns": "Ideal opening: Turn 1 Blood Crypt or Swamp into Thoughtseize (or hold Fatal Push). Turn 2 land into Bloodtithe Harvester or Misery's Shadow, or hold Abrade / Stomp. Turn 3 land into Fable of the Mirror-Breaker, Graveyard Trespasser, or Liliana of the Veil based on what Thoughtseize revealed."
     },
     "tutors": [],
     "turnReminders": [
-      "Sheoldred triggers once per card drawn: your draws gain you life and opponents' draws cause them to lose life.",
-      "Liliana's +1 affects both players; her -2 is targeted player sacrifice, not destruction or discard.",
-      "Check revolt using only permanents that left the battlefield under your control this turn.",
-      "Bloodtithe Harvester's removal ability is sorcery-only, while Fatal Push, Abrade, Stomp, and Spikefield Hazard are instants.",
-      "Dreadbore is a sorcery even though it can destroy either a creature or a planeswalker.",
-      "Reflection of Kiki-Jiki cannot copy legendary Sheoldred or Kroxa.",
-      "Before exiling graveyard cards with Graveyard Trespasser or Hive of the Eye Tyrant, reserve five other cards plus the colored mana needed for Kroxa's escape."
-    ],
-    "tablePoliticsNote": "This is a 1v1 Pioneer deck, not Commander. Start at 20 life, use Thoughtseize information to plan your turns, and sideboard directly for the opponent's deck."
+      "Play around your own Liliana +1 by casting or staging Kroxa to discard.",
+      "Keep Blood tokens around until you need revolt or late topdeck filtering.",
+      "Count cards left in your graveyard before exiling with Trespasser or Hive if Kroxa is coming back.",
+      "Save creature-lands for turns where tapping out won't walk into removal."
+    ]
   },
   "araumi": {
     "deckId": "araumi",
-    "summary": "Pauper Commander Dimir Ghost Ship Armada value deck built around milling your own library and using Araumi of the Dead Tide to grant creature cards encore. Araumi costs {1}{U}{B}. Their tap ability supplies the fodder-exile and encore grant, after which you separately exile the target and pay its full mana cost at sorcery speed to create one attacking token copy per opponent.",
+    "summary": "Pauper Commander Dimir self-mill value deck led by Araumi of the Dead Tide ({1}{U}{B}). Stock your graveyard with cheap cantrips and millers, then tap Araumi to encore back bombs like Gray Merchant, Mulldrifter, Peregrine Drake, and Dinrova Horror, making one hasty copy per opponent.",
     "gamePlan": {
-      "early": "Use Thought Scour, Mental Note, Otherworldly Gaze, Consider, Strategic Planning, Ransack the Lab, or Mire Triton to develop the graveyard while making land drops. Arcane Signet, Dimir Signet, Mind Stone, and the other mana artifacts provide fixing or acceleration but do not replace encore's colored mana requirements.",
-      "mid": "Cast Araumi of the Dead Tide only when the graveyard and mana support a useful follow-up, while respecting that Araumi normally cannot tap on the turn they enter. Once Araumi is ready, tap them and exile cards equal to your current number of opponents to grant one graveyard creature encore until end of turn, then separately pay that creature's mana cost and exile it at sorcery speed. Keep Counterspell, Negate, Dive Down, Shore Up, or You See a Guard Approach for appropriate threats.",
-      "late": "Choose Gray Merchant of Asphodel for repeated devotion triggers, Mulldrifter for two cards per token, Dinrova Horror for one bounce-and-discard trigger per token, or Peregrine Drake to untap up to five lands per token. These are powerful single encore activations, not automatic infinite loops. Mirkwood Bats adds life loss when encore tokens are created and again when they are sacrificed if Bats remains on the battlefield."
+      "early": "Fill your graveyard fast on turns 1-3 with Thought Scour, Mental Note, Otherworldly Gaze, Consider, Strategic Planning, Ransack the Lab, and Mire Triton while fixing blue and black mana with Arcane Signet or Dimir Signet.",
+      "mid": "Land Araumi once your yard has fuel and hold protection (Dive Down, Shore Up, Counterspell, Negate) so they survive until untap. Then encore a card-draw or disruption piece (Mulldrifter, Chittering Rats, Fleshbag Marauder) to bury opponents in value.",
+      "late": "Finish the table with a triple Gray Merchant of Asphodel encore (recalculating devotion per token), stack Mirkwood Bats so every encore token pings going in and going out, or chain Dinrova Horror and Peregrine Drake encores to overwhelm the table."
     },
     "winConditions": [
-      "Gray Merchant of Asphodel encore produces one ETB trigger per token; each trigger makes every opponent lose life equal to your devotion to black at that trigger's resolution and gains you the total life lost.",
-      "Mulldrifter encore draws two cards per token, while Peregrine Drake untaps up to five lands per token to fund further spells without claiming an unsupported infinite loop.",
-      "Dinrova Horror encore creates one targeted bounce-and-discard ETB trigger per token, exhausting opposing boards and hands across that activation.",
-      "Mirkwood Bats causes each opponent to lose 1 life whenever you create or sacrifice a token, and Vampire Sovereign gives one targeted 3-life-loss and 3-life-gain trigger per encore token."
+      "Encore Gray Merchant of Asphodel to drain the whole table three separate times in one turn.",
+      "Amplify every encore with Mirkwood Bats, pinging each opponent both on token entry and end-step sacrifice.",
+      "Chain card advantage and tempo through Mulldrifter, Peregrine Drake, Vampire Sovereign, and Dinrova Horror."
     ],
     "ratings": {
       "overall": 6,
@@ -1653,49 +1592,49 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       {
         "cardName": "Araumi of the Dead Tide",
         "tier": "MVP",
-        "why": "For the cost of tapping Araumi and exiling cards equal to your opponent count, Araumi grants a graveyard creature encore until end of turn. You then pay the creature's mana cost and exile it to create the tokens."
+        "why": "Exiles fodder equal to your opponent count to grant a graveyard creature encore at its normal mana cost."
       },
       {
         "cardName": "Gray Merchant of Asphodel",
         "tier": "Finisher",
-        "why": "Each encore token makes its own ETB trigger. Devotion is counted fresh on each resolution, based on your actual black mana symbols at that moment."
+        "why": "Three tokens mean three separate devotion drains in one shot, swinging life totals wildly."
       },
       {
         "cardName": "Mulldrifter",
         "tier": "Engine",
-        "why": "Evoke costs {2}{U} and still produces the two-card ETB trigger before Mulldrifter goes to the graveyard. Encore later costs its full {4}{U} and draws two cards per token."
+        "why": "Evoke for {2}{U} early to draw 2 and bin itself, then encore for {4}{U} later to draw 6 across three tokens."
       },
       {
         "cardName": "Peregrine Drake",
         "tier": "Engine",
-        "why": "Every encore token untaps up to five lands when it enters. This can generate substantial working mana, but it does not untap Araumi or create an inherent infinite loop."
+        "why": "Each encore token untaps up to five lands, refunding way more mana than you spent for a huge follow-up turn."
       },
       {
         "cardName": "Thought Scour",
         "tier": "Engine",
-        "why": "For {U}, it mills two cards from a target player and then draws you a card. Target yourself when the immediate graveyard setup is more useful than milling an opponent."
+        "why": "One-mana cantrip that targets yourself to dump two fresh cards into the graveyard."
       },
       {
         "cardName": "Dinrova Horror",
         "tier": "Utility",
-        "why": "Each token's ETB trigger returns a target permanent to its owner's hand and then makes that permanent's owner discard a card."
+        "why": "Encore bounces three permanents and forces three discards across the table."
       },
       {
         "cardName": "Stinkweed Imp",
         "tier": "Engine",
-        "why": "While it is in your graveyard, Dredge 5 can replace a draw by milling five cards and returning it to your hand. It has flying and a combat-damage destruction trigger, not deathtouch."
+        "why": "Dredge 5 fills your yard fast once binned, and flying plus destroy-on-combat-damage shuts down huge flyers."
       },
       {
         "cardName": "Songs of the Damned",
         "tier": "Utility",
-        "why": "It adds one {B} per creature card in your graveyard. That mana can pay generic and black portions of encore costs but cannot pay blue mana symbols."
+        "why": "One-mana black ritual powered by your filled yard to cast Gary, Vampire Sovereign, or big follow-ups."
       }
     ],
     "mechanics": [
       {
-        "name": "The Two Activations of Encore",
-        "reminder": "First activate Araumi by tapping them and exiling cards from your graveyard equal to your current number of opponents. A target creature card gains encore until end of turn. Then, only as a sorcery, activate encore by exiling that creature card and paying its mana cost.",
-        "gotcha": "Araumi's first activation does not itself create tokens. Encore creates one token per opponent, each required to attack its associated opponent that turn if able, and gives the tokens haste. Declare them as attackers normally; they are not created already attacking. Sacrifice the tokens at the beginning of the next end step.",
+        "name": "Two-Step Encore Flow",
+        "reminder": "Tap Araumi and exile cards equal to your opponent count to grant encore until end of turn. Then pay the creature's mana cost and exile it from the yard at sorcery speed to create the hasty attacking copies.",
+        "gotcha": "Tokens must attack their assigned opponent if able and are sacrificed (not exiled) at end step. Plan your mana for both Araumi setup and the full encore cost (Mulldrifter still costs {4}{U}, not evoke).",
         "keyCards": [
           "Araumi of the Dead Tide",
           "Gray Merchant of Asphodel",
@@ -1704,9 +1643,9 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         ]
       },
       {
-        "name": "Summoning Sickness and Haste",
-        "reminder": "Araumi's ability includes the tap symbol, so Araumi normally must begin your turn under your control before activating it. Encore tokens independently gain haste as part of encore.",
-        "gotcha": "Crashing Drawbridge can help give Araumi haste for their tap ability, but it is redundant for the encore tokens' ability to attack. Peregrine Drake untaps lands, not Araumi.",
+        "name": "Haste & Summoning Sickness",
+        "reminder": "Encore tokens already have haste, so Crashing Drawbridge is really there to let a fresh Araumi tap the same turn they land.",
+        "gotcha": "Peregrine Drake untaps lands, not Araumi, so plan one huge mana turn instead of expecting a second tap.",
         "keyCards": [
           "Araumi of the Dead Tide",
           "Crashing Drawbridge",
@@ -1714,64 +1653,37 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         ]
       },
       {
-        "name": "Evoke and Sacrifice Setup",
-        "reminder": "Evoke Mulldrifter for {2}{U}, resolve its two-card ETB trigger, and sacrifice it to its evoke trigger. Village Rites and Corrupted Conviction each sacrifice a creature as an additional cost and draw two cards, putting that creature into the graveyard before Araumi targets it.",
-        "gotcha": "Evoke does not reduce a later encore cost: Mulldrifter's encore cost remains {4}{U}. Sacrificing Peregrine Drake does not require a haste source, but you still need a ready Araumi, fodder, and {4}{U} to encore it.",
+        "name": "Mirkwood Bats & Devotion Math",
+        "reminder": "With three opponents, one encore triggers Mirkwood Bats three times on creation and three times again when tokens sacrifice at end step.",
+        "gotcha": "Gray Merchant checks devotion fresh on each token trigger, so track changes if a token dies mid-stack. Vampire Sovereign can aim all three drains at the same player.",
         "keyCards": [
-          "Mulldrifter",
-          "Village Rites",
-          "Corrupted Conviction",
-          "Peregrine Drake"
+          "Mirkwood Bats",
+          "Gray Merchant of Asphodel",
+          "Vampire Sovereign"
         ]
       },
       {
-        "name": "Mill and Dredge",
-        "reminder": "Thought Scour and Mental Note mill two, Otherworldly Gaze surveils 3, Consider surveils 1, and Mire Triton mills two on entry. Strategic Planning and Ransack the Lab put one of the top three cards into your hand and the rest into your graveyard.",
-        "gotcha": "Stinkweed Imp must already be in your graveyard for Dredge 5 to replace a draw. Its combat-damage ability destroys a creature it deals combat damage to, but it does not have deathtouch.",
-        "keyCards": [
-          "Thought Scour",
-          "Mental Note",
-          "Otherworldly Gaze",
-          "Consider",
-          "Mire Triton",
-          "Stinkweed Imp"
-        ]
-      },
-      {
-        "name": "Protection and Graveyard Hate",
-        "reminder": "Dive Down, Shore Up, and the Hide mode of You See a Guard Approach grant hexproof against opposing targeted spells and abilities. Counterspell, Negate, Arcane Denial, and Lose Focus answer spells within their individual targeting restrictions.",
-        "gotcha": "Those counterspells cannot counter Bojuka Bog, the playing of that land, or its ETB triggered ability. Neurok Stealthsuit and Whispersilk Cloak grant shroud, which also prevents you from targeting the equipped creature with your own Dive Down, Shore Up, or Hide mode.",
+        "name": "Protecting Your Yard & Commander",
+        "reminder": "Hold Dive Down, Shore Up, or You See a Guard Approach for targeted removal on Araumi. Keep countermagic for instant-speed graveyard wipes.",
+        "gotcha": "Counterspells cannot stop Bojuka Bog (it's a land). Shroud from Neurok Stealthsuit or Whispersilk Cloak also blocks your own Dive Down and Shore Up.",
         "keyCards": [
           "Counterspell",
           "Negate",
           "Arcane Denial",
           "Dive Down",
           "Shore Up",
-          "You See a Guard Approach",
           "Neurok Stealthsuit",
           "Whispersilk Cloak",
           "Bojuka Bog"
         ]
-      },
-      {
-        "name": "Token Payoffs",
-        "reminder": "Mirkwood Bats triggers whenever you create or sacrifice a token. With three opponents, a normal encore creates three tokens and later sacrifices three tokens, producing separate Bats triggers at both points if Bats is present and sees those events.",
-        "gotcha": "The tokens' end-step sacrifice is not exile. Gray Merchant calculates devotion separately per trigger, while Vampire Sovereign's triggers each target one opponent and can target the same opponent repeatedly.",
-        "keyCards": [
-          "Mirkwood Bats",
-          "Gray Merchant of Asphodel",
-          "Vampire Sovereign",
-          "Araumi of the Dead Tide"
-        ]
       }
     ],
     "mulligan": {
-      "idealLands": "About three lands with both blue and black available by turn 3, plus an inexpensive mill, selection, or ramp spell. Command Tower, Ice Tunnel, and Contaminated Aquifer provide both colors but the latter two enter tapped.",
+      "idealLands": "3 lands covering {U}{B} plus a cheap self-mill cantrip or two-mana rock.",
       "keepCriteria": [
-        "Your land sequence can produce {1}{U}{B} for Araumi by turn 3 or 4 without depending entirely on colorless artifacts.",
-        "You have at least one early setup spell such as Thought Scour, Mental Note, Otherworldly Gaze, Consider, Strategic Planning, or Ransack the Lab.",
-        "You have a reasonable payoff or a way to find one among the top cards of your library, without needing to treat those selection spells as unrestricted tutors.",
-        "Early ramp or interaction that matches your colored mana, not a hand full of expensive encore targets."
+        "Natural blue and black sources to cast Araumi on turn 3-4.",
+        "At least one early miller or card selector (Thought Scour, Otherworldly Gaze, Strategic Planning, Mire Triton).",
+        "One payoff or early interaction spell to stay ahead."
       ],
       "autoKeepCards": [
         "Thought Scour",
@@ -1781,24 +1693,19 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         "Strategic Planning"
       ],
       "mulliganWarnings": [
-        "A hand without both colors can be unable to cast Araumi even if it contains several mana artifacts.",
-        "Multiple five- and six-mana encore targets without setup or sufficient lands are too slow to constitute a functional hand.",
-        "A single land with Thought Scour does not guarantee additional land drops and is not a reliable keep by itself.",
-        "Do not count Evolving Wilds, Terramorphic Expanse, Ash Barrens, or Wayfarer's Bauble as ways to find Mulldrifter or Gray Merchant; they find only basic lands."
+        "Color-screwed hands missing {U} or {B} for Araumi.",
+        "Heavy 5- and 6-mana encore targets with no early self-mill.",
+        "One-land hands leaning on Thought Scour to hit drops."
       ],
-      "firstThreeTurns": "Turn 1: Play a land and cast Thought Scour, Mental Note, Consider, or Otherworldly Gaze if useful. Turn 2: Play a land and cast Mire Triton, Strategic Planning, Ransack the Lab, Arcane Signet, or Dimir Signet. Turn 3: Play a land and either cast Araumi of the Dead Tide with both colors available, develop with Gorging Vulture, or hold appropriate interaction. A newly cast Araumi normally cannot tap until your next turn, so do not plan an immediate encore without first granting Araumi haste."
+      "firstThreeTurns": "Ideal opening: Turn 1 land into Thought Scour, Mental Note, Consider, or Otherworldly Gaze. Turn 2 land into Mire Triton, Strategic Planning, Ransack the Lab, or Arcane / Dimir Signet. Turn 3 land into Araumi (or Gorging Vulture / Crashing Drawbridge) so you can untap and immediately encore your best threat on turn 4."
     },
     "tutors": [],
     "turnReminders": [
-      "Count opponents before activating Araumi and exile exactly that many cards as the first ability's cost.",
-      "After Araumi grants encore, separately exile the target and pay its full mana cost at sorcery speed before the granted encore expires at end of turn.",
-      "Encore tokens already have haste and must attack their associated opponents if able; Crashing Drawbridge is unnecessary for that purpose.",
-      "The original encore card is exiled when encore is activated, while the tokens are sacrificed at the beginning of the next end step.",
-      "Peregrine Drake untaps up to five lands per token but does not untap Araumi or automatically permit another encore.",
-      "Mulldrifter's evoke cost is {2}{U}; its encore cost is {4}{U}.",
-      "Do not try to counter Bojuka Bog or its triggered ability with Counterspell, Negate, Arcane Denial, or Lose Focus.",
-      "Remember Mirkwood Bats triggers on both token creation and token sacrifice, and that Stinkweed Imp's Dredge 5 replaces a draw only while the Imp is in your graveyard."
+      "Count opponents and exile matching fodder before activating Araumi.",
+      "Keep Songs of the Damned in hand for huge black mana spikes once your yard fills up.",
+      "Remember Stinkweed Imp only dredges while sitting in your graveyard.",
+      "Watch out for uncounterable Bojuka Bog before dumping your whole hand into self-mill."
     ],
-    "tablePoliticsNote": "The graveyard is publicly trackable, so opponents can count your available fodder and likely encore targets. Early encores of Chittering Rats or Fleshbag Marauder provide disruption without threatening the same life swing as Gray Merchant of Asphodel. Before committing, account for graveyard exile that cannot be answered by your counterspells, especially Bojuka Bog, and do not describe Peregrine Drake or Mulldrifter as an automatic infinite loop."
+    "tablePoliticsNote": "Your graveyard is public info, so wait to dump Gray Merchant until you are ready to encore it safely. Value encores like Chittering Rats or Fleshbag Marauder draw far less heat than showing lethal devotion early."
   }
 };

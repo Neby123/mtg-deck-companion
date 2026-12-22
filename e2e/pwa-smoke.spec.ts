@@ -71,7 +71,7 @@ test('mobile PWA end-to-end: deck library, tabs, edit persistence, simulator, an
   // Navigate back to library and verify Kykar rewritten guide + tutors
   await page.getByRole('button', { name: /Back to/i }).click();
   await page.getByRole('button', { name: /Kykar/i }).click();
-  await expect(page.getByText(/before Kykar resolves/i).first()).toBeVisible();
+  await expect(page.getByText(/Polymorph lottery deck/i).first()).toBeVisible();
   await page.screenshot({ path: 'test-results/mobile-kykar-overview.png', fullPage: false });
   await page.getByRole('button', { name: 'Tutors' }).click();
   await expect(page.getByRole('button', { name: 'Mystical Tutor' }).first()).toBeVisible();
