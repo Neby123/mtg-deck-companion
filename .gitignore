@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dev-dist/
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.log
+*.zip
+*.tar*
+*.bak
+__pycache__/
+*.pyc
+playwright-report/
+test-results/
+coverage/

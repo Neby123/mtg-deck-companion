@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #0c0f15;
+    color: #f1f5f9;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -15%, rgba(201, 161, 74, 0.12), transparent 65%),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(75, 156, 226, 0.08), transparent 60%);
+    background-attachment: fixed;
+  }
+}
+
+/* Native Modern Web Guidance v1 overlays & container queries */
+dialog.mtg-dialog {
+  padding: 0;
+  border: 1px solid rgba(226, 189, 107, 0.25);
+  border-radius: 1rem;
+  background-color: #141923;
+  color: #f1f5f9;
+  max-width: min(94vw, 34rem);
+  width: 100%;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+}
+
+dialog.mtg-dialog::backdrop {
+  background-color: rgba(5, 8, 12, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+dialog.mtg-dialog:not([open]) {
+  display: none;
+}
+
+.deck-card-grid {
+  container-type: inline-size;
+}
+
+@container (min-width: 680px) {
+  .deck-grid-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 1020px) {
+  .deck-grid-cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.field-auto {
+  field-sizing: content;
+  min-height: 3rem;
+}
+
+.offscreen-defer {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Standard scrollbars (Modern Web Guidance v1) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.25);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}

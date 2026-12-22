@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Spellbook Pilot">
+  <rect width="256" height="256" rx="52" fill="#11151d"/>
+  <rect x="18" y="18" width="220" height="220" rx="40" fill="none" stroke="#c9a14a" stroke-width="4" stroke-opacity="0.65"/>
+  <path d="M128 48 L190 128 L128 208 L66 128 Z" fill="#1b2230" stroke="#e2bd6b" stroke-width="6"/>
+  <path d="M128 76 L162 128 L128 180 L94 128 Z" fill="#c9a14a" fill-opacity="0.22" stroke="#e2bd6b" stroke-width="3"/>
+  <circle cx="128" cy="128" r="14" fill="#e2bd6b"/>
+</svg>
