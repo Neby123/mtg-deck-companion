@@ -78,5 +78,12 @@ test('mobile PWA end-to-end: deck library, tabs, edit persistence, simulator, an
   await expect(page.getByRole('button', { name: 'Gamble' }).first()).toBeVisible();
   await page.screenshot({ path: 'test-results/mobile-kykar-tutors.png', fullPage: false });
 
+  // Verify inline mana pips render (no raw {1}{U}{B}{R} text in Marchesa)
+  await page.getByRole('button', { name: /Back to/i }).click();
+  await page.getByRole('button', { name: /Marchesa/i }).click();
+  await expect(page.getByText('{1}{U}{B}{R}')).toHaveCount(0);
+  await page.getByText('Early (turns 1 to 3)').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: 'test-results/mobile-marchesa-pips.png', fullPage: false });
+
   expect(consoleErrors).toEqual([]);
 });

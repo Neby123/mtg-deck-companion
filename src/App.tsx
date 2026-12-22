@@ -22,7 +22,7 @@ import { CardModal } from './components/CardModal';
 import { DeckOverviewTab } from './components/DeckOverviewTab';
 import { HandSimulatorTab } from './components/HandSimulatorTab';
 import { InsightsTab } from './components/InsightsTab';
-import { ColorIdentityPips } from './components/ManaPips';
+import { ColorIdentityPips, ManaText } from './components/ManaPips';
 import { MechanicsTab } from './components/MechanicsTab';
 import { TrackerTab } from './components/TrackerTab';
 import { TutorTab } from './components/TutorTab';
@@ -382,7 +382,7 @@ export const App: React.FC = () => {
                         </div>
                         {guide && (
                           <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-300">
-                            {guide.summary}
+                            <ManaText text={guide.summary} />
                           </p>
                         )}
                       </div>

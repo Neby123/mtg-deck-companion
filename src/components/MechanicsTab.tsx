@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { BookOpen, AlertCircle } from 'lucide-react';
+import { ManaText } from './ManaPips';
 import type { DeckPilotingGuide, NormalizedDeck } from '../schema/deckSchema';
 
 interface MechanicsTabProps {
@@ -33,12 +34,14 @@ export const MechanicsTab: React.FC<MechanicsTabProps> = ({ deck, guide, onOpenC
           {guide.mechanics.map((mech) => (
             <article key={mech.name} className="rounded-lg border border-slate-800 bg-obsidian/60 p-3.5">
               <h4 className="font-display text-base font-semibold text-slate-100">{mech.name}</h4>
-              <p className="mt-1 text-xs leading-relaxed text-slate-300">{mech.reminder}</p>
+              <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                <ManaText text={mech.reminder} />
+              </p>
               {mech.gotcha && (
                 <p className="mt-2 flex items-start gap-1.5 rounded-md border border-amber-500/30 bg-amber-950/25 px-2.5 py-1.5 text-xs text-amber-200">
                   <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
                   <span>
-                    <strong className="text-amber-300">Gotcha:</strong> {mech.gotcha}
+                    <strong className="text-amber-300">Gotcha:</strong> <ManaText text={mech.gotcha} />
                   </span>
                 </p>
               )}

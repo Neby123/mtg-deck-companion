@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Check, Dices, RotateCcw, TriangleAlert } from 'lucide-react';
 import { isLandCard, sampleOpeningHand, type OpeningHandSample } from '../lib/deckInsights';
 import type { DeckPilotingGuide, NormalizedDeck } from '../schema/deckSchema';
-import { ManaCostPips } from './ManaPips';
+import { ManaCostPips, ManaText } from './ManaPips';
 
 interface HandSimulatorTabProps {
   deck: NormalizedDeck;
@@ -130,7 +130,7 @@ export const HandSimulatorTab: React.FC<HandSimulatorTabProps> = ({ deck, guide,
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <h4 className="text-sm font-semibold text-gold-400">Starting Hand & Mulligan Guide</h4>
           <span className="rounded-md border border-gold-500/30 bg-gold-500/10 px-2 py-0.5 text-xs text-gold-400">
-            Ideal lands: {guide.mulligan.idealLands}
+            Ideal lands: <ManaText text={guide.mulligan.idealLands} />
           </span>
         </div>
 
@@ -143,7 +143,9 @@ export const HandSimulatorTab: React.FC<HandSimulatorTabProps> = ({ deck, guide,
               {guide.mulligan.keepCriteria.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-1.5">
                   <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
-                  <span>{item}</span>
+                  <span>
+                    <ManaText text={item} />
+                  </span>
                 </li>
               ))}
             </ul>
@@ -157,7 +159,9 @@ export const HandSimulatorTab: React.FC<HandSimulatorTabProps> = ({ deck, guide,
               {guide.mulligan.mulliganWarnings.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-1.5">
                   <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-400" />
-                  <span>{item}</span>
+                  <span>
+                    <ManaText text={item} />
+                  </span>
                 </li>
               ))}
             </ul>
@@ -181,7 +185,8 @@ export const HandSimulatorTab: React.FC<HandSimulatorTabProps> = ({ deck, guide,
         </div>
 
         <p className="mt-3 rounded-lg border border-slate-800 bg-obsidian/60 p-3 text-xs leading-relaxed text-slate-300">
-          <strong className="text-slate-100">Ideal turns 1 to 3:</strong> {guide.mulligan.firstThreeTurns}
+          <strong className="text-slate-100">Ideal turns 1 to 3:</strong>{' '}
+          <ManaText text={guide.mulligan.firstThreeTurns} />
         </p>
       </section>
     </div>

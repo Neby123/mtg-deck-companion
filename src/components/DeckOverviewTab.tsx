@@ -9,6 +9,7 @@ import {
   Sparkles,
   Target,
 } from 'lucide-react';
+import { ManaText } from './ManaPips';
 import type {
   DeckPilotingGuide,
   DeckRatings,
@@ -95,7 +96,9 @@ export const DeckOverviewTab: React.FC<DeckOverviewTabProps> = ({
           <Sparkles className="h-4 w-4" />
           How This Deck Plays
         </div>
-        <p className="text-sm leading-relaxed text-slate-200">{guide.summary}</p>
+        <p className="text-sm leading-relaxed text-slate-200">
+          <ManaText text={guide.summary} />
+        </p>
 
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           {(['early', 'mid', 'late'] as const).map((phase) => (
@@ -103,7 +106,9 @@ export const DeckOverviewTab: React.FC<DeckOverviewTabProps> = ({
               <div className="mb-1 text-xs font-semibold text-gold-400">
                 {phase === 'early' ? 'Early (turns 1 to 3)' : phase === 'mid' ? 'Mid (turns 4 to 6)' : 'Late (turn 7+)'}
               </div>
-              <p className="text-xs leading-relaxed text-slate-300">{guide.gamePlan[phase]}</p>
+              <p className="text-xs leading-relaxed text-slate-300">
+                <ManaText text={guide.gamePlan[phase]} />
+              </p>
             </div>
           ))}
         </div>
@@ -117,7 +122,9 @@ export const DeckOverviewTab: React.FC<DeckOverviewTabProps> = ({
             {guide.winConditions.map((win, idx) => (
               <li key={idx} className="flex items-start gap-2 text-xs text-slate-200">
                 <Flame className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
-                <span>{win}</span>
+                <span>
+                  <ManaText text={win} />
+                </span>
               </li>
             ))}
           </ul>
@@ -125,7 +132,8 @@ export const DeckOverviewTab: React.FC<DeckOverviewTabProps> = ({
 
         {guide.tablePoliticsNote && (
           <div className="mt-4 rounded-lg border border-sky-500/25 bg-sky-950/25 p-3 text-xs text-sky-200">
-            <strong className="text-sky-300">Table Politics Tip:</strong> {guide.tablePoliticsNote}
+            <strong className="text-sky-300">Table Politics Tip:</strong>{' '}
+            <ManaText text={guide.tablePoliticsNote} />
           </div>
         )}
       </section>
@@ -159,7 +167,9 @@ export const DeckOverviewTab: React.FC<DeckOverviewTabProps> = ({
                     {card.tier}
                   </span>
                 </div>
-                <p className="mt-1 text-xs leading-relaxed text-slate-300">{card.why}</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                  <ManaText text={card.why} />
+                </p>
               </button>
             );
           })}
@@ -293,7 +303,9 @@ export const DeckOverviewTab: React.FC<DeckOverviewTabProps> = ({
           {guide.turnReminders.map((rem, idx) => (
             <li key={idx} className="flex items-start gap-2">
               <span className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-400" />
-              <span>{rem}</span>
+              <span>
+                <ManaText text={rem} />
+              </span>
             </li>
           ))}
         </ul>

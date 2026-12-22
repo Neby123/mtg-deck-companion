@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { Compass, Search } from 'lucide-react';
+import { ManaText } from './ManaPips';
 import type { DeckPilotingGuide, NormalizedDeck } from '../schema/deckSchema';
 
 interface TutorTabProps {
@@ -38,7 +39,7 @@ export const TutorTab: React.FC<TutorTabProps> = ({ deck, guide, onOpenCard }) =
                     {tutor.tutorCard}
                   </button>
                   <span className="rounded-md border border-slate-700 bg-panel px-2 py-0.5 text-[11px] text-slate-300">
-                    {tutor.canFind}
+                    <ManaText text={tutor.canFind} />
                   </span>
                 </div>
 
@@ -55,7 +56,9 @@ export const TutorTab: React.FC<TutorTabProps> = ({ deck, guide, onOpenCard }) =
                       >
                         {target.cardName}
                       </button>
-                      <span className="text-xs text-slate-400 sm:text-right">{target.situation}</span>
+                      <span className="text-xs text-slate-400 sm:text-right">
+                        <ManaText text={target.situation} />
+                      </span>
                     </div>
                   ))}
                 </div>
