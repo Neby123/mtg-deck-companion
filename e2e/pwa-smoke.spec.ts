@@ -8,11 +8,11 @@ test('mobile PWA end-to-end: deck library, tabs, edit persistence, simulator, an
 
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Spellbook Pilot' })).toBeVisible();
-  await expect(page.getByText('9 Paper Decks')).toBeVisible();
+  await expect(page.getByText(/9 paper decks/i)).toBeVisible();
 
   // Confirm MTGA decks excluded & print-list badge shown
   await expect(page.getByText('AclazotzControl')).toHaveCount(0);
-  await expect(page.getByText('Print List', { exact: true })).toBeVisible();
+  await expect(page.getByText('Print list', { exact: true })).toBeVisible();
   await page.screenshot({ path: 'test-results/mobile-library.png', fullPage: false });
 
   // Open Kaalia and check live ban alert
@@ -65,8 +65,18 @@ test('mobile PWA end-to-end: deck library, tabs, edit persistence, simulator, an
   // Open Backup dialog and check persistence UI
   await page.getByRole('button', { name: /Backup/i }).click();
   await expect(page.getByRole('heading', { name: 'Backup & Sync' })).toBeVisible();
-  await expect(page.getByText('Download Versioned JSON Backup')).toBeVisible();
+  await expect(page.getByText('Download backup JSON')).toBeVisible();
   await page.getByRole('button', { name: 'Close backup dialog' }).click();
+
+  // Navigate back to library and verify Kykar rewritten guide + tutors
+  await page.getByRole('button', { name: /Back to/i }).click();
+  await page.getByRole('button', { name: /Kykar/i }).click();
+  await expect(page.getByText(/before Kykar resolves/i).first()).toBeVisible();
+  await page.screenshot({ path: 'test-results/mobile-kykar-overview.png', fullPage: false });
+  await page.getByRole('button', { name: 'Tutors' }).click();
+  await expect(page.getByRole('button', { name: 'Mystical Tutor' }).first()).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Gamble' }).first()).toBeVisible();
+  await page.screenshot({ path: 'test-results/mobile-kykar-tutors.png', fullPage: false });
 
   expect(consoleErrors).toEqual([]);
 });

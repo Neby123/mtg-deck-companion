@@ -64,7 +64,7 @@ export const TrackerTab: React.FC<TrackerTabProps> = ({
         deckId: deck.id,
         playedAt: new Date().toISOString(),
         result,
-        opponents,
+        opponents: Math.max(1, Math.min(6, opponents)),
         turnCount: turn,
         mvpCard: mvpCard.trim() || undefined,
         notes: notes.trim(),
@@ -93,7 +93,7 @@ export const TrackerTab: React.FC<TrackerTabProps> = ({
 
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="flex flex-col items-center justify-center rounded-xl border border-gold-500/30 bg-obsidian/70 p-4">
-            <div className="text-[11px] uppercase tracking-wider text-slate-400">Life Total</div>
+            <div className="text-xs text-slate-400">Life total</div>
             <div className="my-1 font-mono text-5xl font-bold text-gold-400">{life}</div>
             <div className="mt-2 flex items-center gap-2">
               {[-5, -1, 1, 5].map((delta) => (
@@ -135,8 +135,8 @@ export const TrackerTab: React.FC<TrackerTabProps> = ({
 
             {deck.formatKey !== 'pioneer' && (
               <div className="rounded-xl border border-slate-800 bg-obsidian/70 p-3">
-                <div className="mb-2 text-[11px] uppercase tracking-wider text-slate-400">
-                  Commander Damage Taken
+                <div className="mb-2 text-xs text-slate-400">
+                  Commander damage taken
                 </div>
                 <div className="grid grid-cols-3 gap-2">
                   {([0, 1, 2] as const).map((seat) => (
@@ -177,8 +177,8 @@ export const TrackerTab: React.FC<TrackerTabProps> = ({
 
         {/* Turn Reminder Checklist */}
         <div className="mt-3 rounded-lg border border-slate-800 bg-obsidian/50 p-3">
-          <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-            Turn Checklist
+          <div className="mb-2 text-xs font-semibold text-slate-300">
+            Turn checklist
           </div>
           <div className="space-y-1.5">
             {guide.turnReminders.map((rem, idx) => (
@@ -227,7 +227,10 @@ export const TrackerTab: React.FC<TrackerTabProps> = ({
               min={1}
               max={6}
               value={opponents}
-              onChange={(e) => setOpponents(Number(e.target.value) || 1)}
+              onChange={(e) => {
+                const raw = parseInt(e.target.value, 10);
+                setOpponents(Number.isFinite(raw) ? Math.max(1, Math.min(6, raw)) : 1);
+              }}
               className="mt-1 w-full rounded-lg border border-slate-700 bg-obsidian px-2.5 py-2 font-mono text-sm text-white"
             />
           </label>
@@ -275,7 +278,7 @@ export const TrackerTab: React.FC<TrackerTabProps> = ({
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <span
-                      className={`rounded px-1.5 py-0.5 font-bold uppercase ${
+                      className={`rounded px-1.5 py-0.5 text-xs font-semibold capitalize ${
                         log.result === 'win'
                           ? 'bg-emerald-500/20 text-emerald-300'
                           : log.result === 'loss'
@@ -286,8 +289,8 @@ export const TrackerTab: React.FC<TrackerTabProps> = ({
                       {log.result}
                     </span>
                     <span className="text-slate-400">
-                      {new Date(log.playedAt).toLocaleDateString()} • vs {log.opponents} opp
-                      {log.turnCount ? ` • T${log.turnCount}` : ''}
+                      {new Date(log.playedAt).toLocaleDateString()}, vs {log.opponents} opp
+                      {log.turnCount ? `, T${log.turnCount}` : ''}
                     </span>
                     {log.mvpCard && <span className="text-gold-400">MVP: {log.mvpCard}</span>}
                   </div>

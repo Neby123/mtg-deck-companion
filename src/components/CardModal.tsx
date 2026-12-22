@@ -74,7 +74,7 @@ export const CardModal: React.FC<CardModalProps> = ({ cardName, cardData, roles 
               <img
                 src={displayImage}
                 alt={displayTitle}
-                loading="lazy"
+                fetchPriority="high"
                 className="max-h-72 rounded-xl border border-slate-700/80 shadow-lg"
               />
             </div>
@@ -97,8 +97,8 @@ export const CardModal: React.FC<CardModalProps> = ({ cardName, cardData, roles 
 
           <div className="mt-3 flex flex-wrap items-center gap-1.5">
             {cardData?.setCode && (
-              <span className="rounded-md border border-slate-700 bg-panel px-2 py-0.5 font-mono text-[11px] text-slate-300">
-                {cardData.setCode} • {cardData.rarity}
+              <span className="rounded-md border border-slate-700 bg-panel px-2 py-0.5 text-[11px] text-slate-300">
+                <span className="font-mono">{cardData.setCode}</span>, {cardData.rarity}
               </span>
             )}
             {roles.map((r) => (
@@ -129,7 +129,7 @@ export const CardModal: React.FC<CardModalProps> = ({ cardName, cardData, roles 
                       : 'border-slate-700 bg-panel text-slate-400';
                 return (
                   <div key={fmt} className={`rounded-md border px-2 py-1 ${badgeCls}`}>
-                    <div className="uppercase tracking-wide opacity-75">{fmt === 'paupercommander' ? 'PDH' : fmt}</div>
+                    <div className="text-[11px] opacity-80">{fmt === 'paupercommander' ? 'PDH' : fmt === 'commander' ? 'Commander' : 'Pioneer'}</div>
                     <div className="font-semibold capitalize">{status.replace('_', ' ')}</div>
                   </div>
                 );

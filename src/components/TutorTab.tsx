@@ -23,7 +23,7 @@ export const TutorTab: React.FC<TutorTabProps> = ({ deck, guide, onOpenCard }) =
 
         {guide.tutors.length === 0 ? (
           <p className="rounded-lg border border-slate-800 bg-obsidian/60 p-3 text-xs text-slate-300">
-            This deck doesn&apos;t rely on non-land tutors — lean on card draw, filtering, and synergy redundancy instead!
+            This deck has no non-land tutors. Lean on card draw, filtering, and redundant payoffs instead.
           </p>
         ) : (
           <div className="space-y-3">
@@ -38,7 +38,7 @@ export const TutorTab: React.FC<TutorTabProps> = ({ deck, guide, onOpenCard }) =
                     {tutor.tutorCard}
                   </button>
                   <span className="rounded-md border border-slate-700 bg-panel px-2 py-0.5 text-[11px] text-slate-300">
-                    Finds: {tutor.canFind}
+                    {tutor.canFind}
                   </span>
                 </div>
 
@@ -67,9 +67,9 @@ export const TutorTab: React.FC<TutorTabProps> = ({ deck, guide, onOpenCard }) =
 
       {detectedTutors.length > 0 && (
         <section className="rounded-xl border border-slate-800 bg-slatecard p-4">
-          <h4 className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <h4 className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-300">
             <Search className="h-3.5 w-3.5 text-gold-400" />
-            All Library-Search Cards Tagged in Deck ({detectedTutors.length})
+            All library-search cards tagged in deck ({detectedTutors.length})
           </h4>
           <div className="flex flex-wrap gap-1.5">
             {detectedTutors.map((card) => (

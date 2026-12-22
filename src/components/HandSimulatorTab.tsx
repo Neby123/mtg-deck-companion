@@ -29,7 +29,7 @@ export const HandSimulatorTab: React.FC<HandSimulatorTabProps> = ({ deck, guide,
       ? { label: 'Likely Keep', cls: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300' }
       : sample.landCount <= 1 || sample.landCount >= 6
         ? { label: 'Strong Mulligan Candidate', cls: 'border-rose-500/40 bg-rose-500/15 text-rose-300' }
-        : { label: 'Borderline — Check Colors & Plan', cls: 'border-amber-500/40 bg-amber-500/15 text-amber-300' };
+        : { label: 'Borderline: Check Colors & Plan', cls: 'border-amber-500/40 bg-amber-500/15 text-amber-300' };
 
   return (
     <div className="space-y-4">
@@ -39,7 +39,7 @@ export const HandSimulatorTab: React.FC<HandSimulatorTabProps> = ({ deck, guide,
           <div>
             <h3 className="text-sm font-semibold text-gold-400">Opening Hand Simulator</h3>
             <p className="text-xs text-slate-400">
-              London mulligan • Hand #{sample.mulliganCount + 1}
+              London mulligan, hand #{sample.mulliganCount + 1}
               {sample.bottomCount > 0 ? ` (put ${sample.bottomCount} on bottom)` : ''}
             </p>
           </div>
@@ -136,8 +136,8 @@ export const HandSimulatorTab: React.FC<HandSimulatorTabProps> = ({ deck, guide,
 
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded-lg border border-emerald-500/25 bg-emerald-950/15 p-3">
-            <h5 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-emerald-300">
-              Keep Checklist
+            <h5 className="mb-1.5 text-xs font-semibold text-emerald-300">
+              Keep checklist
             </h5>
             <ul className="space-y-1.5 text-xs text-slate-200">
               {guide.mulligan.keepCriteria.map((item, idx) => (
@@ -150,8 +150,8 @@ export const HandSimulatorTab: React.FC<HandSimulatorTabProps> = ({ deck, guide,
           </div>
 
           <div className="rounded-lg border border-rose-500/25 bg-rose-950/15 p-3">
-            <h5 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-rose-300">
-              Mulligan Warnings
+            <h5 className="mb-1.5 text-xs font-semibold text-rose-300">
+              Mulligan warnings
             </h5>
             <ul className="space-y-1.5 text-xs text-slate-200">
               {guide.mulligan.mulliganWarnings.map((item, idx) => (
@@ -181,7 +181,7 @@ export const HandSimulatorTab: React.FC<HandSimulatorTabProps> = ({ deck, guide,
         </div>
 
         <p className="mt-3 rounded-lg border border-slate-800 bg-obsidian/60 p-3 text-xs leading-relaxed text-slate-300">
-          <strong className="text-slate-100">Ideal Turns 1–3:</strong> {guide.mulligan.firstThreeTurns}
+          <strong className="text-slate-100">Ideal turns 1 to 3:</strong> {guide.mulligan.firstThreeTurns}
         </p>
       </section>
     </div>

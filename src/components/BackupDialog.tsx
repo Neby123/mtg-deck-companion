@@ -121,7 +121,7 @@ export const BackupDialog: React.FC<BackupDialogProps> = ({
           <div className="flex items-center gap-2 text-slate-400">
             <Database className="h-4 w-4" />
             <span>
-              Schema v{SCHEMA_VERSION} • Scryfall snapshot: {new Date(scryfallGeneratedAt).toLocaleDateString()}
+              Schema v{SCHEMA_VERSION}, Scryfall snapshot {new Date(scryfallGeneratedAt).toLocaleDateString()}
             </span>
           </div>
           {persistenceStatus === 'denied' && (
@@ -136,10 +136,10 @@ export const BackupDialog: React.FC<BackupDialogProps> = ({
           <button
             type="button"
             onClick={handleExport}
-            className="flex w-full items-center justify-center gap-2 rounded-lg border border-gold-500/50 bg-gold-500/20 px-4 py-2 text-sm font-semibold text-gold-400 hover:bg-gold-500/30"
+            className="flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-gold-500/50 bg-gold-500/20 px-4 py-2 text-sm font-semibold text-gold-400 hover:bg-gold-500/30"
           >
-            <Download className="h-4 w-4" />
-            Download Versioned JSON Backup
+            <Download className="h-4 w-4 shrink-0" />
+            Download backup JSON
           </button>
 
           <label className="flex cursor-pointer items-center gap-2 text-xs text-slate-300">
@@ -166,8 +166,8 @@ export const BackupDialog: React.FC<BackupDialogProps> = ({
               <Cloud className="h-4 w-4 text-sky-400" />
               Cloud Sync ({syncStatus?.mode ?? syncAdapter.mode})
             </span>
-            <span className="font-mono text-slate-400">
-              Pending: {syncStatus?.pendingOps ?? 0}
+            <span className="text-slate-400">
+              Pending: <span className="font-mono tabular-nums">{syncStatus?.pendingOps ?? 0}</span>
             </span>
           </div>
           <p className="text-slate-400">

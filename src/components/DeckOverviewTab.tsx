@@ -100,8 +100,8 @@ export const DeckOverviewTab: React.FC<DeckOverviewTabProps> = ({
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           {(['early', 'mid', 'late'] as const).map((phase) => (
             <div key={phase} className="rounded-lg border border-slate-800 bg-obsidian/60 p-3">
-              <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-gold-400">
-                {phase === 'early' ? 'Early (T1–T3)' : phase === 'mid' ? 'Mid (T4–T6)' : 'Late (T7+)'}
+              <div className="mb-1 text-xs font-semibold text-gold-400">
+                {phase === 'early' ? 'Early (turns 1 to 3)' : phase === 'mid' ? 'Mid (turns 4 to 6)' : 'Late (turn 7+)'}
               </div>
               <p className="text-xs leading-relaxed text-slate-300">{guide.gamePlan[phase]}</p>
             </div>
@@ -109,9 +109,9 @@ export const DeckOverviewTab: React.FC<DeckOverviewTabProps> = ({
         </div>
 
         <div className="mt-4">
-          <h4 className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <h4 className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-300">
             <Target className="h-3.5 w-3.5 text-gold-400" />
-            Win Conditions
+            Win conditions
           </h4>
           <ul className="space-y-1.5">
             {guide.winConditions.map((win, idx) => (
@@ -155,7 +155,7 @@ export const DeckOverviewTab: React.FC<DeckOverviewTabProps> = ({
               >
                 <div className="flex w-full items-center justify-between gap-2">
                   <span className="font-semibold text-slate-100">{card.cardName}</span>
-                  <span className={`shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase ${tierCls}`}>
+                  <span className={`shrink-0 rounded border px-1.5 py-0.5 text-[11px] font-medium ${tierCls}`}>
                     {card.tier}
                   </span>
                 </div>

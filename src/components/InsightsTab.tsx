@@ -86,7 +86,8 @@ export const InsightsTab: React.FC<InsightsTabProps> = ({ deck, scryfallMap }) =
               <div key={pt.bucket} className="flex h-full flex-col items-center justify-end gap-1">
                 <span className="font-mono text-[11px] font-semibold text-slate-200">{pt.count}</span>
                 <div
-                  className="w-full rounded-t-md bg-gradient-to-t from-gold-600/80 to-gold-400 transition-all"
+                  role="img"
+                  className="w-full rounded-t-md bg-gradient-to-t from-gold-600/80 to-gold-400 transition-opacity"
                   style={{ height: `${Math.max(pt.count > 0 ? 8 : 2, pct)}%` }}
                   aria-label={`CMC ${pt.bucket}: ${pt.count} cards`}
                 />
@@ -105,8 +106,8 @@ export const InsightsTab: React.FC<InsightsTabProps> = ({ deck, scryfallMap }) =
             <div key={row.color} className="space-y-1 text-xs">
               <div className="flex justify-between text-slate-200">
                 <span className="font-semibold">{COLOR_LABELS[row.color]}</span>
-                <span className="font-mono text-slate-400">
-                  {row.pips} pips ({Math.round(row.pipShare * 100)}%) • {row.sources} sources ({Math.round(row.sourceShare * 100)}%)
+                <span className="font-mono text-slate-400 tabular-nums">
+                  {row.pips} pips ({Math.round(row.pipShare * 100)}%) / {row.sources} sources ({Math.round(row.sourceShare * 100)}%)
                 </span>
               </div>
               <div className="grid gap-1">

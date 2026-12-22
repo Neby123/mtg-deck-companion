@@ -124,4 +124,76 @@ describe('deckInsights & data grounding', () => {
       }
     }
   });
+
+  it('locks down MTG rules accuracy and tutor completeness across all 9 guides', () => {
+    const allJson = JSON.stringify(PILOTING_GUIDES_BY_ID);
+    expect(allJson.toLowerCase()).not.toContain('placeholder');
+    expect(allJson).not.toContain('.copy()');
+    for (const badChar of ['\u2018', '\u2019', '\u201c', '\u201d', '\u2014', '\u2013']) {
+      expect(allJson).not.toContain(badChar);
+    }
+
+    const tutorNames = (id: string) => PILOTING_GUIDES_BY_ID[id].tutors.map((t) => t.tutorCard);
+
+    // Kykar rules & schema regressions
+    const kykarText = JSON.stringify(PILOTING_GUIDES_BY_ID.kykar);
+    expect(kykarText).toContain('{1}{U}{R}{W}');
+    expect(kykarText).toContain('Ponder is a sorcery');
+    expect(kykarText).toContain('Whenever an opponent draws a card');
+    expect(kykarText).toContain('Exiles all creatures you control, including Kykar');
+    expect(kykarText).toContain('Ponder cannot trigger miracle right away');
+    expect(tutorNames('kykar')).toEqual(expect.arrayContaining(['Mystical Tutor', 'Gamble']));
+
+    // Alela rules & tutors
+    expect(tutorNames('alela')).toEqual(expect.arrayContaining(['Demonic Tutor', 'Mystical Tutor']));
+    expect(JSON.stringify(PILOTING_GUIDES_BY_ID.alela)).toContain('when the spell is cast');
+
+    // Kaalia full non-land tutors & Sept 2024 bans
+    expect(tutorNames('kaalia')).toEqual(
+      expect.arrayContaining([
+        'Demonic Tutor',
+        'Vampiric Tutor',
+        'Enlightened Tutor',
+        'Burning-Rune Demon',
+        'Rune-Scarred Demon',
+        'Razaketh, the Foulblooded',
+        'Varragoth, Bloodsky Sire',
+      ]),
+    );
+    const kaaliaText = JSON.stringify(PILOTING_GUIDES_BY_ID.kaalia);
+    expect(kaaliaText).toContain('Mana Crypt');
+    expect(kaaliaText).toContain('Jeweled Lotus');
+    expect(kaaliaText).toContain('Dockside Extortionist');
+
+    // Marchesa full 7 non-land tutors & rules precision
+    expect(tutorNames('marchesa')).toEqual(
+      expect.arrayContaining([
+        'Demonic Tutor',
+        'Diabolic Intent',
+        'Mystical Tutor',
+        'Muddle the Mixture',
+        'Fabricate',
+        'Trinket Mage',
+        'Sidisi, Undead Vizier',
+      ]),
+    );
+    expect(JSON.stringify(PILOTING_GUIDES_BY_ID.marchesa)).toContain('mana value 2');
+
+    // Willowdusk rules & Worldly Tutor legality
+    expect(tutorNames('willowdusk')).toEqual(
+      expect.arrayContaining(['Worldly Tutor', 'Rushed Rebirth']),
+    );
+    const wdWorldly = PILOTING_GUIDES_BY_ID.willowdusk.tutors.find(
+      (t) => t.tutorCard === 'Worldly Tutor',
+    )!;
+    expect(wdWorldly.topTargets.some((t) => t.cardName === 'Sanguine Bond')).toBe(false);
+    expect(JSON.stringify(PILOTING_GUIDES_BY_ID.willowdusk)).toContain('strictly lesser mana value');
+
+    // Xantcha, Rakdos, Araumi
+    expect(tutorNames('xantcha')).toEqual(['Demonic Tutor']);
+    expect(JSON.stringify(PILOTING_GUIDES_BY_ID.xantcha).toLowerCase()).not.toContain('overload');
+    expect(PILOTING_GUIDES_BY_ID.rakdosmidrange.tutors).toEqual([]);
+    expect(PILOTING_GUIDES_BY_ID.araumi.tutors).toEqual([]);
+    expect(JSON.stringify(PILOTING_GUIDES_BY_ID.araumi)).toContain('{1}{U}{B}');
+  });
 });

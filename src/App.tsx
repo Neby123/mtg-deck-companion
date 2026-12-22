@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Archive,
   ArrowLeft,
@@ -78,6 +78,8 @@ export const App: React.FC = () => {
 
   const [modalCardName, setModalCardName] = useState<string | null>(null);
   const [modalCardRoles, setModalCardRoles] = useState<string[]>([]);
+  const [toastError, setToastError] = useState<string | null>(null);
+  const metaSaveSeqRef = useRef<Record<string, number>>({});
 
   const loadLocalData = useCallback(async () => {
     const [allMeta, allLogs] = await Promise.all([
@@ -95,16 +97,20 @@ export const App: React.FC = () => {
   useEffect(() => {
     let mounted = true;
     const init = async () => {
-      await getOrCreateDeviceId();
-      const compat = await checkSchemaCompatibility();
-      if (!compat.ok && mounted) {
-        setSchemaWarning(
-          `Stored IndexedDB schema (v${compat.storedVersion}) is newer than this app (v${compat.appVersion}). Refresh to update.`,
-        );
+      try {
+        await getOrCreateDeviceId();
+        const compat = await checkSchemaCompatibility();
+        if (!compat.ok && mounted) {
+          setSchemaWarning(
+            `Stored IndexedDB schema (v${compat.storedVersion}) is newer than this app (v${compat.appVersion}). Refresh to update.`,
+          );
+        }
+        const status = await ensureStoragePersistence();
+        if (mounted) setPersistenceStatus(status);
+        await loadLocalData();
+      } catch {
+        if (mounted) setToastError('Local storage could not be initialized on this device.');
       }
-      const status = await ensureStoragePersistence();
-      if (mounted) setPersistenceStatus(status);
-      await loadLocalData();
     };
     void init();
     return () => {
@@ -116,9 +122,15 @@ export const App: React.FC = () => {
   useEffect(() => {
     if (syncAdapter.mode !== 'supabase') return;
     const onFocus = () => {
-      void syncAdapter.syncNow().then((res) => {
-        if (res.pulled > 0) void loadLocalData();
-      });
+      if (document.visibilityState === 'hidden') return;
+      void syncAdapter
+        .syncNow()
+        .then((res) => {
+          if (res.pulled > 0) void loadLocalData();
+        })
+        .catch(() => {
+          // Offline/transient error stays non-blocking; local data remains available
+        });
     };
     window.addEventListener('focus', onFocus);
     document.addEventListener('visibilitychange', onFocus);
@@ -129,10 +141,20 @@ export const App: React.FC = () => {
   }, [syncAdapter, loadLocalData]);
 
   const handleUpdateMeta = async (next: UserPilotingMeta) => {
+    const seq = (metaSaveSeqRef.current[next.deckId] ?? 0) + 1;
+    metaSaveSeqRef.current[next.deckId] = seq;
     setMetaMap((prev) => ({ ...prev, [next.deckId]: next }));
-    const saved = await savePilotingMeta(next);
-    setMetaMap((prev) => ({ ...prev, [saved.deckId]: saved }));
-    void saveLocalMirrorSnapshot();
+    try {
+      const saved = await savePilotingMeta(next);
+      // Only apply the resolved save if no newer local edit superseded it
+      if (metaSaveSeqRef.current[next.deckId] === seq) {
+        setMetaMap((prev) => ({ ...prev, [saved.deckId]: saved }));
+      }
+      setToastError(null);
+      void saveLocalMirrorSnapshot().catch(() => {});
+    } catch {
+      setToastError('Could not save your changes locally. Check browser storage.');
+    }
   };
 
   const handleSaveLog = async (entry: {
@@ -144,15 +166,25 @@ export const App: React.FC = () => {
     mvpCard?: string;
     notes: string;
   }) => {
-    await saveGameLog(entry);
-    await loadLocalData();
-    void saveLocalMirrorSnapshot();
+    try {
+      await saveGameLog(entry);
+      await loadLocalData();
+      setToastError(null);
+      void saveLocalMirrorSnapshot().catch(() => {});
+    } catch {
+      setToastError('Could not save match log locally.');
+    }
   };
 
   const handleDeleteLog = async (id: string) => {
-    await deleteGameLog(id);
-    await loadLocalData();
-    void saveLocalMirrorSnapshot();
+    try {
+      await deleteGameLog(id);
+      await loadLocalData();
+      setToastError(null);
+      void saveLocalMirrorSnapshot().catch(() => {});
+    } catch {
+      setToastError('Could not delete match log.');
+    }
   };
 
   const openCard = (cardName: string, roles: string[] = []) => {
@@ -237,8 +269,8 @@ export const App: React.FC = () => {
               </h1>
               <p className="truncate text-[11px] text-slate-400">
                 {rawSelectedDeck
-                  ? `${rawSelectedDeck.format} • ${rawSelectedDeck.archetype}`
-                  : `${DECKS_SEED.deckCount} Paper Decks • Offline Ready`}
+                  ? `${rawSelectedDeck.format}, ${rawSelectedDeck.archetype}`
+                  : `${DECKS_SEED.deckCount} paper decks, offline ready`}
               </p>
             </div>
           </div>
@@ -259,6 +291,17 @@ export const App: React.FC = () => {
         <div className="mx-auto mt-3 max-w-5xl px-4">
           <div className="rounded-xl border border-amber-500/40 bg-amber-950/35 px-4 py-2.5 text-xs text-amber-200">
             {schemaWarning}
+          </div>
+        </div>
+      )}
+
+      {toastError && (
+        <div className="mx-auto mt-3 max-w-5xl px-4" role="alert">
+          <div className="flex items-center justify-between gap-2 rounded-xl border border-rose-500/40 bg-rose-950/40 px-4 py-2 text-xs text-rose-200">
+            <span>{toastError}</span>
+            <button type="button" onClick={() => setToastError(null)} className="underline">
+              Dismiss
+            </button>
           </div>
         </div>
       )}
@@ -292,6 +335,7 @@ export const App: React.FC = () => {
               </div>
               <input
                 type="search"
+                aria-label="Filter decks or archetypes"
                 value={libraryQuery}
                 onChange={(e) => setLibraryQuery(e.target.value)}
                 placeholder="Filter decks or archetypes..."
@@ -320,8 +364,8 @@ export const App: React.FC = () => {
                           <ColorIdentityPips colors={dk.colorIdentity} size="sm" />
                           <div className="flex items-center gap-1.5">
                             {dk.paperStatus === 'print_list' && (
-                              <span className="rounded border border-sky-500/40 bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-sky-300">
-                                Print List
+                              <span className="whitespace-nowrap rounded border border-sky-500/40 bg-sky-500/15 px-1.5 py-0.5 text-[11px] font-medium text-sky-300">
+                                Print list
                               </span>
                             )}
                             <span className="rounded border border-gold-500/40 bg-gold-500/10 px-2 py-0.5 font-mono text-xs font-bold text-gold-400">
@@ -334,7 +378,7 @@ export const App: React.FC = () => {
                           {dk.name}
                         </h2>
                         <div className="mt-0.5 text-xs text-slate-400">
-                          {dk.format} • {dk.archetype}
+                          {dk.format}, {dk.archetype}
                         </div>
                         {guide && (
                           <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-300">
@@ -344,22 +388,22 @@ export const App: React.FC = () => {
                       </div>
 
                       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-2.5 text-[11px] text-slate-400">
-                        <span className="inline-flex items-center gap-1">
+                        <span className="inline-flex items-center gap-1 whitespace-nowrap">
                           <Layers className="h-3.5 w-3.5 text-slate-500" />
                           {dk.stats.total_cards} cards
-                          {dk.stats.sideboard_cards > 0 ? ` + ${dk.stats.sideboard_cards} SB` : ''}
-                          {' • '}Avg {dk.stats.average_cmc.toFixed(2)}
+                          {dk.stats.sideboard_cards > 0 ? ` (+${dk.stats.sideboard_cards} SB)` : ''}
+                          {`, avg mana ${dk.stats.average_cmc.toFixed(2)}`}
                         </span>
                         {dk.validation.liveScryfallBans.length > 0 ? (
-                          <span className="font-semibold text-rose-300">
-                            {dk.validation.liveScryfallBans.length} Banned Alert
+                          <span className="whitespace-nowrap font-semibold text-rose-300">
+                            {dk.validation.liveScryfallBans.length} banned alerts
                           </span>
                         ) : dkLogs.length > 0 ? (
-                          <span className="font-mono text-emerald-300">
-                            {wins}-{dkLogs.length - wins} W/L
+                          <span className="whitespace-nowrap text-emerald-300 tabular-nums">
+                            <span className="font-mono">{wins}-{dkLogs.length - wins}</span> record
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-emerald-400/90">
+                          <span className="inline-flex items-center gap-1 whitespace-nowrap text-emerald-400/90">
                             <ShieldCheck className="h-3.5 w-3.5" /> Ready
                           </span>
                         )}

@@ -67,6 +67,7 @@ export const CardListTab: React.FC<CardListTabProps> = ({ deck, onOpenCard }) =>
           <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
           <input
             type="search"
+            aria-label="Search cards, types, or keywords"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search cards, types, keywords..."
@@ -127,13 +128,13 @@ export const CardListTab: React.FC<CardListTabProps> = ({ deck, onOpenCard }) =>
                 <span className="font-mono text-xs font-semibold text-gold-400">{card.qty}×</span>
                 <span className="truncate text-sm font-medium text-slate-100">{card.name}</span>
                 {card.zone === 'commander' && (
-                  <span className="shrink-0 rounded border border-gold-500/40 bg-gold-500/15 px-1.5 py-0.5 text-[9px] font-bold uppercase text-gold-400">
-                    CMD
+                  <span className="shrink-0 rounded border border-gold-500/40 bg-gold-500/15 px-1.5 py-0.5 text-[11px] font-medium text-gold-400">
+                    Commander
                   </span>
                 )}
                 {card.zone === 'sideboard' && (
-                  <span className="shrink-0 rounded border border-sky-500/40 bg-sky-500/15 px-1.5 py-0.5 text-[9px] font-bold uppercase text-sky-300">
-                    SB
+                  <span className="shrink-0 rounded border border-sky-500/40 bg-sky-500/15 px-1.5 py-0.5 text-[11px] font-medium text-sky-300">
+                    Sideboard
                   </span>
                 )}
               </div>
