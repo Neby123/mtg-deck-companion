@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { BarChart3, Calculator } from 'lucide-react';
 import {
   COLOR_LABELS,
@@ -15,6 +15,7 @@ import type { NormalizedDeck, ScryfallCard } from '../schema/deckSchema';
 interface InsightsTabProps {
   deck: NormalizedDeck;
   scryfallMap: Record<string, ScryfallCard>;
+  onSelectRole?: (role: string) => void;
 }
 
 const COLOR_BAR_CLASSES: Record<string, string> = {
@@ -25,7 +26,7 @@ const COLOR_BAR_CLASSES: Record<string, string> = {
   G: 'bg-[#5ab374]',
 };
 
-export const InsightsTab: React.FC<InsightsTabProps> = ({ deck, scryfallMap }) => {
+export const InsightsTab: React.FC<InsightsTabProps> = ({ deck, scryfallMap, onSelectRole }) => {
   const mainSize = countDeckCards(deck.cards);
   const curve = useMemo(() => computeManaCurve(deck.cards), [deck.cards]);
   const maxCurve = Math.max(1, ...curve.map((c) => c.count));
@@ -46,6 +47,11 @@ export const InsightsTab: React.FC<InsightsTabProps> = ({ deck, scryfallMap }) =
   const [hitsInDeck, setHitsInDeck] = useState(landCount);
   const [cardsDrawn, setCardsDrawn] = useState(9);
   const [minNeeded, setMinNeeded] = useState(3);
+
+  useEffect(() => {
+    setPopSize(mainSize);
+    setHitsInDeck(landCount);
+  }, [deck.id, mainSize, landCount]);
 
   const odds = hypergeometricAtLeast(popSize, hitsInDeck, cardsDrawn, minNeeded);
 
@@ -127,19 +133,36 @@ export const InsightsTab: React.FC<InsightsTabProps> = ({ deck, scryfallMap }) =
       {/* Role Counts & Card Types */}
       <div className="grid gap-4 sm:grid-cols-2">
         <section className="rounded-xl border border-slate-800 bg-slatecard p-4">
-          <h4 className="mb-2.5 text-sm font-semibold text-gold-400">Role Breakdown</h4>
+          <div className="mb-2.5 flex flex-wrap items-baseline justify-between gap-2">
+            <h4 className="text-sm font-semibold text-gold-400">Role Breakdown</h4>
+            {onSelectRole && (
+              <span className="text-[11px] text-slate-400">Tap a role to filter Cards</span>
+            )}
+          </div>
           <div className="flex flex-wrap gap-1.5">
             {Object.entries(roleCounts)
               .sort((a, b) => b[1] - a[1])
-              .map(([role, cnt]) => (
-                <span
-                  key={role}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-slate-700 bg-obsidian/70 px-2.5 py-1 text-xs text-slate-200"
-                >
-                  <span className="capitalize">{role.replace('_', ' ')}</span>
-                  <span className="font-mono font-bold text-gold-400">{cnt}</span>
-                </span>
-              ))}
+              .map(([role, cnt]) =>
+                onSelectRole ? (
+                  <button
+                    key={role}
+                    type="button"
+                    onClick={() => onSelectRole(role)}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-slate-700 bg-obsidian/70 px-2.5 py-1 text-xs text-slate-200 transition hover:border-gold-500/50 hover:text-gold-400"
+                  >
+                    <span className="capitalize">{role.replace('_', ' ')}</span>
+                    <span className="font-mono font-bold text-gold-400 tabular-nums">{cnt}</span>
+                  </button>
+                ) : (
+                  <span
+                    key={role}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-slate-700 bg-obsidian/70 px-2.5 py-1 text-xs text-slate-200"
+                  >
+                    <span className="capitalize">{role.replace('_', ' ')}</span>
+                    <span className="font-mono font-bold text-gold-400 tabular-nums">{cnt}</span>
+                  </span>
+                ),
+              )}
           </div>
         </section>
 
@@ -158,9 +181,12 @@ export const InsightsTab: React.FC<InsightsTabProps> = ({ deck, scryfallMap }) =
 
       {/* Hypergeometric Calculator */}
       <section className="rounded-xl border border-slate-800 bg-slatecard p-4">
-        <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-gold-400">
-          <Calculator className="h-4 w-4" />
-          Draw Odds Calculator (Hypergeometric)
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-sm font-semibold text-gold-400">
+            <Calculator className="h-4 w-4" />
+            Draw Odds Calculator (Hypergeometric)
+          </div>
+          <span className="font-mono text-[11px] text-slate-400">Library ({mainSize} cards)</span>
         </div>
         <div className="mb-3 flex flex-wrap gap-1.5 text-[11px]">
           <button

@@ -8,6 +8,7 @@ import {
   computeColorBalance,
   computeManaCurve,
   countDeckCards,
+  getDeckCoverCard,
   hypergeometricAtLeast,
   normalizeLookupKey,
   sampleOpeningHand,
@@ -58,22 +59,40 @@ describe('deckInsights & data grounding', () => {
     const balance = computeColorBalance(alela.cards, SCRYFALL.cards, alela.colorIdentity);
     const colors = balance.map((b) => b.color).sort();
     expect(colors).toEqual(['B', 'U', 'W']);
+    const sourceShareSum = balance.reduce((s, b) => s + b.sourceShare, 0);
+    expect(sourceShareSum).toBeCloseTo(1, 5);
+    const pipShareSum = balance.reduce((s, b) => s + b.pipShare, 0);
+    expect(pipShareSum).toBeCloseTo(1, 5);
   });
 
-  it('samples deterministic London mulligan opening hands', () => {
+  it('samples deterministic London mulligan opening hands with color coverage tracking', () => {
     const rakdos = DECKS_SEED.decks.find((d) => d.id === 'rakdosmidrange')!;
     let seed = 42;
     const rng = () => {
       seed = (seed * 1664525 + 1013904223) % 4294967296;
       return seed / 4294967296;
     };
-    const hand = sampleOpeningHand(rakdos.cards, 2, rng);
+    const hand = sampleOpeningHand(rakdos.cards, 2, rng, {
+      colorIdentity: rakdos.colorIdentity,
+      scryfallMap: SCRYFALL.cards,
+    });
     expect(hand.hand).toHaveLength(7);
     expect(hand.bottomCount).toBe(2);
     expect(hand.nextDraws).toHaveLength(5);
+    for (const c of hand.producedColorsInHand) {
+      expect(rakdos.colorIdentity).toContain(c);
+    }
+    expect(Array.isArray(hand.missingColors)).toBe(true);
   });
 
-  it('previews pending print-list upgrades non-destructively (including 2x cuts on Rakdos)', () => {
+  it('resolves cover cards for commander and non-commander decks', () => {
+    const kykar = DECKS_SEED.decks.find((d) => d.id === 'kykar')!;
+    expect(getDeckCoverCard(kykar, SCRYFALL.cards)?.name).toBe("Kykar, Wind's Fury");
+    const rakdos = DECKS_SEED.decks.find((d) => d.id === 'rakdosmidrange')!;
+    expect(getDeckCoverCard(rakdos, SCRYFALL.cards)?.name).toBe('Sheoldred, the Apocalypse');
+  });
+
+  it('previews pending print-list upgrades non-destructively (including clearing Kaalia bans and 2x cuts on Rakdos)', () => {
     const kaalia = DECKS_SEED.decks.find((d) => d.id === 'kaalia')!;
     const origCount = countDeckCards(kaalia.cards);
     const upgraded = applyPendingUpgrades(kaalia, SCRYFALL.cards);
@@ -82,11 +101,13 @@ describe('deckInsights & data grounding', () => {
     expect(names.has('Mana Crypt')).toBe(false);
     expect(names.has('Jeweled Lotus')).toBe(false);
     expect(names.has('Dockside Extortionist')).toBe(false);
+    expect(upgraded.validation.liveScryfallBans).toEqual([]);
     expect(names.has('Talisman of Indulgence')).toBe(true);
     expect(names.has('Arena of Glory')).toBe(true);
     expect(names.has('Cavern-Hoard Dragon')).toBe(true);
     // Original deck untouched
     expect(kaalia.cards.some((c) => c.name === 'Mana Crypt')).toBe(true);
+    expect(kaalia.validation.liveScryfallBans.length).toBe(3);
 
     const rakdos = DECKS_SEED.decks.find((d) => d.id === 'rakdosmidrange')!;
     const rakdosUp = applyPendingUpgrades(rakdos, SCRYFALL.cards);

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ExternalLink, RefreshCw, X } from 'lucide-react';
 import type { ScryfallCard } from '../schema/deckSchema';
-import { ManaCostPips } from './ManaPips';
+import { ManaCostPips, ManaText } from './ManaPips';
 
 interface CardModalProps {
   cardName: string | null;
@@ -92,7 +92,7 @@ export const CardModal: React.FC<CardModalProps> = ({ cardName, cardData, roles 
           )}
 
           <div className="rounded-xl border border-slate-700/70 bg-obsidian/70 p-3 text-sm leading-relaxed text-slate-200 whitespace-pre-line">
-            {displayOracle}
+            <ManaText text={displayOracle} />
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-1.5">

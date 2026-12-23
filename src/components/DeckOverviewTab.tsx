@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -9,11 +9,13 @@ import {
   Sparkles,
   Target,
 } from 'lucide-react';
-import { ManaText } from './ManaPips';
+import { countDeckCards, getDeckCoverCard, isLandCard } from '../lib/deckInsights';
+import { ManaCostPips, ManaText } from './ManaPips';
 import type {
   DeckPilotingGuide,
   DeckRatings,
   NormalizedDeck,
+  ScryfallCard,
   UserPilotingMeta,
 } from '../schema/deckSchema';
 
@@ -21,6 +23,7 @@ interface DeckOverviewTabProps {
   deck: NormalizedDeck;
   guide: DeckPilotingGuide;
   meta: UserPilotingMeta;
+  scryfallMap: Record<string, ScryfallCard>;
   onUpdateMeta: (next: UserPilotingMeta) => void;
   onOpenCard: (cardName: string) => void;
 }
@@ -39,6 +42,7 @@ export const DeckOverviewTab: React.FC<DeckOverviewTabProps> = ({
   deck,
   guide,
   meta,
+  scryfallMap,
   onUpdateMeta,
   onOpenCard,
 }) => {
@@ -46,6 +50,15 @@ export const DeckOverviewTab: React.FC<DeckOverviewTabProps> = ({
     ...guide.ratings,
     ...(meta.ratingsOverride ?? {}),
   };
+
+  const coverCard = getDeckCoverCard(deck, scryfallMap);
+  const [artFailed, setArtFailed] = useState(false);
+
+  useEffect(() => {
+    setArtFailed(false);
+  }, [deck.id]);
+
+  const landCount = countDeckCards(deck.cards.filter(isLandCard));
 
   const toggleUpgradeApplied = (cardKey: string) => {
     const exists = meta.appliedUpgradeKeys.includes(cardKey);
@@ -57,6 +70,56 @@ export const DeckOverviewTab: React.FC<DeckOverviewTabProps> = ({
 
   return (
     <div className="space-y-4">
+      {/* Commander / Deck Spotlight Card */}
+      {coverCard && (
+        <button
+          type="button"
+          onClick={() => onOpenCard(coverCard.name)}
+          className="group relative block w-full overflow-hidden rounded-xl border border-gold-500/30 bg-slatecard text-left transition hover:border-gold-500/60"
+        >
+          <div className="relative h-32 w-full overflow-hidden bg-gradient-to-br from-panel via-slatecard to-obsidian sm:h-40">
+            {coverCard.imageArtCrop && !artFailed && (
+              <img
+                src={coverCard.imageArtCrop}
+                alt={coverCard.name}
+                loading="eager"
+                fetchPriority="high"
+                onError={() => setArtFailed(true)}
+                className="h-full w-full object-cover object-[50%_22%]"
+              />
+            )}
+            <div
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-transparent"
+              aria-hidden="true"
+            />
+            <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-2 p-3.5 sm:p-4">
+              <div className="min-w-0">
+                <div className="text-[11px] font-medium text-gold-400">
+                  {deck.commander ? 'Commander' : 'Signature Card'}
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="truncate font-display text-lg font-semibold text-slate-100 sm:text-xl">
+                    {coverCard.name}
+                  </h2>
+                  <ManaCostPips manaCost={coverCard.manaCost} size="sm" />
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <span className="rounded-md border border-slate-700/90 bg-obsidian/85 px-2 py-0.5 text-slate-200 tabular-nums">
+                  {deck.stats.total_cards} cards
+                </span>
+                <span className="rounded-md border border-slate-700/90 bg-obsidian/85 px-2 py-0.5 text-slate-200 tabular-nums">
+                  {landCount} lands
+                </span>
+                <span className="rounded-md border border-slate-700/90 bg-obsidian/85 px-2 py-0.5 text-slate-200 tabular-nums">
+                  Avg {deck.stats.average_cmc.toFixed(2)}
+                </span>
+              </div>
+            </div>
+          </div>
+        </button>
+      )}
+
       {/* Housekeeping / Ban Alerts */}
       {(deck.housekeepingAlerts.length > 0 || deck.validation.liveScryfallBans.length > 0) && (
         <section className="rounded-xl border border-amber-500/40 bg-amber-950/25 p-4">

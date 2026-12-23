@@ -38,7 +38,7 @@ import {
   savePilotingMeta,
   type PersistenceStatus,
 } from './db/database';
-import { applyPendingUpgrades, normalizeLookupKey } from './lib/deckInsights';
+import { applyPendingUpgrades, getDeckCoverCard, normalizeLookupKey } from './lib/deckInsights';
 import type {
   DecksSeedPayload,
   GameLogEntry,
@@ -52,6 +52,7 @@ const DECKS_SEED = decksSeedRaw as unknown as DecksSeedPayload;
 const SCRYFALL_SNAPSHOT = scryfallSnapshotRaw as unknown as ScryfallSnapshot;
 
 type TabKey = 'overview' | 'mechanics' | 'hands' | 'tutors' | 'insights' | 'cards' | 'tracker';
+type SortKey = 'name' | 'rating' | 'cmc';
 
 const TABS: { key: TabKey; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { key: 'overview', label: 'Play Guide', icon: Sparkles },
@@ -63,12 +64,21 @@ const TABS: { key: TabKey; label: string; icon: React.ComponentType<{ className?
   { key: 'tracker', label: 'Tracker', icon: Swords },
 ];
 
+interface HistoryNavState {
+  view: 'library' | 'deck' | 'card';
+  deckId: string | null;
+  cardName: string | null;
+}
+
 export const App: React.FC = () => {
   const syncAdapter = useMemo(() => createSyncAdapter(), []);
   const [selectedDeckId, setSelectedDeckId] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<TabKey>('overview');
   const [paperFilter, setPaperFilter] = useState<'all' | 'owned' | 'print_list'>('all');
+  const [sortBy, setSortBy] = useState<SortKey>('name');
   const [libraryQuery, setLibraryQuery] = useState('');
+  const [pendingCardRole, setPendingCardRole] = useState<string | undefined>(undefined);
+  const [failedArtIds, setFailedArtIds] = useState<Record<string, boolean>>({});
 
   const [metaMap, setMetaMap] = useState<Record<string, UserPilotingMeta>>({});
   const [gameLogs, setGameLogs] = useState<GameLogEntry[]>([]);
@@ -80,6 +90,8 @@ export const App: React.FC = () => {
   const [modalCardRoles, setModalCardRoles] = useState<string[]>([]);
   const [toastError, setToastError] = useState<string | null>(null);
   const metaSaveSeqRef = useRef<Record<string, number>>({});
+  const fromPopStateRef = useRef(false);
+  const tabButtonRefs = useRef<Partial<Record<TabKey, HTMLButtonElement | null>>>({});
 
   const loadLocalData = useCallback(async () => {
     const [allMeta, allLogs] = await Promise.all([
@@ -140,13 +152,67 @@ export const App: React.FC = () => {
     };
   }, [syncAdapter, loadLocalData]);
 
+  // Android back-gesture / browser History API integration (modal -> deck -> library)
+  useEffect(() => {
+    const onPopState = (e: PopStateEvent) => {
+      const state = e.state as Partial<HistoryNavState> | null;
+      fromPopStateRef.current = true;
+      if (state?.view === 'card' && state.cardName) {
+        setSelectedDeckId(state.deckId ?? null);
+        setModalCardName(state.cardName);
+      } else if (state?.view === 'deck' && state.deckId) {
+        setModalCardName(null);
+        setSelectedDeckId(state.deckId);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } else {
+        setModalCardName(null);
+        setSelectedDeckId(null);
+        setActiveTab('overview');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+      window.setTimeout(() => {
+        fromPopStateRef.current = false;
+      }, 0);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const pushNavHistory = useCallback((state: HistoryNavState) => {
+    if (fromPopStateRef.current || typeof window === 'undefined') return;
+    const cur = window.history.state as Partial<HistoryNavState> | null;
+    if (cur?.view === state.view && cur?.deckId === state.deckId && cur?.cardName === state.cardName) {
+      return;
+    }
+    window.history.pushState(state, '');
+  }, []);
+
+  const selectDeck = useCallback(
+    (deckId: string) => {
+      setSelectedDeckId(deckId);
+      setActiveTab('overview');
+      setPendingCardRole(undefined);
+      pushNavHistory({ view: 'deck', deckId, cardName: null });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    },
+    [pushNavHistory],
+  );
+
+  const backToLibrary = useCallback(() => {
+    setSelectedDeckId(null);
+    setActiveTab('overview');
+    setModalCardName(null);
+    setPendingCardRole(undefined);
+    pushNavHistory({ view: 'library', deckId: null, cardName: null });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pushNavHistory]);
+
   const handleUpdateMeta = async (next: UserPilotingMeta) => {
     const seq = (metaSaveSeqRef.current[next.deckId] ?? 0) + 1;
     metaSaveSeqRef.current[next.deckId] = seq;
     setMetaMap((prev) => ({ ...prev, [next.deckId]: next }));
     try {
       const saved = await savePilotingMeta(next);
-      // Only apply the resolved save if no newer local edit superseded it
       if (metaSaveSeqRef.current[next.deckId] === seq) {
         setMetaMap((prev) => ({ ...prev, [saved.deckId]: saved }));
       }
@@ -187,34 +253,6 @@ export const App: React.FC = () => {
     }
   };
 
-  const openCard = (cardName: string, roles: string[] = []) => {
-    setModalCardName(cardName);
-    setModalCardRoles(roles);
-  };
-
-  const modalCardData = useMemo(() => {
-    if (!modalCardName) return null;
-    const key = normalizeLookupKey(modalCardName);
-    return (
-      SCRYFALL_SNAPSHOT.cards[key] ??
-      SCRYFALL_SNAPSHOT.cards[normalizeLookupKey(modalCardName.split(' // ')[0])] ??
-      null
-    );
-  }, [modalCardName]);
-
-  const filteredDecks = useMemo(() => {
-    const q = libraryQuery.trim().toLowerCase();
-    return DECKS_SEED.decks.filter((dk) => {
-      if (paperFilter !== 'all' && dk.paperStatus !== paperFilter) return false;
-      if (!q) return true;
-      return (
-        dk.name.toLowerCase().includes(q) ||
-        dk.archetype.toLowerCase().includes(q) ||
-        dk.format.toLowerCase().includes(q)
-      );
-    });
-  }, [paperFilter, libraryQuery]);
-
   const rawSelectedDeck: NormalizedDeck | null = useMemo(
     () => DECKS_SEED.decks.find((d) => d.id === selectedDeckId) ?? null,
     [selectedDeckId],
@@ -240,21 +278,104 @@ export const App: React.FC = () => {
     return rawSelectedDeck;
   }, [rawSelectedDeck, selectedMeta]);
 
+  const openCard = useCallback(
+    (cardName: string, roles: string[] = []) => {
+      let resolvedRoles = roles;
+      if (resolvedRoles.length === 0 && activeDeck) {
+        const k = normalizeLookupKey(cardName);
+        const frontKey = normalizeLookupKey(cardName.split(' // ')[0]);
+        const pool = activeDeck.commander
+          ? [activeDeck.commander, ...activeDeck.cards, ...activeDeck.sideboard]
+          : [...activeDeck.cards, ...activeDeck.sideboard];
+        const match = pool.find(
+          (c) =>
+            c.cardKey === k ||
+            normalizeLookupKey(c.name) === k ||
+            normalizeLookupKey(c.name.split(' // ')[0]) === frontKey,
+        );
+        if (match) resolvedRoles = match.roles;
+      }
+      setModalCardName(cardName);
+      setModalCardRoles(resolvedRoles);
+      pushNavHistory({ view: 'card', deckId: selectedDeckId, cardName });
+    },
+    [activeDeck, pushNavHistory, selectedDeckId],
+  );
+
+  const closeCard = useCallback(() => {
+    setModalCardName(null);
+    if (typeof window !== 'undefined' && (window.history.state as Partial<HistoryNavState> | null)?.view === 'card') {
+      window.history.back();
+    }
+  }, []);
+
+  const handleSelectTab = (key: TabKey) => {
+    setActiveTab(key);
+    tabButtonRefs.current[key]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  };
+
+  const handleJumpToRole = useCallback((role: string) => {
+    setPendingCardRole(role);
+    setActiveTab('cards');
+    tabButtonRefs.current.cards?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const modalCardData = useMemo(() => {
+    if (!modalCardName) return null;
+    const key = normalizeLookupKey(modalCardName);
+    return (
+      SCRYFALL_SNAPSHOT.cards[key] ??
+      SCRYFALL_SNAPSHOT.cards[normalizeLookupKey(modalCardName.split(' // ')[0])] ??
+      null
+    );
+  }, [modalCardName]);
+
+  const { ownedCount, printListCount } = useMemo(() => {
+    let owned = 0;
+    let printList = 0;
+    for (const dk of DECKS_SEED.decks) {
+      if (dk.paperStatus === 'print_list') printList += 1;
+      else owned += 1;
+    }
+    return { ownedCount: owned, printListCount: printList };
+  }, []);
+
+  const filteredDecks = useMemo(() => {
+    const q = libraryQuery.trim().toLowerCase();
+    const list = DECKS_SEED.decks.filter((dk) => {
+      if (paperFilter !== 'all' && dk.paperStatus !== paperFilter) return false;
+      if (!q) return true;
+      return (
+        dk.name.toLowerCase().includes(q) ||
+        dk.archetype.toLowerCase().includes(q) ||
+        dk.format.toLowerCase().includes(q)
+      );
+    });
+    return list.sort((a, b) => {
+      if (sortBy === 'rating') {
+        const ra = metaMap[a.id]?.ratingsOverride?.overall ?? PILOTING_GUIDES_BY_ID[a.id]?.ratings.overall ?? 0;
+        const rb = metaMap[b.id]?.ratingsOverride?.overall ?? PILOTING_GUIDES_BY_ID[b.id]?.ratings.overall ?? 0;
+        if (rb !== ra) return rb - ra;
+      } else if (sortBy === 'cmc') {
+        if (a.stats.average_cmc !== b.stats.average_cmc) return a.stats.average_cmc - b.stats.average_cmc;
+      }
+      return a.name.localeCompare(b.name);
+    });
+  }, [paperFilter, libraryQuery, sortBy, metaMap]);
+
   const selectedGuide = rawSelectedDeck ? PILOTING_GUIDES_BY_ID[rawSelectedDeck.id] : null;
 
   return (
     <div className="min-h-dvh flex flex-col">
       {/* Sticky App Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-800/90 bg-obsidian/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
+      <header className="sticky top-0 z-30 h-[61px] border-b border-slate-800/90 bg-obsidian/95 backdrop-blur-md">
+        <div className="mx-auto flex h-full max-w-5xl items-center justify-between gap-3 px-4">
           <div className="flex min-w-0 items-center gap-2.5">
             {selectedDeckId ? (
               <button
                 type="button"
-                onClick={() => {
-                  setSelectedDeckId(null);
-                  setActiveTab('overview');
-                }}
+                onClick={backToLibrary}
                 className="rounded-lg border border-slate-700 bg-panel p-2 text-slate-200 hover:border-gold-500/50"
                 aria-label="Back to deck library"
               >
@@ -310,20 +431,20 @@ export const App: React.FC = () => {
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-4 pb-10">
         {!rawSelectedDeck || !activeDeck || !selectedMeta || !selectedGuide ? (
           <div className="space-y-4">
-            {/* Filter Controls */}
+            {/* Filter & Sort Controls */}
             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-1.5 text-xs">
+              <div className="flex flex-wrap items-center gap-1.5 text-xs">
                 <Filter className="mr-0.5 h-3.5 w-3.5 text-slate-400" />
                 {([
                   ['all', `All Paper (${DECKS_SEED.deckCount})`],
-                  ['owned', 'Owned (8)'],
-                  ['print_list', 'Print List (1)'],
+                  ['owned', `Owned (${ownedCount})`],
+                  ['print_list', `Print List (${printListCount})`],
                 ] as const).map(([val, label]) => (
                   <button
                     key={val}
                     type="button"
                     onClick={() => setPaperFilter(val)}
-                    className={`rounded-lg border px-2.5 py-1.5 ${
+                    className={`whitespace-nowrap rounded-lg border px-2.5 py-1.5 ${
                       paperFilter === val
                         ? 'border-gold-500/50 bg-gold-500/15 font-semibold text-gold-400'
                         : 'border-slate-800 bg-slatecard text-slate-300 hover:border-slate-600'
@@ -333,14 +454,26 @@ export const App: React.FC = () => {
                   </button>
                 ))}
               </div>
-              <input
-                type="search"
-                aria-label="Filter decks or archetypes"
-                value={libraryQuery}
-                onChange={(e) => setLibraryQuery(e.target.value)}
-                placeholder="Filter decks or archetypes..."
-                className="w-full rounded-lg border border-slate-700 bg-slatecard px-3 py-1.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-gold-500 focus:outline-none sm:w-64"
-              />
+              <div className="flex items-center gap-2">
+                <select
+                  aria-label="Sort decks"
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as SortKey)}
+                  className="shrink-0 rounded-lg border border-slate-700 bg-slatecard px-2.5 py-1.5 text-xs text-slate-200 focus:border-gold-500 focus:outline-none"
+                >
+                  <option value="name">Sort: Name</option>
+                  <option value="rating">Sort: Highest Rated</option>
+                  <option value="cmc">Sort: Lowest Avg Mana</option>
+                </select>
+                <input
+                  type="search"
+                  aria-label="Filter decks or archetypes"
+                  value={libraryQuery}
+                  onChange={(e) => setLibraryQuery(e.target.value)}
+                  placeholder="Filter decks..."
+                  className="w-full min-w-0 rounded-lg border border-slate-700 bg-slatecard px-3 py-1.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-gold-500 focus:outline-none sm:w-48"
+                />
+              </div>
             </div>
 
             {/* Deck Library Grid */}
@@ -352,42 +485,64 @@ export const App: React.FC = () => {
                   const overall = m?.ratingsOverride?.overall ?? guide?.ratings.overall ?? 7;
                   const dkLogs = gameLogs.filter((l) => !l.deleted && l.deckId === dk.id);
                   const wins = dkLogs.filter((l) => l.result === 'win').length;
+                  const coverCard = getDeckCoverCard(dk, SCRYFALL_SNAPSHOT.cards);
+                  const showArt = Boolean(coverCard?.imageArtCrop && !failedArtIds[dk.id]);
                   return (
                     <button
                       key={dk.id}
                       type="button"
-                      onClick={() => setSelectedDeckId(dk.id)}
-                      className="group flex flex-col justify-between rounded-2xl border border-slate-800 bg-slatecard p-4 text-left transition hover:border-gold-500/55 hover:bg-panel/80"
+                      onClick={() => selectDeck(dk.id)}
+                      className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-800 bg-slatecard text-left transition hover:border-gold-500/55 hover:bg-panel/80"
                     >
-                      <div>
-                        <div className="mb-2 flex items-start justify-between gap-2">
-                          <ColorIdentityPips colors={dk.colorIdentity} size="sm" />
-                          <div className="flex items-center gap-1.5">
-                            {dk.paperStatus === 'print_list' && (
-                              <span className="whitespace-nowrap rounded border border-sky-500/40 bg-sky-500/15 px-1.5 py-0.5 text-[11px] font-medium text-sky-300">
-                                Print list
+                      <div className="w-full">
+                        {/* Art Crop Banner Strip */}
+                        <div className="relative h-20 w-full overflow-hidden bg-gradient-to-br from-panel via-slatecard to-obsidian">
+                          {showArt && coverCard && (
+                            <img
+                              src={coverCard.imageArtCrop}
+                              alt=""
+                              loading="lazy"
+                              onError={() =>
+                                setFailedArtIds((prev) => ({ ...prev, [dk.id]: true }))
+                              }
+                              className="h-full w-full object-cover object-[50%_22%]"
+                            />
+                          )}
+                          <div
+                            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slatecard via-slatecard/35 to-transparent"
+                            aria-hidden="true"
+                          />
+                          <div className="absolute inset-x-3 top-2.5 flex items-center justify-between gap-2">
+                            <ColorIdentityPips colors={dk.colorIdentity} size="sm" />
+                            <div className="flex items-center gap-1.5">
+                              {dk.paperStatus === 'print_list' && (
+                                <span className="whitespace-nowrap rounded border border-sky-400/50 bg-obsidian/80 px-1.5 py-0.5 text-[11px] font-medium text-sky-300">
+                                  Print list
+                                </span>
+                              )}
+                              <span className="rounded border border-gold-500/50 bg-obsidian/80 px-2 py-0.5 font-mono text-xs font-bold text-gold-400 tabular-nums">
+                                {overall}/10
                               </span>
-                            )}
-                            <span className="rounded border border-gold-500/40 bg-gold-500/10 px-2 py-0.5 font-mono text-xs font-bold text-gold-400">
-                              {overall}/10
-                            </span>
+                            </div>
                           </div>
                         </div>
 
-                        <h2 className="font-display text-lg font-semibold text-slate-100 group-hover:text-gold-400">
-                          {dk.name}
-                        </h2>
-                        <div className="mt-0.5 text-xs text-slate-400">
-                          {dk.format}, {dk.archetype}
+                        <div className="px-4 pb-2 pt-2">
+                          <h2 className="font-display text-lg font-semibold text-slate-100 group-hover:text-gold-400">
+                            {dk.name}
+                          </h2>
+                          <div className="mt-0.5 text-xs text-slate-400">
+                            {dk.format}, {dk.archetype}
+                          </div>
+                          {guide && (
+                            <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-300">
+                              <ManaText text={guide.summary} />
+                            </p>
+                          )}
                         </div>
-                        {guide && (
-                          <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-300">
-                            <ManaText text={guide.summary} />
-                          </p>
-                        )}
                       </div>
 
-                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-2.5 text-[11px] text-slate-400">
+                      <div className="mx-4 mt-1 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pb-3.5 pt-2.5 text-[11px] text-slate-400">
                         <span className="inline-flex items-center gap-1 whitespace-nowrap">
                           <Layers className="h-3.5 w-3.5 text-slate-500" />
                           {dk.stats.total_cards} cards
@@ -400,7 +555,10 @@ export const App: React.FC = () => {
                           </span>
                         ) : dkLogs.length > 0 ? (
                           <span className="whitespace-nowrap text-emerald-300 tabular-nums">
-                            <span className="font-mono">{wins}-{dkLogs.length - wins}</span> record
+                            <span className="font-mono">
+                              {wins}-{dkLogs.length - wins}
+                            </span>{' '}
+                            record
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-1 whitespace-nowrap text-emerald-400/90">
@@ -416,16 +574,22 @@ export const App: React.FC = () => {
           </div>
         ) : (
           <div className="space-y-4">
-            {/* Deck Tabs */}
+            {/* Sticky Accessible Deck Tabs */}
             <nav
+              role="tablist"
               aria-label="Deck sections"
-              className="flex gap-1.5 overflow-x-auto pb-1"
+              className="sticky top-[61px] z-20 -mx-4 flex gap-1.5 overflow-x-auto border-b border-slate-800/70 bg-obsidian/95 px-4 py-2 backdrop-blur-md"
             >
               {TABS.map(({ key, label, icon: Icon }) => (
                 <button
                   key={key}
+                  ref={(el) => {
+                    tabButtonRefs.current[key] = el;
+                  }}
                   type="button"
-                  onClick={() => setActiveTab(key)}
+                  role="tab"
+                  aria-selected={activeTab === key}
+                  onClick={() => handleSelectTab(key)}
                   className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition ${
                     activeTab === key
                       ? 'border-gold-500/60 bg-gold-500/15 text-gold-400'
@@ -446,9 +610,10 @@ export const App: React.FC = () => {
 
             {activeTab === 'overview' && (
               <DeckOverviewTab
-                deck={rawSelectedDeck}
+                deck={activeDeck}
                 guide={selectedGuide}
                 meta={selectedMeta}
+                scryfallMap={SCRYFALL_SNAPSHOT.cards}
                 onUpdateMeta={handleUpdateMeta}
                 onOpenCard={(name) => openCard(name)}
               />
@@ -464,6 +629,7 @@ export const App: React.FC = () => {
               <HandSimulatorTab
                 deck={activeDeck}
                 guide={selectedGuide}
+                scryfallMap={SCRYFALL_SNAPSHOT.cards}
                 onOpenCard={(name) => openCard(name)}
               />
             )}
@@ -475,10 +641,20 @@ export const App: React.FC = () => {
               />
             )}
             {activeTab === 'insights' && (
-              <InsightsTab deck={activeDeck} scryfallMap={SCRYFALL_SNAPSHOT.cards} />
+              <InsightsTab
+                deck={activeDeck}
+                scryfallMap={SCRYFALL_SNAPSHOT.cards}
+                onSelectRole={handleJumpToRole}
+              />
             )}
             {activeTab === 'cards' && (
-              <CardListTab deck={activeDeck} onOpenCard={openCard} />
+              <CardListTab
+                deck={activeDeck}
+                scryfallMap={SCRYFALL_SNAPSHOT.cards}
+                initialRole={pendingCardRole}
+                onClearInitialRole={() => setPendingCardRole(undefined)}
+                onOpenCard={openCard}
+              />
             )}
             {activeTab === 'tracker' && (
               <TrackerTab
@@ -497,7 +673,7 @@ export const App: React.FC = () => {
         cardName={modalCardName}
         cardData={modalCardData}
         roles={modalCardRoles}
-        onClose={() => setModalCardName(null)}
+        onClose={closeCard}
       />
 
       <BackupDialog

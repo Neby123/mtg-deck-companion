@@ -107,6 +107,7 @@ export function computeColorBalance(
       }
     }
     for (const color of MANA_COLORS) {
+      if (allowedSet && !allowedSet.has(color)) continue;
       if (produced.has(color)) {
         sources[color] += card.qty;
       }
@@ -203,6 +204,11 @@ export function expandDeckCards(cards: DeckCard[]): DeckCard[] {
   return expanded;
 }
 
+export interface OpeningHandOptions {
+  colorIdentity?: string[];
+  scryfallMap?: Record<string, ScryfallCard>;
+}
+
 export interface OpeningHandSample {
   hand: DeckCard[];
   nextDraws: DeckCard[];
@@ -212,12 +218,15 @@ export interface OpeningHandSample {
   avgNonLandCmc: number;
   hasEarlyPlay: boolean;
   hasRampOrDraw: boolean;
+  producedColorsInHand: string[];
+  missingColors: string[];
 }
 
 export function sampleOpeningHand(
   cards: DeckCard[],
   mulliganCount = 0,
   rng: () => number = Math.random,
+  options?: OpeningHandOptions,
 ): OpeningHandSample {
   const pool = expandDeckCards(cards);
   for (let i = pool.length - 1; i > 0; i--) {
@@ -235,6 +244,73 @@ export function sampleOpeningHand(
   const hasEarlyPlay = nonLands.some((c) => c.cmc <= 2);
   const hasRampOrDraw = nonLands.some((c) => c.roles.includes('ramp') || c.roles.includes('draw'));
 
+  const allowedColors = (options?.colorIdentity ?? []).map((c) => c.toUpperCase());
+  const allowedSet = allowedColors.length > 0 ? new Set(allowedColors) : null;
+  const producedSet = new Set<string>();
+  const scryfallMap = options?.scryfallMap;
+
+  const addProducedFromCard = (card: DeckCard) => {
+    const snap = scryfallMap?.[card.cardKey];
+    const produced = snap?.producedMana ?? [];
+    if (produced.length > 0) {
+      for (const c of produced) {
+        const up = c.toUpperCase();
+        if (up !== 'C' && (!allowedSet || allowedSet.has(up))) {
+          producedSet.add(up);
+        }
+      }
+      return;
+    }
+    const lowerText = (snap?.oracleText ?? '').toLowerCase();
+    if (
+      lowerText.includes('any color') ||
+      lowerText.includes("commander's color identity") ||
+      lowerText.includes('search your library for a')
+    ) {
+      if (allowedSet) {
+        for (const c of allowedSet) producedSet.add(c);
+      } else {
+        for (const c of MANA_COLORS) producedSet.add(c);
+      }
+      return;
+    }
+    for (const c of card.colorIdentity) {
+      const up = c.toUpperCase();
+      if (!allowedSet || allowedSet.has(up)) {
+        producedSet.add(up);
+      }
+    }
+  };
+
+  const landProducedSet = new Set<string>();
+  for (const land of lands) {
+    const before = new Set(producedSet);
+    addProducedFromCard(land);
+    for (const c of producedSet) {
+      if (!before.has(c)) landProducedSet.add(c);
+    }
+    // Also ensure already-known colors produced by this land are tracked
+    const snap = scryfallMap?.[land.cardKey];
+    if (snap?.producedMana?.length) {
+      for (const c of snap.producedMana) {
+        const up = c.toUpperCase();
+        if (up !== 'C' && (!allowedSet || allowedSet.has(up))) landProducedSet.add(up);
+      }
+    }
+  }
+  for (const rock of nonLands) {
+    if (rock.cmc <= 2 && rock.roles.includes('ramp') && rock.typeLine.toLowerCase().includes('artifact')) {
+      addProducedFromCard(rock);
+    }
+  }
+
+  const orderedAllowed = MANA_COLORS.filter((c) => !allowedSet || allowedSet.has(c));
+  const producedColorsInHand = orderedAllowed.filter((c) => producedSet.has(c));
+  const missingColors =
+    allowedSet && allowedColors.length > 0
+      ? orderedAllowed.filter((c) => !landProducedSet.has(c))
+      : [];
+
   return {
     hand,
     nextDraws,
@@ -244,7 +320,35 @@ export function sampleOpeningHand(
     avgNonLandCmc,
     hasEarlyPlay,
     hasRampOrDraw,
+    producedColorsInHand,
+    missingColors,
   };
+}
+
+export function getDeckCoverCard(
+  deck: NormalizedDeck,
+  scryfallMap: Record<string, ScryfallCard>,
+): ScryfallCard | null {
+  const lookup = (name: string): ScryfallCard | null => {
+    const k = normalizeLookupKey(name);
+    return (
+      scryfallMap[k] ??
+      scryfallMap[normalizeLookupKey(name.split(' // ')[0])] ??
+      null
+    );
+  };
+  if (deck.commander) {
+    return lookup(deck.commander.name);
+  }
+  for (const preferred of [
+    'sheoldred, the apocalypse',
+    'fable of the mirror-breaker // reflection of kiki-jiki',
+    'thoughtseize',
+  ]) {
+    if (scryfallMap[preferred]) return scryfallMap[preferred];
+  }
+  const firstNonLand = deck.cards.find((c) => !isLandCard(c)) ?? deck.cards[0];
+  return firstNonLand ? lookup(firstNonLand.name) : null;
 }
 
 /**
@@ -319,9 +423,29 @@ export function applyPendingUpgrades(
     if (pt.count > 0) curveObj[pt.bucket] = pt.count;
   }
 
+  const remainingKeys = new Set<string>();
+  if (deck.commander) {
+    remainingKeys.add(normalizeLookupKey(deck.commander.name));
+    remainingKeys.add(normalizeLookupKey(deck.commander.name.split(' // ')[0]));
+  }
+  for (const c of [...cards, ...deck.sideboard]) {
+    if (c.qty > 0) {
+      remainingKeys.add(normalizeLookupKey(c.name));
+      remainingKeys.add(normalizeLookupKey(c.name.split(' // ')[0]));
+    }
+  }
+  const liveScryfallBans = deck.validation.liveScryfallBans.filter((name) => {
+    const k = normalizeLookupKey(name);
+    return remainingKeys.has(k) || remainingKeys.has(normalizeLookupKey(name.split(' // ')[0]));
+  });
+
   return {
     ...deck,
     cards,
+    validation: {
+      ...deck.validation,
+      liveScryfallBans,
+    },
     stats: {
       total_cards: totalMain + (deck.commander ? 1 : 0),
       main_deck_size: totalMain,

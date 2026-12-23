@@ -1,6 +1,77 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { History, Minus, Plus, RotateCcw, Save, Trash2 } from 'lucide-react';
 import type { DeckPilotingGuide, GameLogEntry, NormalizedDeck } from '../schema/deckSchema';
+import { ManaText } from './ManaPips';
+
+const LIVE_STATE_STORAGE_KEY = 'spellbook-pilot:live-game:v1';
+
+interface LiveGameState {
+  life: number;
+  turn: number;
+  cmdTaxCount: number;
+  poison: number;
+  cmdDamage: [number, number, number];
+  checkedReminders: Record<number, boolean>;
+}
+
+function defaultLiveState(startingLife: number): LiveGameState {
+  return {
+    life: startingLife,
+    turn: 1,
+    cmdTaxCount: 0,
+    poison: 0,
+    cmdDamage: [0, 0, 0],
+    checkedReminders: {},
+  };
+}
+
+function readAllLiveStates(): Record<string, LiveGameState> {
+  try {
+    const raw = localStorage.getItem(LIVE_STATE_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as unknown;
+    return parsed && typeof parsed === 'object' ? (parsed as Record<string, LiveGameState>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function loadLiveState(deckId: string, startingLife: number): LiveGameState {
+  const saved = readAllLiveStates()[deckId];
+  if (!saved || typeof saved !== 'object') return defaultLiveState(startingLife);
+  const cmdArr = Array.isArray(saved.cmdDamage) && saved.cmdDamage.length === 3
+    ? ([
+        Math.max(0, Math.min(40, Number(saved.cmdDamage[0]) || 0)),
+        Math.max(0, Math.min(40, Number(saved.cmdDamage[1]) || 0)),
+        Math.max(0, Math.min(40, Number(saved.cmdDamage[2]) || 0)),
+      ] as [number, number, number])
+    : ([0, 0, 0] as [number, number, number]);
+  return {
+    life: typeof saved.life === 'number' && Number.isFinite(saved.life) ? saved.life : startingLife,
+    turn: typeof saved.turn === 'number' && Number.isFinite(saved.turn) ? Math.max(1, saved.turn) : 1,
+    cmdTaxCount:
+      typeof saved.cmdTaxCount === 'number' && Number.isFinite(saved.cmdTaxCount)
+        ? Math.max(0, saved.cmdTaxCount)
+        : 0,
+    poison:
+      typeof saved.poison === 'number' && Number.isFinite(saved.poison)
+        ? Math.max(0, Math.min(20, saved.poison))
+        : 0,
+    cmdDamage: cmdArr,
+    checkedReminders:
+      saved.checkedReminders && typeof saved.checkedReminders === 'object' ? saved.checkedReminders : {},
+  };
+}
+
+function saveLiveState(deckId: string, state: LiveGameState): void {
+  try {
+    const all = readAllLiveStates();
+    all[deckId] = state;
+    localStorage.setItem(LIVE_STATE_STORAGE_KEY, JSON.stringify(all));
+  } catch {
+    // Graceful no-op when storage is unavailable
+  }
+}
 
 interface TrackerTabProps {
   deck: NormalizedDeck;
@@ -26,10 +97,10 @@ export const TrackerTab: React.FC<TrackerTabProps> = ({
   onDeleteLog,
 }) => {
   const startingLife = deck.formatKey === 'pioneer' ? 20 : 40;
-  const [life, setLife] = useState(startingLife);
-  const [turn, setTurn] = useState(1);
-  const [cmdDamage, setCmdDamage] = useState<[number, number, number]>([0, 0, 0]);
-  const [checkedReminders, setCheckedReminders] = useState<Record<number, boolean>>({});
+  const [live, setLive] = useState<LiveGameState>(() => loadLiveState(deck.id, startingLife));
+  const [lifeDelta, setLifeDelta] = useState<number>(0);
+  const deltaTimerRef = useRef<number | null>(null);
+  const loadedDeckIdRef = useRef<string>(deck.id);
 
   const [result, setResult] = useState<'win' | 'loss' | 'draw'>('win');
   const [opponents, setOpponents] = useState(deck.formatKey === 'pioneer' ? 1 : 3);
@@ -37,23 +108,73 @@ export const TrackerTab: React.FC<TrackerTabProps> = ({
   const [notes, setNotes] = useState('');
   const [saving, setSaving] = useState(false);
 
+  // Sync live state when switching decks
+  useEffect(() => {
+    if (loadedDeckIdRef.current !== deck.id) {
+      loadedDeckIdRef.current = deck.id;
+      setLive(loadLiveState(deck.id, startingLife));
+      setOpponents(deck.formatKey === 'pioneer' ? 1 : 3);
+      setLifeDelta(0);
+      if (deltaTimerRef.current !== null) {
+        window.clearTimeout(deltaTimerRef.current);
+        deltaTimerRef.current = null;
+      }
+    }
+  }, [deck.id, deck.formatKey, startingLife]);
+
+  // Persist live state on every change
+  useEffect(() => {
+    if (loadedDeckIdRef.current === deck.id) {
+      saveLiveState(deck.id, live);
+    }
+  }, [deck.id, live]);
+
+  useEffect(() => {
+    return () => {
+      if (deltaTimerRef.current !== null) {
+        window.clearTimeout(deltaTimerRef.current);
+      }
+    };
+  }, []);
+
+  const mvpSuggestions = useMemo(() => {
+    const names = new Set<string>();
+    if (deck.commander) names.add(deck.commander.name);
+    for (const c of deck.cards) names.add(c.name);
+    return Array.from(names).sort((a, b) => a.localeCompare(b));
+  }, [deck.commander, deck.cards]);
+
   const visibleLogs = gameLogs.filter((l) => !l.deleted && l.deckId === deck.id);
   const wins = visibleLogs.filter((l) => l.result === 'win').length;
   const winRate = visibleLogs.length > 0 ? Math.round((wins / visibleLogs.length) * 100) : null;
 
+  const adjustLife = (delta: number) => {
+    setLive((prev) => ({ ...prev, life: prev.life + delta }));
+    setLifeDelta((prev) => prev + delta);
+    if (deltaTimerRef.current !== null) {
+      window.clearTimeout(deltaTimerRef.current);
+    }
+    deltaTimerRef.current = window.setTimeout(() => {
+      setLifeDelta(0);
+      deltaTimerRef.current = null;
+    }, 3000);
+  };
+
   const adjustCmd = (seat: 0 | 1 | 2, delta: number) => {
-    setCmdDamage((prev) => {
-      const copy: [number, number, number] = [...prev];
+    setLive((prev) => {
+      const copy: [number, number, number] = [...prev.cmdDamage];
       copy[seat] = Math.max(0, Math.min(40, copy[seat] + delta));
-      return copy;
+      return { ...prev, cmdDamage: copy };
     });
   };
 
   const resetGame = () => {
-    setLife(startingLife);
-    setTurn(1);
-    setCmdDamage([0, 0, 0]);
-    setCheckedReminders({});
+    setLive(defaultLiveState(startingLife));
+    setLifeDelta(0);
+    if (deltaTimerRef.current !== null) {
+      window.clearTimeout(deltaTimerRef.current);
+      deltaTimerRef.current = null;
+    }
   };
 
   const handleRecordGame = async (e: React.FormEvent) => {
@@ -65,7 +186,7 @@ export const TrackerTab: React.FC<TrackerTabProps> = ({
         playedAt: new Date().toISOString(),
         result,
         opponents: Math.max(1, Math.min(6, opponents)),
-        turnCount: turn,
+        turnCount: live.turn,
         mvpCard: mvpCard.trim() || undefined,
         notes: notes.trim(),
       });
@@ -76,12 +197,17 @@ export const TrackerTab: React.FC<TrackerTabProps> = ({
     }
   };
 
+  const datalistId = `mvp-cards-${deck.id}`;
+
   return (
     <div className="space-y-4">
       {/* Live Counter */}
       <section className="rounded-xl border border-slate-800 bg-slatecard p-4">
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-gold-400">Live Game Counter</h3>
+          <div>
+            <h3 className="text-sm font-semibold text-gold-400">Live Game Counter</h3>
+            <p className="text-[11px] text-slate-400">Saved automatically across tab switches and reloads.</p>
+          </div>
           <button
             type="button"
             onClick={resetGame}
@@ -92,15 +218,29 @@ export const TrackerTab: React.FC<TrackerTabProps> = ({
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
-          <div className="flex flex-col items-center justify-center rounded-xl border border-gold-500/30 bg-obsidian/70 p-4">
+          <div className="relative flex flex-col items-center justify-center rounded-xl border border-gold-500/30 bg-obsidian/70 p-4">
             <div className="text-xs text-slate-400">Life total</div>
-            <div className="my-1 font-mono text-5xl font-bold text-gold-400">{life}</div>
+            <div className="my-1 flex items-center gap-2">
+              <div className="font-mono text-5xl font-bold text-gold-400 tabular-nums">{live.life}</div>
+              {lifeDelta !== 0 && (
+                <span
+                  aria-live="polite"
+                  className={`rounded-md border px-2 py-0.5 font-mono text-xs font-bold tabular-nums ${
+                    lifeDelta > 0
+                      ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
+                      : 'border-rose-500/40 bg-rose-500/15 text-rose-300'
+                  }`}
+                >
+                  {lifeDelta > 0 ? `+${lifeDelta}` : lifeDelta}
+                </span>
+              )}
+            </div>
             <div className="mt-2 flex items-center gap-2">
               {[-5, -1, 1, 5].map((delta) => (
                 <button
                   key={delta}
                   type="button"
-                  onClick={() => setLife((l) => l + delta)}
+                  onClick={() => adjustLife(delta)}
                   className="rounded-lg border border-slate-700 bg-panel px-3 py-1.5 font-mono text-sm font-semibold text-slate-100 hover:border-gold-500/50 active:scale-95"
                 >
                   {delta > 0 ? `+${delta}` : delta}
@@ -110,86 +250,154 @@ export const TrackerTab: React.FC<TrackerTabProps> = ({
           </div>
 
           <div className="space-y-3">
-            <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-obsidian/70 px-4 py-3">
-              <span className="text-xs text-slate-300">Turn</span>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setTurn((t) => Math.max(1, t - 1))}
-                  className="rounded-md border border-slate-700 bg-panel p-1.5 text-slate-200"
-                  aria-label="Previous turn"
-                >
-                  <Minus className="h-3.5 w-3.5" />
-                </button>
-                <span className="w-8 text-center font-mono text-xl font-bold text-white">{turn}</span>
-                <button
-                  type="button"
-                  onClick={() => setTurn((t) => t + 1)}
-                  className="rounded-md border border-slate-700 bg-panel p-1.5 text-slate-200"
-                  aria-label="Next turn"
-                >
-                  <Plus className="h-3.5 w-3.5" />
-                </button>
+            <div className="grid grid-cols-2 gap-2">
+              <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-obsidian/70 px-3 py-2.5">
+                <span className="text-xs text-slate-300">Turn</span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setLive((prev) => ({ ...prev, turn: Math.max(1, prev.turn - 1) }))}
+                    className="rounded-md border border-slate-700 bg-panel p-1 text-slate-200"
+                    aria-label="Previous turn"
+                  >
+                    <Minus className="h-3.5 w-3.5" />
+                  </button>
+                  <span className="w-6 text-center font-mono text-lg font-bold text-white tabular-nums">
+                    {live.turn}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setLive((prev) => ({ ...prev, turn: prev.turn + 1 }))}
+                    className="rounded-md border border-slate-700 bg-panel p-1 text-slate-200"
+                    aria-label="Next turn"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-obsidian/70 px-3 py-2.5">
+                <span className="text-xs text-slate-300">Poison</span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setLive((prev) => ({ ...prev, poison: Math.max(0, prev.poison - 1) }))}
+                    className="rounded-md border border-slate-700 bg-panel p-1 text-slate-200"
+                    aria-label="Decrease poison counters"
+                  >
+                    <Minus className="h-3.5 w-3.5" />
+                  </button>
+                  <span
+                    className={`min-w-[2.2rem] text-center font-mono text-sm font-bold tabular-nums ${
+                      live.poison >= 10 ? 'text-rose-400' : 'text-slate-100'
+                    }`}
+                  >
+                    {live.poison}/10
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setLive((prev) => ({ ...prev, poison: Math.min(20, prev.poison + 1) }))}
+                    className="rounded-md border border-slate-700 bg-panel p-1 text-slate-200"
+                    aria-label="Increase poison counters"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                  </button>
+                </div>
               </div>
             </div>
 
             {deck.formatKey !== 'pioneer' && (
-              <div className="rounded-xl border border-slate-800 bg-obsidian/70 p-3">
-                <div className="mb-2 text-xs text-slate-400">
-                  Commander damage taken
+              <>
+                <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-obsidian/70 px-3.5 py-2.5">
+                  <span className="text-xs text-slate-300">
+                    Commander casts{' '}
+                    <span className="font-mono text-gold-400">(+{live.cmdTaxCount * 2} tax)</span>
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setLive((prev) => ({ ...prev, cmdTaxCount: Math.max(0, prev.cmdTaxCount - 1) }))
+                      }
+                      className="rounded-md border border-slate-700 bg-panel p-1 text-slate-200"
+                      aria-label="Decrease commander casts"
+                    >
+                      <Minus className="h-3.5 w-3.5" />
+                    </button>
+                    <span className="w-6 text-center font-mono text-lg font-bold text-white tabular-nums">
+                      {live.cmdTaxCount}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setLive((prev) => ({ ...prev, cmdTaxCount: prev.cmdTaxCount + 1 }))}
+                      className="rounded-md border border-slate-700 bg-panel p-1 text-slate-200"
+                      aria-label="Increase commander casts"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
                 </div>
-                <div className="grid grid-cols-3 gap-2">
-                  {([0, 1, 2] as const).map((seat) => (
-                    <div key={seat} className="rounded-lg border border-slate-800 bg-slatecard p-2 text-center">
-                      <div className="text-[10px] text-slate-400">Opp {seat + 1}</div>
-                      <div
-                        className={`font-mono text-lg font-bold ${
-                          cmdDamage[seat] >= 21 ? 'text-rose-400' : 'text-slate-100'
-                        }`}
-                      >
-                        {cmdDamage[seat]}
-                      </div>
-                      <div className="mt-1 flex justify-center gap-1">
-                        <button
-                          type="button"
-                          onClick={() => adjustCmd(seat, -1)}
-                          className="rounded bg-panel px-1.5 py-0.5 text-xs text-slate-300"
-                          aria-label={`Decrease opponent ${seat + 1} commander damage`}
+
+                <div className="rounded-xl border border-slate-800 bg-obsidian/70 p-3">
+                  <div className="mb-2 text-xs text-slate-400">Commander damage taken</div>
+                  <div className="grid grid-cols-3 gap-2">
+                    {([0, 1, 2] as const).map((seat) => (
+                      <div key={seat} className="rounded-lg border border-slate-800 bg-slatecard p-2 text-center">
+                        <div className="text-[10px] text-slate-400">Opp {seat + 1}</div>
+                        <div
+                          className={`font-mono text-lg font-bold tabular-nums ${
+                            live.cmdDamage[seat] >= 21 ? 'text-rose-400' : 'text-slate-100'
+                          }`}
                         >
-                          -
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => adjustCmd(seat, 1)}
-                          className="rounded bg-panel px-1.5 py-0.5 text-xs text-slate-300"
-                          aria-label={`Increase opponent ${seat + 1} commander damage`}
-                        >
-                          +
-                        </button>
+                          {live.cmdDamage[seat]}
+                        </div>
+                        <div className="mt-1 flex justify-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => adjustCmd(seat, -1)}
+                            className="rounded bg-panel px-1.5 py-0.5 text-xs text-slate-300"
+                            aria-label={`Decrease opponent ${seat + 1} commander damage`}
+                          >
+                            -
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => adjustCmd(seat, 1)}
+                            className="rounded bg-panel px-1.5 py-0.5 text-xs text-slate-300"
+                            aria-label={`Increase opponent ${seat + 1} commander damage`}
+                          >
+                            +
+                          </button>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
+              </>
             )}
           </div>
         </div>
 
         {/* Turn Reminder Checklist */}
         <div className="mt-3 rounded-lg border border-slate-800 bg-obsidian/50 p-3">
-          <div className="mb-2 text-xs font-semibold text-slate-300">
-            Turn checklist
-          </div>
+          <div className="mb-2 text-xs font-semibold text-slate-300">Turn checklist</div>
           <div className="space-y-1.5">
             {guide.turnReminders.map((rem, idx) => (
               <label key={idx} className="flex cursor-pointer items-start gap-2 text-xs text-slate-200">
                 <input
                   type="checkbox"
-                  checked={Boolean(checkedReminders[idx])}
-                  onChange={(e) => setCheckedReminders((prev) => ({ ...prev, [idx]: e.target.checked }))}
+                  checked={Boolean(live.checkedReminders[idx])}
+                  onChange={(e) =>
+                    setLive((prev) => ({
+                      ...prev,
+                      checkedReminders: { ...prev.checkedReminders, [idx]: e.target.checked },
+                    }))
+                  }
                   className="mt-0.5 h-3.5 w-3.5 rounded accent-gold-500"
                 />
-                <span className={checkedReminders[idx] ? 'line-through opacity-55' : ''}>{rem}</span>
+                <span className={live.checkedReminders[idx] ? 'line-through opacity-55' : ''}>
+                  <ManaText text={rem} />
+                </span>
               </label>
             ))}
           </div>
@@ -238,11 +446,17 @@ export const TrackerTab: React.FC<TrackerTabProps> = ({
             <span className="text-slate-400">MVP Card</span>
             <input
               type="text"
+              list={datalistId}
               value={mvpCard}
               onChange={(e) => setMvpCard(e.target.value)}
               placeholder="e.g. Teferi's Protection"
               className="mt-1 w-full rounded-lg border border-slate-700 bg-obsidian px-2.5 py-2 text-sm text-white placeholder:text-slate-500"
             />
+            <datalist id={datalistId}>
+              {mvpSuggestions.map((name) => (
+                <option key={name} value={name} />
+              ))}
+            </datalist>
           </label>
         </div>
 
