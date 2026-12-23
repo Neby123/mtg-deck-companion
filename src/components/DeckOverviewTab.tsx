@@ -298,7 +298,9 @@ export const DeckOverviewTab: React.FC<DeckOverviewTabProps> = ({
                       {applied ? 'Swapped In' : 'Mark Swapped'}
                     </button>
                   </div>
-                  <p className="mt-1 text-slate-300">{up.reason}</p>
+                  <p className="mt-1 text-slate-300">
+                    <ManaText text={up.reason} />
+                  </p>
                 </div>
               );
             })}

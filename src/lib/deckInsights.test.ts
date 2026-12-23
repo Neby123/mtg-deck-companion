@@ -113,6 +113,15 @@ describe('deckInsights & data grounding', () => {
     const rakdosUp = applyPendingUpgrades(rakdos, SCRYFALL.cards);
     expect(countDeckCards(rakdosUp.cards)).toBeLessThanOrEqual(60);
     expect(rakdosUp.cards.some((c) => c.name.includes('Unholy Annex'))).toBe(true);
+
+    // Keep Stormtide Leviathan in Kykar & guard Chaos Mutation wording
+    const kykar = DECKS_SEED.decks.find((d) => d.id === 'kykar')!;
+    const kykarUp = applyPendingUpgrades(kykar, SCRYFALL.cards);
+    expect(kykarUp.cards.some((c) => c.name === 'Stormtide Leviathan')).toBe(true);
+    expect(kykarUp.cards.some((c) => c.name === 'Hellkite Charger')).toBe(false);
+    const chaosMut = kykar.pendingUpgrades.find((u) => u.cardName === 'Chaos Mutation')!;
+    expect(chaosMut.reason.toLowerCase()).not.toContain('spins your spirits');
+    expect(chaosMut.reason).toContain('one of your Spirits');
   });
 
   it('every card referenced in every piloting guide exists verbatim in its deck', () => {

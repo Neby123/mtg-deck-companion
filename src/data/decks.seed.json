@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T22:58:04+00:00",
+  "generatedAt": "2026-12-23T01:05:18+00:00",
   "scryfallSource": "cache",
   "excludedMtgaDecks": [
     "AclazotzControl",
@@ -2480,7 +2480,7 @@
           "cardName": "Enduring Innocence",
           "manaCost": "{1}{W}{W}",
           "typeLine": "Enchantment Creature — Sheep Glimmer",
-          "reason": "Enchantment Creature (triggers Alela!) that draws a card whenever a 1/1 Faerie enters, and returns as an enchantment.",
+          "reason": "Enchantment Creature (triggers Alela!) that draws once per turn when another power-2-or-less creature enters, and returns as an enchantment.",
           "suggestedCut": "Paladin Class",
           "cardKey": "enduring innocence",
           "oracleId": "98a389f4-2905-47f3-b60e-3d4afb3e5cb0",
@@ -2492,7 +2492,7 @@
           "cardName": "Caretaker's Talent",
           "manaCost": "{2}{W}",
           "typeLine": "Enchantment — Class",
-          "reason": "Class Enchantment (triggers Alela!) that draws cards on tokens, clones a token, and becomes a +2/+2 token anthem.",
+          "reason": "Class Enchantment (triggers Alela!) that draws once per turn when tokens enter, clones a token, and becomes a +2/+2 token anthem.",
           "suggestedCut": "Angelic Renewal",
           "cardKey": "caretaker's talent",
           "oracleId": "c97957a2-8310-4cff-8aad-871b7901d124",
@@ -3082,8 +3082,7 @@
           "keywords": [],
           "rarity": "rare",
           "roles": [
-            "board_wipe",
-            "ramp"
+            "board_wipe"
           ],
           "setName": "Zendikar Rising Commander",
           "setCode": "ZNC",
@@ -4273,7 +4272,7 @@
           "graveyard": 5,
           "lifegain": 3,
           "protection": 15,
-          "ramp": 10,
+          "ramp": 9,
           "removal": 3,
           "tokens": 3,
           "tutor": 9
@@ -4292,7 +4291,7 @@
           "cardName": "Pariah",
           "manaCost": "{2}{W}",
           "typeLine": "Enchantment — Aura",
-          "reason": "Peak Guardian Angel flavor — slap on Avacyn (or Angel of Hope) so all damage headed at you redirects straight to your Angel.",
+          "reason": "Best on Avacyn, Angel of Hope (indestructible) so damage aimed at you bounces safely off her; Guardian Angel herself can't shield herself with {1}{W}.",
           "suggestedCut": "Solitary Confinement",
           "cardKey": "pariah",
           "oracleId": "2c5c8250-1860-42a1-a335-071f54830d37",
@@ -4750,8 +4749,7 @@
           "keywords": [],
           "rarity": "rare",
           "roles": [
-            "board_wipe",
-            "ramp"
+            "board_wipe"
           ],
           "setName": "Marvel Super Heroes Commander",
           "setCode": "MSC",
@@ -6488,8 +6486,7 @@
           "keywords": [],
           "rarity": "rare",
           "roles": [
-            "board_wipe",
-            "ramp"
+            "board_wipe"
           ],
           "setName": "Marvel Super Heroes Commander",
           "setCode": "MSC",
@@ -6898,7 +6895,7 @@
           "graveyard": 4,
           "lifegain": 2,
           "protection": 9,
-          "ramp": 12,
+          "ramp": 10,
           "removal": 8,
           "tokens": 3,
           "tutor": 5
@@ -6937,7 +6934,7 @@
           "cardName": "Arena of Glory",
           "manaCost": "",
           "typeLine": "Land",
-          "reason": "Ban replacement (Jeweled Lotus banned Sept 2024) — gives Kaalia Haste straight from a land drop so she swings the turn she enters.",
+          "reason": "Ban replacement (Jeweled Lotus banned Sept 2024) — gives Kaalia Haste straight from a land drop (enters tapped without a Mountain; stays tapped next turn when exerted).",
           "suggestedCut": "Jeweled Lotus",
           "cardKey": "arena of glory",
           "oracleId": "63dfe794-5f56-41ec-9883-5523b41cc3e0",
@@ -6985,7 +6982,7 @@
           "cardName": "Valgavoth, Terror Eater",
           "manaCost": "{6}{B}{B}{B}",
           "typeLine": "Legendary Creature — Elder Demon",
-          "reason": "9/9 Flying Lifelink Elder Demon boss monster that lets you cast opponents' killed/milled cards using life.",
+          "reason": "9/9 Flying Lifelink Elder Demon boss monster that exiles opponents' cards headed to their graveyards from anywhere so you can cast them with life.",
           "suggestedCut": "Angel of Despair",
           "cardKey": "valgavoth, terror eater",
           "oracleId": "cae3ec72-436d-4086-9dcb-17b3d92ad5c4",
@@ -6997,7 +6994,7 @@
           "cardName": "Aurelia, the Law Above",
           "manaCost": "{3}{R}{W}",
           "typeLine": "Legendary Creature — Angel",
-          "reason": "Hasty Angel that draws cards and burns opponents whenever any player attacks with 3-5+ creatures.",
+          "reason": "Hasty Angel that draws when any player attacks with 3+ creatures, and deals 3 to each opponent (gain 3) at 5+.",
           "suggestedCut": "Kaalia, Zenith Seeker",
           "cardKey": "aurelia, the law above",
           "oracleId": "2a800427-ff8c-4b3c-baee-85211b70656d",
@@ -9032,9 +9029,7 @@
             "Undaunted"
           ],
           "rarity": "rare",
-          "roles": [
-            "ramp"
-          ],
+          "roles": [],
           "setName": "Commander Masters",
           "setCode": "CMM",
           "imageNormal": "https://cards.scryfall.io/normal/front/a/1/a1cd7456-71dd-463f-98a2-2d6a9cfb7395.jpg?1783915655"
@@ -9506,7 +9501,7 @@
           "graveyard": 6,
           "lifegain": 1,
           "protection": 6,
-          "ramp": 9,
+          "ramp": 8,
           "removal": 5,
           "tokens": 4,
           "tutor": 4
@@ -9537,7 +9532,7 @@
           "cardName": "Chaos Mutation",
           "manaCost": "{3}{U}{R}",
           "typeLine": "Instant",
-          "reason": "Instant-speed multi-Polymorph (triggers Kykar!) that spins your Spirits AND turns opponents' scary threats into random surprises.",
+          "reason": "Instant-speed table Polymorph (triggers Kykar!) that spins one of your Spirits (max 1 creature per player) and turns one threat per opponent into a random surprise.",
           "suggestedCut": "Sudden Substitution",
           "cardKey": "chaos mutation",
           "oracleId": "1a240953-26e0-429f-9663-dcfe5bc2c1c7",
@@ -9561,7 +9556,7 @@
           "cardName": "Mystic Reflection",
           "manaCost": "{1}{U}",
           "typeLine": "Instant",
-          "reason": "Instant (triggers Kykar!) that turns your next Spirit(s) into copies of any non-legendary creature on the board (or turns an opponent's commander into a 1/1 Spirit).",
+          "reason": "Instant (triggers Kykar!) targeting any nonlegendary creature; the next time one or more creatures or planeswalkers enter this turn, they enter as copies (great on a Spirit in response to a commander).",
           "suggestedCut": "Perilous Research",
           "cardKey": "mystic reflection",
           "oracleId": "491dc110-b459-412e-8a0b-45e5744ee8d1",
@@ -9573,7 +9568,7 @@
           "cardName": "Shark Typhoon",
           "manaCost": "{5}{U}",
           "typeLine": "Enchantment",
-          "reason": "Enchantment (triggers Kykar!) that spawns giant Flying Sharks every time you cast a Polymorph spell.",
+          "reason": "Enchantment (triggers Kykar!) that spawns a flying X/X Shark whenever you cast any noncreature spell (X = mana value).",
           "suggestedCut": "Soothsaying",
           "cardKey": "shark typhoon",
           "oracleId": "8c0520fa-276b-4d21-b4a9-dce1fce59f6b",
@@ -9585,8 +9580,8 @@
           "cardName": "Ancient Silver Dragon",
           "manaCost": "{6}{U}{U}",
           "typeLine": "Creature — Elder Dragon",
-          "reason": "Ultimate Polymorph lottery jackpot — 8/8 Flying Dragon that rolls a d20 on hit to draw that many cards (more fun than Stormtide's combat lock).",
-          "suggestedCut": "Stormtide Leviathan",
+          "reason": "Ultimate Polymorph lottery jackpot: 8/8 flying Dragon that rolls a d20 on hit to draw that many cards (keeps Stormtide Leviathan; swaps out the pricey {5}{R}{R} extra-combat Dragon).",
+          "suggestedCut": "Hellkite Charger",
           "cardKey": "ancient silver dragon",
           "oracleId": "939556c8-e363-4453-a624-ca52b151467e",
           "imageNormal": "https://cards.scryfall.io/normal/front/c/e/ced18935-4ce9-466e-a88d-2b14ff8f989f.jpg?1783922795"
@@ -12102,7 +12097,7 @@
           "cardName": "First Day of Class",
           "manaCost": "{1}{R}",
           "typeLine": "Instant",
-          "reason": "Instant that gives every creature entering this turn a +1/+1 counter and Haste — hilarious board-wipe blowouts.",
+          "reason": "Instant giving every creature entering this turn a +1/+1 counter and Haste (plus Learn to discard and draw).",
           "suggestedCut": "Fabricate",
           "cardKey": "first day of class",
           "oracleId": "e0b5c772-e029-4b8d-be67-b1584700e377",
@@ -12114,7 +12109,7 @@
           "cardName": "Molten Primordial",
           "manaCost": "{5}{R}{R}",
           "typeLine": "Creature — Avatar",
-          "reason": "Steals a creature from every opponent on ETB; put counters on them and sac to keep all three permanently!",
+          "reason": "Steals up to one target creature from each opponent on ETB; put counters on them and sac to keep all three permanently!",
           "suggestedCut": "Sheoldred, Whispering One",
           "cardKey": "molten primordial",
           "oracleId": "8d8c9f7b-92c7-4284-ad9c-304ce42edba5",
@@ -13260,7 +13255,6 @@
           "keywords": [],
           "rarity": "uncommon",
           "roles": [
-            "ramp",
             "removal"
           ],
           "setName": "Secrets of Strixhaven Commander",
@@ -14422,7 +14416,7 @@
           "graveyard": 7,
           "lifegain": 31,
           "protection": 3,
-          "ramp": 5,
+          "ramp": 4,
           "removal": 5,
           "tokens": 7,
           "tutor": 4
@@ -14441,7 +14435,7 @@
           "cardName": "Wall of Blood",
           "manaCost": "{2}{B}",
           "typeLine": "Creature — Wall",
-          "reason": "The #1 iconic Willowdusk card — pay 15 life on demand, put 15 +1/+1 counters on a Lifelinker, swing and heal it all back!",
+          "reason": "Iconic Willowdusk finisher: pay 15 life first, tap Willowdusk at sorcery speed to pile +1/+1 counters on a Lifelinker, then swing and heal it back.",
           "suggestedCut": "Paradise Plume",
           "cardKey": "wall of blood",
           "oracleId": "b26c3563-d289-4ca3-8736-9d89e191a840",
@@ -14489,7 +14483,7 @@
           "cardName": "Valentin, Dean of the Vein // Lisette, Dean of the Root",
           "manaCost": "{B} // {2}{G}{G}",
           "typeLine": "Legendary Creature — Vampire Warlock // Legendary Creature — Human Druid",
-          "reason": "Literally the Witherbloom Deans — 1-mana Menace Lifelinker on front, lifegain +1/+1 counter & Trample engine on back.",
+          "reason": "The Witherbloom Deans: 1-mana Menace Lifelinker on front; back side lets you pay {1} on lifegain to add +1/+1 counters and Trample team-wide.",
           "suggestedCut": "Honor Troll",
           "cardKey": "valentin, dean of the vein // lisette, dean of the root",
           "oracleId": "6e1aa07a-5d9b-4daf-8dc4-c1717360855f",
@@ -15390,8 +15384,7 @@
           "keywords": [],
           "rarity": "rare",
           "roles": [
-            "board_wipe",
-            "ramp"
+            "board_wipe"
           ],
           "setName": "Marvel Super Heroes Commander",
           "setCode": "MSC",
@@ -16866,7 +16859,7 @@
           "lifegain": 5,
           "politics": 4,
           "protection": 5,
-          "ramp": 7,
+          "ramp": 6,
           "removal": 9,
           "tokens": 4,
           "tutor": 3
@@ -16933,7 +16926,7 @@
           "cardName": "Spectacular Showdown",
           "manaCost": "{1}{R}",
           "typeLine": "Sorcery",
-          "reason": "Gives creatures Double Strike and Goads the entire table for a cinematic bar-brawl turn.",
+          "reason": "Gives Double Strike and goads one creature for {1}{R}, or Overload {4}{R}{R}{R} to hit the whole table.",
           "suggestedCut": "Vow of Lightning",
           "cardKey": "spectacular showdown",
           "oracleId": "b6f61b77-d571-4508-a5e8-435b4e097f3a",
@@ -16945,7 +16938,7 @@
           "cardName": "Ghoulish Impetus",
           "manaCost": "{2}{B}",
           "typeLine": "Enchantment — Aura",
-          "reason": "Goad aura with Deathtouch that returns from your graveyard whenever the goaded creature dies.",
+          "reason": "Goad aura with Deathtouch that returns from your graveyard at the beginning of the next end step after the creature dies.",
           "suggestedCut": "Vow of Malice",
           "cardKey": "ghoulish impetus",
           "oracleId": "276eccd6-4a76-46e8-b604-94472e618115",
@@ -16957,7 +16950,7 @@
           "cardName": "Frenzied Saddlebrute",
           "manaCost": "{4}{R}",
           "typeLine": "Creature — Orc Warrior",
-          "reason": "Gives all opponents' creatures Haste whenever they attack anyone other than you.",
+          "reason": "Lets all creatures (including yours) attack your opponents and their planeswalkers as though they had haste.",
           "suggestedCut": "Tainted Remedy",
           "cardKey": "frenzied saddlebrute",
           "oracleId": "f9d72bd4-8b4c-47bb-9361-a8cb5e5f64cb",
@@ -17838,7 +17831,7 @@
           "cardName": "Unholy Annex // Ritual Chamber",
           "manaCost": "{2}{B} // {3}{B}{B}",
           "typeLine": "Enchantment — Room // Enchantment — Room",
-          "reason": "Duskmourn Demon Room — draws cards and drains 2 with a Demon (including your Mutavault!), and makes a 6/6 Flying Demon.",
+          "reason": "Duskmourn Demon Room: draws a card on end step and drains 2 with a Demon (including animated Mutavault), or you lose 2; other door makes a 6/6 flying Demon.",
           "suggestedCut": "2x Liliana of the Veil",
           "cardKey": "unholy annex // ritual chamber",
           "oracleId": "bd388ad9-a47b-4b0b-b94a-8e4343cd3de5",
@@ -17862,7 +17855,7 @@
           "cardName": "Preacher of the Schism",
           "manaCost": "{2}{B}",
           "typeLine": "Creature — Vampire Cleric",
-          "reason": "3-mana 2/4 Deathtouch that generates Lifelink Vampires or draws cards depending on life totals.",
+          "reason": "3-mana 2/4 Deathtouch attack trigger: makes a 1/1 lifelink Vampire vs. the life leader, or draws and loses 1 if you lead or tie.",
           "suggestedCut": "2x Graveyard Trespasser // Graveyard Glutton",
           "cardKey": "preacher of the schism",
           "oracleId": "74947e47-c4ff-4f47-9845-befa7403cbde",
@@ -17874,7 +17867,7 @@
           "cardName": "Bitter Triumph",
           "manaCost": "{1}{B}",
           "typeLine": "Instant",
-          "reason": "Instant-speed 2-mana removal for any creature or planeswalker.",
+          "reason": "Instant-speed 2-mana removal for any creature or planeswalker (discard a card or pay 3 life).",
           "suggestedCut": "2x Dreadbore",
           "cardKey": "bitter triumph",
           "oracleId": "776341cb-d2ec-423f-9250-92dc8bd8d503",
