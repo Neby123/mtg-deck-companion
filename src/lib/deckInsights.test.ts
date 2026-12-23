@@ -199,7 +199,7 @@ describe('deckInsights & data grounding', () => {
         'Varragoth, Bloodsky Sire',
       ]),
     );
-    expect(JSON.stringify(PILOTING_GUIDES_BY_ID.kaalia)).toContain('zero combat damage');
+    expect(JSON.stringify(PILOTING_GUIDES_BY_ID.kaalia)).toContain('no combat damage that combat');
 
     // Marchesa full 7 non-land tutors & rules precision
     expect(tutorNames('marchesa')).toEqual(

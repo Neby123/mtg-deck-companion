@@ -178,7 +178,7 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
     "deckId": "avacyn",
     "summary": "Mono-white Angel pillowfort and damage-prevention control. Lock down ground attacks with Moat and Crawlspace, keep land drops flowing with Land Tax and Weathered Wayfarer, then finish in the air with equipped Angels and Avacyn, Angel of Hope.",
     "gamePlan": {
-      "early": "Aim for turn-1 Land Tax, Esper Sentinel, Mother of Runes, Giver of Runes, or Sol Ring, followed by Pearl Medallion, Sensei's Divining Top, Wayfarer's Bauble, or Archaeomancer's Map to fix white pips and smooth draws toward five-plus mana.",
+      "early": "Aim for turn-1 Land Tax, Esper Sentinel, Mother of Runes, Giver of Runes, or Sol Ring, followed by Pearl Medallion (discounts white spells), Sensei's Divining Top, Wayfarer's Bauble, or Archaeomancer's Map to keep land drops flowing toward five-plus mana.",
       "mid": "Put up defensive walls (Moat, Magus of the Moat, Crawlspace, Silent Arbiter) and stick Smothering Tithe or Smuggler's Share. Land Avacyn, Guardian Angel once you have {2}{W}{W}{W} and mana to keep your best creatures or planeswalkers safe from red, green, or black damage.",
       "late": "Close behind Avacyn, Angel of Hope making your board indestructible, pair her with destroy-based wipes like Wrath of God or Hour of Revelation, recur fallen Angels with Emeria, the Sky Ruin and Emeria Shepherd, and suit up a flyer with Blackblade Reforged or Commander's Plate."
     },
@@ -191,7 +191,7 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       "overall": 6,
       "powerBracket": 3,
       "consistency": 3,
-      "interaction": 2,
+      "interaction": 3,
       "speed": 1,
       "resilience": 4,
       "complexity": 2
@@ -236,7 +236,7 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
     "mechanics": [
       {
         "name": "Damage Prevention Nuances",
-        "reminder": "Resolve prevention before damage is dealt. Prismatic Strands stops a whole color, while Comeuppance reflects damage aimed at you or your planeswalkers from any source including colorless.",
+        "reminder": "Resolve prevention before damage is dealt. Prismatic Strands stops a whole color, while Comeuppance reflects damage aimed at you or your planeswalkers from sources you do not control (including colorless).",
         "gotcha": "Avacyn, Guardian Angel can only shield another creature (not herself) with {1}{W}, and neither she nor Prismatic Strands can name colorless.",
         "keyCards": [
           "Avacyn, Guardian Angel",
@@ -257,8 +257,8 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       },
       {
         "name": "Protection, Shroud & Indestructible",
-        "reminder": "Commander's Plate gives Avacyn protection from black, blue, red, and green. Lightning Greaves grants shroud; Swiftfoot Boots and Champion's Helm grant hexproof.",
-        "gotcha": "Shroud blocks your own Mother of Runes, Giver of Runes, and Avacyn abilities. Indestructible beats Wrath of God, not Farewell, Promise of Loyalty, or Tragic Arrogance.",
+        "reminder": "Commander's Plate gives Avacyn protection from black, blue, red, and green. Lightning Greaves grants shroud, Swiftfoot Boots grants hexproof, and Champion's Helm grants hexproof to a legendary creature.",
+        "gotcha": "Shroud blocks your own Mother of Runes, Giver of Runes, and Avacyn's {1}{W} from targeting the equipped creature (her {5}{W}{W} still targets players or planeswalkers). Indestructible beats Wrath of God, not Solitude, Swords to Plowshares, Promise of Loyalty, or Tragic Arrogance.",
         "keyCards": [
           "Lightning Greaves",
           "Swiftfoot Boots",
@@ -269,7 +269,7 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       {
         "name": "Emeria & Land-Flow Pieces",
         "reminder": "Land Tax, Weathered Wayfarer, and Endless Horizons feed lands to hand; Archaeomancer's Map drops extra lands from hand when opponents stay ahead.",
-        "gotcha": "Emeria, the Sky Ruin checks for seven Plains on the battlefield at upkeep. Scrying Sheets taps for colorless here since all Plains are non-snow.",
+        "gotcha": "Emeria, the Sky Ruin checks for seven or more Plains on the battlefield at upkeep. Scrying Sheets only taps for {C}, and its {1}{S} snow-reveal won't hit non-snow Plains.",
         "keyCards": [
           "Land Tax",
           "Endless Horizons",
@@ -301,7 +301,7 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         "Multiple 6-to-8-mana Angels with no ramp, Land Tax, or early blockers.",
         "Equipment-only hands without creatures or card draw."
       ],
-      "firstThreeTurns": "Ideal opening: Turn 1 Plains into Land Tax, Esper Sentinel, Mother of Runes, or Sol Ring. Turn 2 land into Pearl Medallion, Sensei's Divining Top, or Wayfarer's Bauble. Turn 3 land into Archaeomancer's Map, Crawlspace, or Thaumatic Compass, keeping Swords to Plowshares or Path to Exile ready. That sets up Avacyn, Guardian Angel cleanly on turn 4-5 with protection."
+      "firstThreeTurns": "Ideal opening: Turn 1 Plains into Land Tax, Esper Sentinel, Mother of Runes, or Sol Ring. Turn 2 land into Pearl Medallion, Sensei's Divining Top, or Wayfarer's Bauble. Turn 3 land into Thaumatic Compass (holding Swords to Plowshares or Path to Exile), or Archaeomancer's Map / Crawlspace if you hit Sol Ring. That sets up Avacyn, Guardian Angel cleanly on turn 4-5 with protection."
     },
     "tutors": [
       {
@@ -360,7 +360,7 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       },
       {
         "tutorCard": "Land Tax",
-        "canFind": "Up to 3 basic lands to hand at upkeep",
+        "canFind": "Up to 3 basic lands to hand at upkeep (if an opponent has more lands)",
         "topTargets": [
           {
             "cardName": "Plains",
@@ -384,7 +384,7 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         "topTargets": [
           {
             "cardName": "Plains",
-            "situation": "Feeds its landfall-catchup ability whenever opponents ramp ahead."
+            "situation": "Feeds its ability to drop a land from hand whenever an opponent's land enters while they control more lands than you."
           }
         ]
       },
@@ -405,7 +405,7 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       "Check upkeep count for Emeria, the Sky Ruin and Land Tax before drawing.",
       "Call out Smothering Tithe and Smuggler's Share triggers every turn."
     ],
-    "tablePoliticsNote": "Offer Avacyn's {5}{W}{W} shield or Prismatic Strands as table saves to stop whoever is ahead, keeping attention off your slow march toward Avacyn, Angel of Hope. Comeuppance only covers you and your planeswalkers."
+    "tablePoliticsNote": "Offer Avacyn's {5}{W}{W} shield or Prismatic Strands as table saves to stop whoever is ahead, keeping attention off your slow march toward Avacyn, Angel of Hope. Comeuppance only covers you and your planeswalkers against sources you do not control."
   },
   "kaalia": {
     "deckId": "kaalia",
@@ -443,7 +443,7 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       {
         "cardName": "Gisela, Blade of Goldnight",
         "tier": "Finisher",
-        "why": "Doubles all damage dealt to opponents and halves (rounded up) everything coming back at you."
+        "why": "Doubles all damage dealt to opponents and prevents half (rounded up) of incoming damage to you and your permanents."
       },
       {
         "cardName": "Ancient Copper Dragon",
@@ -463,14 +463,14 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       {
         "cardName": "Sneak Attack",
         "tier": "Engine",
-        "why": "Backup {R} cheat engine when Kaalia gets answered, putting any creature down with haste until end step."
+        "why": "Backup {R} cheat engine when Kaalia gets answered, putting a creature card from hand onto the battlefield with haste (sacrificed at the next end step)."
       }
     ],
     "mechanics": [
       {
         "name": "ETB vs. Attack Triggers",
         "reminder": "Kaalia's trigger resolves during declare-attackers before blockers. Creatures dropped in trigger their ETB abilities and Master of Cruelties still works.",
-        "gotcha": "Creatures cheated onto the field attacking miss 'whenever this creature attacks' triggers, so Aurelia, Scourge of the Throne, and Varragoth's Boast only fire when declared on a later combat.",
+        "gotcha": "Creatures cheated onto the field attacking miss 'whenever this creature attacks' triggers (Aurelia and Scourge only fire on their first natural attack each turn, and Scourge must attack the life leader) and Varragoth's Boast cannot be activated.",
         "keyCards": [
           "Kaalia of the Vast",
           "Aurelia, the Warleader",
@@ -480,8 +480,8 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       },
       {
         "name": "Trigger Multipliers & Master of Cruelties",
-        "reminder": "Isshin gives an extra Kaalia trigger automatically, while Strionic Resonator copies one for {2}. You can also copy a declared Aurelia or Scourge trigger for extra combats.",
-        "gotcha": "Master of Cruelties deals zero combat damage itself; keep another source like unblocked Kaalia to deal the final 1 point.",
+        "reminder": "Isshin gives an extra Kaalia trigger automatically, while Strionic Resonator copies a triggered ability you control for {2}, {T}. You can also copy a declared Aurelia or Scourge trigger for extra combats.",
+        "gotcha": "When Master of Cruelties triggers and sets life to 1, it assigns no combat damage that combat; keep another source like unblocked Kaalia to deal the final 1 point.",
         "keyCards": [
           "Isshin, Two Heavens as One",
           "Strionic Resonator",
@@ -824,11 +824,11 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
     "summary": "Grixis theft-and-recursion engine centered on Marchesa, the Black Rose. Give your creatures +1/+1 counters via dethrone or Unspeakable Symbol, sacrifice them (and your opponents' best threats) at will, and watch them all return under your control at the next end step.",
     "gamePlan": {
       "early": "Open with a cheap sacrifice outlet (Carrion Feeder, Viscera Seer), mana rocks, or card draw (Rhystic Study, Necropotence). Aim to drop Marchesa on turn 4 with {1}{U}{B}{R} and a free sac outlet already online so she protects your whole board.",
-      "mid": "Attack the life leader for dethrone counters, or pay life with Unspeakable Symbol to protect important creatures on demand. Steal opposing threats with Sower of Temptation, Thalakos Deceiver, or Dack Fayden, put a +1/+1 counter on them, and sacrifice them before control expires to keep them permanently.",
+      "mid": "Attack the life leader for dethrone counters, or pay life with Unspeakable Symbol to protect important creatures on demand. Steal threats with Sower of Temptation, Thalakos Deceiver, or Dack Fayden (artifacts), put a +1/+1 counter on Sower/Insurrection steals, and sacrifice them before control expires to keep them.",
       "late": "Grind the table out with Mikaeus, the Unhallowed undying loops, Sheoldred, Whispering One upkeep recursion, and Grave Titan Zombie tokens. End the game with an Insurrection alpha strike, sacrificing everyone's best countered creatures before end of turn."
     },
     "winConditions": [
-      "Steal opponents' best creatures, counter them, and sacrifice them under Marchesa to keep them forever.",
+      "Steal opponents' best non-commander creatures, counter them, and sacrifice them under Marchesa to keep them.",
       "Loop Grave Titan, River Kelpie, Glen Elendra Archmage, and Mikaeus, the Unhallowed through free sac outlets.",
       "Sweep combat with Insurrection, sacrificing any stolen threats with +1/+1 counters to keep the aftermath."
     ],
@@ -881,7 +881,7 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
     "mechanics": [
       {
         "name": "Dethrone & End-Step Return",
-        "reminder": "Each creature with dethrone gets its own +1/+1 counter when attacking the player tied for highest life. Dead creatures with a +1/+1 counter come back under your control at the next end step.",
+        "reminder": "Each creature with dethrone gets its own +1/+1 counter when attacking the player with the most life or tied for most life. Dead creatures with a +1/+1 counter come back under your control at the next end step.",
         "gotcha": "Exile effects dodge Marchesa, and tokens vanish instead of returning. If Marchesa herself has a +1/+1 counter when she dies, she brings herself back too.",
         "keyCards": [
           "Marchesa, the Black Rose",
@@ -1007,7 +1007,7 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
           },
           {
             "cardName": "Diabolic Intent",
-            "situation": "Pair with a countered creature to fetch a finisher for free."
+            "situation": "Pair with a countered creature to fetch a finisher for {1}{B} and get the body back at end step."
           },
           {
             "cardName": "Goblin Bombardment",
@@ -1114,7 +1114,7 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       {
         "cardName": "Dina, Soul Steeper",
         "tier": "Engine",
-        "why": "Chips each opponent for 1 life on every lifegain event and threatens huge commander swings late."
+        "why": "Chips each opponent for 1 life on every lifegain event and threatens huge Dina combat swings late."
       },
       {
         "cardName": "Vito, Thorn of the Dusk Rose",
@@ -1204,7 +1204,7 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       ],
       "mulliganWarnings": [
         "Hands loaded with 5-to-7-mana payoffs and zero ramp.",
-        "Colorless-heavy lands (Cabal Coffers, Temple of the False God) without {B}/{G}.",
+        "Cabal Coffers or Temple of the False God stranded early without Swamps or {B}/{G} sources.",
         "No creatures to catch Willowdusk's counters."
       ],
       "firstThreeTurns": "Ideal opening: Turn 1 land into Sol Ring (or hold Worldly Tutor for end step). Turn 2 land into Rampant Growth, Arcane Signet, Dina, Soul Steeper, or Creeping Bloodsucker. Turn 3 land into Willowdusk with a threat already down (or Cultivate / Vampire Nighthawk / Vito) so turn 4 kicks off your first big counter turn."
@@ -1289,7 +1289,7 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       "Track life gained and life lost separately; Willowdusk uses whichever total is larger.",
       "Pay life first (Greed, Castle Locthwain, Toxic Deluge) before tapping Willowdusk.",
       "Watch for Urborg, Tomb of Yawgmoth plus Cabal Coffers to fund huge late turns.",
-      "With Alhammarret's Archive out, double every lifegain trigger and every extra card draw."
+      "With Alhammarret's Archive out, double the amount of every life gain and every draw past your first card each draw step."
     ],
     "tablePoliticsNote": "Stay quiet early with small chip swings. Point Vito and Sanguine Bond triggers at the table leader, and keep free Obscuring Haze or Deadly Rollick tucked back for game-ending turns."
   },
@@ -1452,15 +1452,15 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
   },
   "rakdosmidrange": {
     "deckId": "rakdosmidrange",
-    "summary": "Classic 60-card Pioneer Rakdos Midrange. Tear apart your opponent's best plays with Thoughtseize and cheap removal, pull ahead on cards with Fable of the Mirror-Breaker and Liliana of the Veil, then close behind Sheoldred, the Apocalypse, escaped Kroxa, and creature-lands.",
+    "summary": "Classic 60-card Pioneer Rakdos Midrange. Tear apart your opponent's best plays with Thoughtseize and cheap removal, pull ahead on board with Fable of the Mirror-Breaker while grinding resources with Liliana of the Veil, then close behind Sheoldred, the Apocalypse, escaped Kroxa, and creature-lands.",
     "gamePlan": {
       "early": "Open turn 1 with Thoughtseize or hold Fatal Push. Turn 2 deploy Bloodtithe Harvester or Misery's Shadow, or answer threats cleanly with Dreadbore, Abrade, Stomp, or Spikefield Hazard.",
       "mid": "Land Fable of the Mirror-Breaker, Graveyard Trespasser, or Liliana of the Veil. Use Fable chapter II to bin Kroxa or extra lands while attacking with the Goblin Shaman for Treasures, and force bad trades with Liliana's +1 and -2.",
-      "late": "Stick Sheoldred, the Apocalypse to flip the race in one or two draw steps, escape Kroxa for {B}{B}{R}{R} and five graveyard cards, and finish through removal with Mutavault, Hive of the Eye Tyrant, or Den of the Bugbear."
+      "late": "Stick Sheoldred, the Apocalypse to flip the race in one or two draw steps, escape Kroxa for {B}{B}{R}{R} and five other graveyard cards, and finish through removal with Mutavault, Hive of the Eye Tyrant, or Den of the Bugbear."
     },
     "winConditions": [
       "Stick Sheoldred, the Apocalypse and let draw steps drain the opponent out while keeping your life padded.",
-      "Out-resource the table with Fable of the Mirror-Breaker and Reflection copies of Bloodtithe Harvester or Graveyard Trespasser.",
+      "Out-resource your opponent with Fable of the Mirror-Breaker and Reflection copies of Bloodtithe Harvester or Graveyard Trespasser.",
       "Close grindy games with escaped Kroxa, Titan of Death's Hunger and creature-lands."
     ],
     "ratings": {
@@ -1519,7 +1519,7 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       {
         "name": "Reflection Copies & Kroxa Escape",
         "reminder": "Reflection of Kiki-Jiki copies nonlegendary threats like Bloodtithe Harvester or Graveyard Trespasser for end-step sacrifice value (and easy revolt).",
-        "gotcha": "Reflection cannot target legendary Sheoldred or Kroxa. Reserve five graveyard cards for Kroxa's escape before eating everything with Trespasser or Hive of the Eye Tyrant.",
+        "gotcha": "Reflection cannot target legendary Sheoldred or Kroxa. Reserve five other cards in your graveyard for Kroxa's escape before eating your own yard with Graveyard Trespasser.",
         "keyCards": [
           "Fable of the Mirror-Breaker // Reflection of Kiki-Jiki",
           "Kroxa, Titan of Death's Hunger",
@@ -1562,7 +1562,7 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
     "turnReminders": [
       "Play around your own Liliana +1 by casting or staging Kroxa to discard.",
       "Keep Blood tokens around until you need revolt or late topdeck filtering.",
-      "Count cards left in your graveyard before exiling with Trespasser or Hive if Kroxa is coming back.",
+      "Count cards left in your graveyard before exiling your own cards with Graveyard Trespasser if Kroxa is coming back.",
       "Save creature-lands for turns where tapping out won't walk into removal."
     ]
   },
@@ -1572,11 +1572,11 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
     "gamePlan": {
       "early": "Fill your graveyard fast on turns 1-3 with Thought Scour, Mental Note, Otherworldly Gaze, Consider, Strategic Planning, Ransack the Lab, and Mire Triton while fixing blue and black mana with Arcane Signet or Dimir Signet.",
       "mid": "Land Araumi once your yard has fuel and hold protection (Dive Down, Shore Up, Counterspell, Negate) so they survive until untap. Then encore a card-draw or disruption piece (Mulldrifter, Chittering Rats, Fleshbag Marauder) to bury opponents in value.",
-      "late": "Finish the table with a triple Gray Merchant of Asphodel encore (recalculating devotion per token), stack Mirkwood Bats so every encore token pings going in and going out, or chain Dinrova Horror and Peregrine Drake encores to overwhelm the table."
+      "late": "Finish the table with a triple Gray Merchant of Asphodel encore (recalculating devotion per token), stack Mirkwood Bats so every encore token drains 1 life entering and again when sacrificed at end step, or chain Dinrova Horror and Peregrine Drake encores to overwhelm the table."
     },
     "winConditions": [
       "Encore Gray Merchant of Asphodel to drain the whole table three separate times in one turn.",
-      "Amplify every encore with Mirkwood Bats, pinging each opponent both on token entry and end-step sacrifice.",
+      "Amplify every encore with Mirkwood Bats, making each opponent lose 1 life on token entry and again on end-step sacrifice.",
       "Chain card advantage and tempo through Mulldrifter, Peregrine Drake, Vampire Sovereign, and Dinrova Horror."
     ],
     "ratings": {
@@ -1664,7 +1664,7 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
       },
       {
         "name": "Protecting Your Yard & Commander",
-        "reminder": "Hold Dive Down, Shore Up, or You See a Guard Approach for targeted removal on Araumi. Keep countermagic for instant-speed graveyard wipes.",
+        "reminder": "Hold Dive Down, Shore Up, or You See a Guard Approach for targeted removal on Araumi. Keep countermagic for spell-based graveyard hate.",
         "gotcha": "Counterspells cannot stop Bojuka Bog (it's a land). Shroud from Neurok Stealthsuit or Whispersilk Cloak also blocks your own Dive Down and Shore Up.",
         "keyCards": [
           "Counterspell",
@@ -1697,7 +1697,7 @@ export const PILOTING_GUIDES_BY_ID: Record<string, DeckPilotingGuide> = {
         "Heavy 5- and 6-mana encore targets with no early self-mill.",
         "One-land hands leaning on Thought Scour to hit drops."
       ],
-      "firstThreeTurns": "Ideal opening: Turn 1 land into Thought Scour, Mental Note, Consider, or Otherworldly Gaze. Turn 2 land into Mire Triton, Strategic Planning, Ransack the Lab, or Arcane / Dimir Signet. Turn 3 land into Araumi (or Gorging Vulture / Crashing Drawbridge) so you can untap and immediately encore your best threat on turn 4."
+      "firstThreeTurns": "Ideal opening: Turn 1 land into Thought Scour, Mental Note, Consider, or Otherworldly Gaze. Turn 2 land into Mire Triton, Strategic Planning, Ransack the Lab, or Arcane / Dimir Signet. Turn 3 land into Araumi (or Gorging Vulture / Crashing Drawbridge) so you can untap and encore a cheap threat on turn 4 (or a 5-mana bomb like Gray Merchant or Mulldrifter with a signet out)."
     },
     "tutors": [],
     "turnReminders": [
