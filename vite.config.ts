@@ -82,11 +82,19 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (
+            id.includes('/src/data/cardGuides.seed.json') ||
+            id.includes('\\src\\data\\cardGuides.seed.json')
+          ) {
+            return 'card-guides';
+          }
+          if (
             id.includes('/src/data/decks.seed.json') ||
             id.includes('/src/data/scryfall.snapshot.json') ||
+            id.includes('/src/data/inventory.seed.json') ||
             id.includes('/src/data/pilotingGuides.seed.ts') ||
             id.includes('\\src\\data\\decks.seed.json') ||
             id.includes('\\src\\data\\scryfall.snapshot.json') ||
+            id.includes('\\src\\data\\inventory.seed.json') ||
             id.includes('\\src\\data\\pilotingGuides.seed.ts')
           ) {
             return 'deck-data';

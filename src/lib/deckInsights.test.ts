@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import decksSeedRaw from '../data/decks.seed.json';
 import scryfallSnapshotRaw from '../data/scryfall.snapshot.json';
+import inventorySeedRaw from '../data/inventory.seed.json';
+import cardGuidesSeedRaw from '../data/cardGuides.seed.json';
+import { KEYWORD_GLOSSARY, getKeywordEntry } from '../data/keywordGlossary';
 import { PILOTING_GUIDES_BY_ID } from '../data/pilotingGuides.seed';
 import {
   applyPendingUpgrades,
@@ -13,10 +16,18 @@ import {
   normalizeLookupKey,
   sampleOpeningHand,
 } from './deckInsights';
-import type { DecksSeedPayload, ScryfallSnapshot } from '../schema/deckSchema';
+import type {
+  CardGuidesSeedPayload,
+  DecksSeedPayload,
+  InventorySeedPayload,
+  ScryfallSnapshot,
+} from '../schema/deckSchema';
 
 const DECKS_SEED = decksSeedRaw as unknown as DecksSeedPayload;
 const SCRYFALL = scryfallSnapshotRaw as unknown as ScryfallSnapshot;
+const INVENTORY = inventorySeedRaw as unknown as InventorySeedPayload;
+const CARD_GUIDES = cardGuidesSeedRaw as unknown as CardGuidesSeedPayload;
+const BASIC_LANDS = new Set(['Plains', 'Island', 'Swamp', 'Mountain', 'Forest']);
 
 describe('deckInsights & data grounding', () => {
   it('contains exactly 9 paper decks and excludes all 3 June MTGA decks', () => {
@@ -232,5 +243,84 @@ describe('deckInsights & data grounding', () => {
     expect(PILOTING_GUIDES_BY_ID.rakdosmidrange.tablePoliticsNote).toBeUndefined();
     expect(PILOTING_GUIDES_BY_ID.araumi.tutors).toEqual([]);
     expect(JSON.stringify(PILOTING_GUIDES_BY_ID.araumi)).toContain('{1}{U}{B}');
+  });
+
+  it('provides offline plain-English definitions and MTG Wiki explainer links for every deck keyword', () => {
+    const uniqueKeywords = new Set<string>();
+    for (const deck of DECKS_SEED.decks) {
+      const pool = deck.commander
+        ? [deck.commander, ...deck.cards, ...deck.sideboard]
+        : [...deck.cards, ...deck.sideboard];
+      for (const card of pool) {
+        for (const kw of card.keywords) {
+          uniqueKeywords.add(kw);
+        }
+      }
+    }
+    expect(uniqueKeywords.size).toBeGreaterThanOrEqual(70);
+    for (const kw of uniqueKeywords) {
+      expect(KEYWORD_GLOSSARY[kw], `Missing glossary entry for "${kw}"`).toBeDefined();
+      const entry = getKeywordEntry(kw);
+      expect(entry.summary.length).toBeGreaterThan(15);
+      expect(entry.url.startsWith('https://mtg.wiki/page/')).toBe(true);
+    }
+  });
+
+  it('ships clean, proxy-free, MTGA-free collection inventory reconciled with the 9 paper decks', () => {
+    expect(INVENTORY.cards.length).toBeGreaterThan(600);
+    expect(INVENTORY.stats.uniqueCards).toBe(INVENTORY.cards.length);
+    const mtgaIds = new Set(['aclazotzcontrol', 'tchallabrawl', 'yawgmothbrawl']);
+    const seenKeys = new Set<string>();
+    for (const card of INVENTORY.cards) {
+      expect(seenKeys.has(card.cardKey), `Duplicate inventory key: ${card.cardKey}`).toBe(false);
+      seenKeys.add(card.cardKey);
+      expect(card.ownedQty).toBe(card.inDecksQty + card.spareQty);
+      expect(card.spareQty).toBeGreaterThanOrEqual(0);
+      const rawObj = card as unknown as Record<string, unknown>;
+      for (const forbidden of ['Order 1', 'Order 2 Part 1', 'Order 2 Part 2', 'Real Qty']) {
+        expect(rawObj[forbidden]).toBeUndefined();
+      }
+      for (const asgn of card.assignedDecks) {
+        expect(mtgaIds.has(asgn.deckId.toLowerCase())).toBe(false);
+      }
+    }
+    const solRing = INVENTORY.cards.find((c) => c.cardKey === 'sol ring');
+    expect(solRing).toBeDefined();
+    expect(solRing!.assignedDecks.length).toBeGreaterThanOrEqual(5);
+  });
+
+  it('covers 100% of non-basic cards and special lands across all 9 decks in cardGuides.seed.json', () => {
+    const rawGuides = JSON.stringify(CARD_GUIDES);
+    for (const badChar of ['\u2018', '\u2019', '\u201c', '\u201d', '\u2014', '\u2013']) {
+      expect(rawGuides).not.toContain(badChar);
+    }
+    let totalSpecialLands = 0;
+    for (const deck of DECKS_SEED.decks) {
+      const dg = CARD_GUIDES.decks[deck.id];
+      expect(dg, `Missing card guide for ${deck.id}`).toBeDefined();
+      expect(dg.manaBaseSummary.length).toBeGreaterThan(20);
+      const pool = deck.commander
+        ? [deck.commander, ...deck.cards, ...deck.sideboard]
+        : [...deck.cards, ...deck.sideboard];
+      const expected = new Map<string, (typeof pool)[number]>();
+      for (const c of pool) {
+        if (BASIC_LANDS.has(c.name)) continue;
+        expected.set(normalizeLookupKey(c.name), c);
+      }
+      for (const [key, card] of expected.entries()) {
+        const entry = dg.entries[key];
+        expect(entry, `${deck.id}: missing card guide for "${card.name}"`).toBeDefined();
+        expect(entry.purpose.length).toBeGreaterThan(15);
+        if (card.typeLine.includes('Land') && card.zone !== 'sideboard') {
+          expect(entry.category).toBe('special_land');
+          expect((entry.playTip ?? '').length, `${deck.id}: missing playTip on land "${card.name}"`).toBeGreaterThan(15);
+          totalSpecialLands += 1;
+        }
+      }
+      for (const key of Object.keys(dg.entries)) {
+        expect(expected.has(key), `${deck.id}: unknown card guide key "${key}"`).toBe(true);
+      }
+    }
+    expect(totalSpecialLands).toBeGreaterThanOrEqual(200);
   });
 });

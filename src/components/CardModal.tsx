@@ -1,16 +1,25 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ExternalLink, RefreshCw, X } from 'lucide-react';
-import type { ScryfallCard } from '../schema/deckSchema';
+import { Compass, ExternalLink, RefreshCw, X } from 'lucide-react';
+import type { CardGuideEntry, ScryfallCard } from '../schema/deckSchema';
 import { ManaCostPips, ManaText } from './ManaPips';
 
 interface CardModalProps {
   cardName: string | null;
   cardData: ScryfallCard | null;
   roles?: string[];
+  deckName?: string;
+  deckGuideEntry?: CardGuideEntry | null;
   onClose: () => void;
 }
 
-export const CardModal: React.FC<CardModalProps> = ({ cardName, cardData, roles = [], onClose }) => {
+export const CardModal: React.FC<CardModalProps> = ({
+  cardName,
+  cardData,
+  roles = [],
+  deckName,
+  deckGuideEntry,
+  onClose,
+}) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [faceIndex, setFaceIndex] = useState(0);
 
@@ -94,6 +103,26 @@ export const CardModal: React.FC<CardModalProps> = ({ cardName, cardData, roles 
           <div className="rounded-xl border border-slate-700/70 bg-obsidian/70 p-3 text-sm leading-relaxed text-slate-200 whitespace-pre-line">
             <ManaText text={displayOracle} />
           </div>
+
+          {deckGuideEntry && (
+            <div className="mt-3 rounded-xl border border-gold-500/30 bg-gold-500/10 p-3 text-xs leading-relaxed text-amber-50">
+              <div className="mb-1 flex items-center gap-1.5 font-semibold text-gold-400">
+                <Compass className="h-3.5 w-3.5" aria-hidden="true" />
+                Role in {deckName || 'this deck'}
+              </div>
+              <p className="text-slate-100">
+                <ManaText text={deckGuideEntry.purpose} />
+              </p>
+              {deckGuideEntry.playTip && (
+                <p className="mt-1.5 border-t border-gold-500/20 pt-1.5 text-amber-200">
+                  <strong className="text-gold-400">
+                    {deckGuideEntry.category === 'special_land' ? 'When & how to play:' : 'Play tip:'}
+                  </strong>{' '}
+                  <ManaText text={deckGuideEntry.playTip} />
+                </p>
+              )}
+            </div>
+          )}
 
           <div className="mt-3 flex flex-wrap items-center gap-1.5">
             {cardData?.setCode && (

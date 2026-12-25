@@ -1,10 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import {
   AlertTriangle,
-  CheckCircle2,
   Crown,
   Flame,
-  Package,
   ShieldAlert,
   Sparkles,
   Target,
@@ -59,14 +57,9 @@ export const DeckOverviewTab: React.FC<DeckOverviewTabProps> = ({
   }, [deck.id]);
 
   const landCount = countDeckCards(deck.cards.filter(isLandCard));
-
-  const toggleUpgradeApplied = (cardKey: string) => {
-    const exists = meta.appliedUpgradeKeys.includes(cardKey);
-    const nextKeys = exists
-      ? meta.appliedUpgradeKeys.filter((k) => k !== cardKey)
-      : [...meta.appliedUpgradeKeys, cardKey];
-    onUpdateMeta({ ...meta, appliedUpgradeKeys: nextKeys });
-  };
+  const visibleHousekeepingAlerts = deck.housekeepingAlerts.filter(
+    (alert) => !(deck.validation.liveScryfallBans.length > 0 && /banned/i.test(alert.alertType)),
+  );
 
   return (
     <div className="space-y-4">
@@ -120,12 +113,12 @@ export const DeckOverviewTab: React.FC<DeckOverviewTabProps> = ({
         </button>
       )}
 
-      {/* Housekeeping / Ban Alerts */}
-      {(deck.housekeepingAlerts.length > 0 || deck.validation.liveScryfallBans.length > 0) && (
+      {/* Deck Alerts */}
+      {(visibleHousekeepingAlerts.length > 0 || deck.validation.liveScryfallBans.length > 0) && (
         <section className="rounded-xl border border-amber-500/40 bg-amber-950/25 p-4">
           <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-amber-300">
             <ShieldAlert className="h-4 w-4 shrink-0" />
-            Deck Alerts & Print-List Fixes
+            Deck Alerts
           </div>
           <div className="space-y-2 text-xs leading-relaxed text-amber-100/90">
             {deck.validation.liveScryfallBans.length > 0 && (
@@ -144,7 +137,7 @@ export const DeckOverviewTab: React.FC<DeckOverviewTabProps> = ({
                 ))}
               </div>
             )}
-            {deck.housekeepingAlerts.map((alert, idx) => (
+            {visibleHousekeepingAlerts.map((alert, idx) => (
               <p key={idx}>
                 <span className="font-semibold text-amber-300">{alert.alertType}:</span> {alert.message}
               </p>
@@ -239,85 +232,13 @@ export const DeckOverviewTab: React.FC<DeckOverviewTabProps> = ({
         </div>
       </section>
 
-      {/* Pending Print-List Buffs */}
-      {deck.pendingUpgrades.length > 0 && (
-        <section className="rounded-xl border border-emerald-500/30 bg-slatecard p-4">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-sm font-semibold text-emerald-300">
-              <Package className="h-4 w-4" />
-              Pending Print-List Buffs ({deck.pendingUpgrades.length})
-            </div>
-            <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-slate-300">
-              <input
-                type="checkbox"
-                checked={meta.previewUpgradesEnabled}
-                onChange={(e) => onUpdateMeta({ ...meta, previewUpgradesEnabled: e.target.checked })}
-                className="h-4 w-4 rounded accent-emerald-500"
-              />
-              Preview upgraded list
-            </label>
-          </div>
-          <div className="space-y-2">
-            {deck.pendingUpgrades.map((up) => {
-              const applied = meta.appliedUpgradeKeys.includes(up.cardKey);
-              return (
-                <div
-                  key={up.cardKey}
-                  className={`rounded-lg border p-3 text-xs ${
-                    applied
-                      ? 'border-emerald-500/40 bg-emerald-950/20'
-                      : 'border-slate-800 bg-obsidian/60'
-                  }`}
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="font-mono text-emerald-400">+{up.qty}</span>
-                      <button
-                        type="button"
-                        onClick={() => onOpenCard(up.cardName)}
-                        className="font-semibold text-slate-100 underline decoration-slate-600 hover:text-gold-400"
-                      >
-                        {up.cardName}
-                      </button>
-                      {up.suggestedCut && (
-                        <span className="text-slate-400">
-                          (replaces <span className="text-rose-300">{up.suggestedCut}</span>)
-                        </span>
-                      )}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => toggleUpgradeApplied(up.cardKey)}
-                      className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-medium ${
-                        applied
-                          ? 'border-emerald-500/50 bg-emerald-500/20 text-emerald-300'
-                          : 'border-slate-700 bg-panel text-slate-300 hover:border-emerald-500/40'
-                      }`}
-                    >
-                      <CheckCircle2 className="h-3 w-3" />
-                      {applied ? 'Swapped In' : 'Mark Swapped'}
-                    </button>
-                  </div>
-                  <p className="mt-1 text-slate-300">
-                    <ManaText text={up.reason} />
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
       {/* Editable Deck Ratings */}
       <section className="rounded-xl border border-slate-800 bg-slatecard p-4">
         <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
           <div>
             <h4 className="text-sm font-semibold text-gold-400">Deck Ratings (Editable)</h4>
             <p className="mt-0.5 text-[11px] text-slate-400">
-              Scored within {deck.format}
-              {deck.pendingUpgrades.length > 0
-                ? ' for the current list (before pending print-list buffs).'
-                : '.'}
+              Scored within {deck.format}.
             </p>
           </div>
           {meta.ratingsOverride && Object.keys(meta.ratingsOverride).length > 0 && (

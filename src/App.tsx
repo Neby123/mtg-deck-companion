@@ -6,17 +6,23 @@ import {
   BookOpen,
   Compass,
   Dices,
+  FileText,
   Filter,
   Layers,
   List,
+  PackageSearch,
   ShieldCheck,
   Sparkles,
   Swords,
 } from 'lucide-react';
 import decksSeedRaw from './data/decks.seed.json';
 import scryfallSnapshotRaw from './data/scryfall.snapshot.json';
+import inventorySeedRaw from './data/inventory.seed.json';
+import cardGuidesSeedRaw from './data/cardGuides.seed.json';
 import { PILOTING_GUIDES_BY_ID } from './data/pilotingGuides.seed';
 import { BackupDialog } from './components/BackupDialog';
+import { CardFinderView } from './components/CardFinderView';
+import { CardGuideTab } from './components/CardGuideTab';
 import { CardListTab } from './components/CardListTab';
 import { CardModal } from './components/CardModal';
 import { DeckOverviewTab } from './components/DeckOverviewTab';
@@ -38,11 +44,14 @@ import {
   savePilotingMeta,
   type PersistenceStatus,
 } from './db/database';
-import { applyPendingUpgrades, getDeckCoverCard, normalizeLookupKey } from './lib/deckInsights';
+import { getDeckCoverCard, normalizeLookupKey } from './lib/deckInsights';
 import type {
+  CardGuidesSeedPayload,
   DecksSeedPayload,
   GameLogEntry,
+  InventorySeedPayload,
   NormalizedDeck,
+  ScryfallCard,
   ScryfallSnapshot,
   UserPilotingMeta,
 } from './schema/deckSchema';
@@ -50,12 +59,16 @@ import { createSyncAdapter } from './sync/supabaseAdapter';
 
 const DECKS_SEED = decksSeedRaw as unknown as DecksSeedPayload;
 const SCRYFALL_SNAPSHOT = scryfallSnapshotRaw as unknown as ScryfallSnapshot;
+const INVENTORY_SEED = inventorySeedRaw as unknown as InventorySeedPayload;
+const CARD_GUIDES_SEED = cardGuidesSeedRaw as unknown as CardGuidesSeedPayload;
 
-type TabKey = 'overview' | 'mechanics' | 'hands' | 'tutors' | 'insights' | 'cards' | 'tracker';
+type TabKey = 'overview' | 'card_guide' | 'mechanics' | 'hands' | 'tutors' | 'insights' | 'cards' | 'tracker';
 type SortKey = 'name' | 'rating' | 'cmc';
+type LibraryView = 'decks' | 'finder';
 
 const TABS: { key: TabKey; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { key: 'overview', label: 'Play Guide', icon: Sparkles },
+  { key: 'card_guide', label: 'Card Guide', icon: FileText },
   { key: 'mechanics', label: 'Mechanics', icon: BookOpen },
   { key: 'hands', label: 'Hands', icon: Dices },
   { key: 'tutors', label: 'Tutors', icon: Compass },
@@ -73,6 +86,7 @@ interface HistoryNavState {
 export const App: React.FC = () => {
   const syncAdapter = useMemo(() => createSyncAdapter(), []);
   const [selectedDeckId, setSelectedDeckId] = useState<string | null>(null);
+  const [libraryView, setLibraryView] = useState<LibraryView>('decks');
   const [activeTab, setActiveTab] = useState<TabKey>('overview');
   const [paperFilter, setPaperFilter] = useState<'all' | 'owned' | 'print_list'>('all');
   const [sortBy, setSortBy] = useState<SortKey>('name');
@@ -88,6 +102,7 @@ export const App: React.FC = () => {
 
   const [modalCardName, setModalCardName] = useState<string | null>(null);
   const [modalCardRoles, setModalCardRoles] = useState<string[]>([]);
+  const [modalFallbackCard, setModalFallbackCard] = useState<ScryfallCard | null>(null);
   const [toastError, setToastError] = useState<string | null>(null);
   const metaSaveSeqRef = useRef<Record<string, number>>({});
   const fromPopStateRef = useRef(false);
@@ -263,23 +278,10 @@ export const App: React.FC = () => {
     [rawSelectedDeck, metaMap],
   );
 
-  const activeDeck: NormalizedDeck | null = useMemo(() => {
-    if (!rawSelectedDeck || !selectedMeta) return null;
-    if (selectedMeta.previewUpgradesEnabled) {
-      return applyPendingUpgrades(rawSelectedDeck, SCRYFALL_SNAPSHOT.cards);
-    }
-    if (selectedMeta.appliedUpgradeKeys.length > 0) {
-      return applyPendingUpgrades(
-        rawSelectedDeck,
-        SCRYFALL_SNAPSHOT.cards,
-        new Set(selectedMeta.appliedUpgradeKeys),
-      );
-    }
-    return rawSelectedDeck;
-  }, [rawSelectedDeck, selectedMeta]);
+  const activeDeck: NormalizedDeck | null = rawSelectedDeck;
 
   const openCard = useCallback(
-    (cardName: string, roles: string[] = []) => {
+    (cardName: string, roles: string[] = [], fallbackCard?: ScryfallCard) => {
       let resolvedRoles = roles;
       if (resolvedRoles.length === 0 && activeDeck) {
         const k = normalizeLookupKey(cardName);
@@ -297,6 +299,7 @@ export const App: React.FC = () => {
       }
       setModalCardName(cardName);
       setModalCardRoles(resolvedRoles);
+      setModalFallbackCard(fallbackCard ?? null);
       pushNavHistory({ view: 'card', deckId: selectedDeckId, cardName });
     },
     [activeDeck, pushNavHistory, selectedDeckId],
@@ -304,6 +307,7 @@ export const App: React.FC = () => {
 
   const closeCard = useCallback(() => {
     setModalCardName(null);
+    setModalFallbackCard(null);
     if (typeof window !== 'undefined' && (window.history.state as Partial<HistoryNavState> | null)?.view === 'card') {
       window.history.back();
     }
@@ -312,6 +316,9 @@ export const App: React.FC = () => {
   const handleSelectTab = (key: TabKey) => {
     setActiveTab(key);
     tabButtonRefs.current[key]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    if (typeof window !== 'undefined' && window.scrollY > 80) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
   };
 
   const handleJumpToRole = useCallback((role: string) => {
@@ -327,9 +334,22 @@ export const App: React.FC = () => {
     return (
       SCRYFALL_SNAPSHOT.cards[key] ??
       SCRYFALL_SNAPSHOT.cards[normalizeLookupKey(modalCardName.split(' // ')[0])] ??
+      modalFallbackCard ??
       null
     );
-  }, [modalCardName]);
+  }, [modalCardName, modalFallbackCard]);
+
+  const selectedCardGuide = rawSelectedDeck ? CARD_GUIDES_SEED.decks[rawSelectedDeck.id] ?? null : null;
+
+  const modalDeckGuideEntry = useMemo(() => {
+    if (!modalCardName || !selectedCardGuide) return null;
+    const key = normalizeLookupKey(modalCardName);
+    return (
+      selectedCardGuide.entries[key] ??
+      selectedCardGuide.entries[normalizeLookupKey(modalCardName.split(' // ')[0])] ??
+      null
+    );
+  }, [modalCardName, selectedCardGuide]);
 
   const { ownedCount, printListCount } = useMemo(() => {
     let owned = 0;
@@ -431,8 +451,46 @@ export const App: React.FC = () => {
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-4 pb-10">
         {!rawSelectedDeck || !activeDeck || !selectedMeta || !selectedGuide ? (
           <div className="space-y-4">
-            {/* Filter & Sort Controls */}
-            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+            {/* Top Library View Switcher: Decks | Card Finder */}
+            <div className="flex flex-wrap items-center gap-2 border-b border-slate-800/80 pb-3">
+              <button
+                type="button"
+                onClick={() => setLibraryView('decks')}
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
+                  libraryView === 'decks'
+                    ? 'border-gold-500/60 bg-gold-500/15 text-gold-400'
+                    : 'border-slate-800 bg-slatecard text-slate-300 hover:border-slate-600'
+                }`}
+              >
+                <Layers className="h-3.5 w-3.5" />
+                Decks ({DECKS_SEED.deckCount})
+              </button>
+              <button
+                type="button"
+                onClick={() => setLibraryView('finder')}
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
+                  libraryView === 'finder'
+                    ? 'border-gold-500/60 bg-gold-500/15 text-gold-400'
+                    : 'border-slate-800 bg-slatecard text-slate-300 hover:border-slate-600'
+                }`}
+              >
+                <PackageSearch className="h-3.5 w-3.5" />
+                Card Finder ({INVENTORY_SEED.stats.uniqueCards})
+              </button>
+            </div>
+
+            {libraryView === 'finder' ? (
+              <CardFinderView
+                inventory={INVENTORY_SEED}
+                decks={DECKS_SEED.decks}
+                scryfallMap={SCRYFALL_SNAPSHOT.cards}
+                onOpenCard={(name, fallback) => openCard(name, [], fallback)}
+                onSelectDeck={selectDeck}
+              />
+            ) : (
+              <>
+                {/* Filter & Sort Controls */}
+                <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap items-center gap-1.5 text-xs">
                 <Filter className="mr-0.5 h-3.5 w-3.5 text-slate-400" />
                 {([
@@ -571,6 +629,8 @@ export const App: React.FC = () => {
                 })}
               </div>
             </div>
+              </>
+            )}
           </div>
         ) : (
           <div className="space-y-4">
@@ -602,12 +662,6 @@ export const App: React.FC = () => {
               ))}
             </nav>
 
-            {selectedMeta.previewUpgradesEnabled && (
-              <div className="rounded-lg border border-emerald-500/35 bg-emerald-950/25 px-3 py-2 text-xs text-emerald-200">
-                Previewing <strong>all {rawSelectedDeck.pendingUpgrades.length} pending print-list buffs</strong> applied onto this decklist (non-destructive).
-              </div>
-            )}
-
             {activeTab === 'overview' && (
               <DeckOverviewTab
                 deck={activeDeck}
@@ -616,6 +670,14 @@ export const App: React.FC = () => {
                 scryfallMap={SCRYFALL_SNAPSHOT.cards}
                 onUpdateMeta={handleUpdateMeta}
                 onOpenCard={(name) => openCard(name)}
+              />
+            )}
+            {activeTab === 'card_guide' && selectedCardGuide && (
+              <CardGuideTab
+                deck={activeDeck}
+                cardGuide={selectedCardGuide}
+                scryfallMap={SCRYFALL_SNAPSHOT.cards}
+                onOpenCard={openCard}
               />
             )}
             {activeTab === 'mechanics' && (
@@ -673,6 +735,8 @@ export const App: React.FC = () => {
         cardName={modalCardName}
         cardData={modalCardData}
         roles={modalCardRoles}
+        deckName={rawSelectedDeck?.name}
+        deckGuideEntry={modalDeckGuideEntry}
         onClose={closeCard}
       />
 

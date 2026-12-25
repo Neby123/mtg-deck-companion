@@ -233,3 +233,70 @@ export interface BackupBundle {
   pilotingMeta: UserPilotingMeta[];
   gameLogs: GameLogEntry[];
 }
+
+export interface InventoryDeckAssignment {
+  deckId: string;
+  deckName: string;
+  qty: number;
+  zone: 'commander' | 'main' | 'sideboard';
+  paperStatus: PaperStatus;
+}
+
+export interface InventoryCard {
+  name: string;
+  cardKey: string;
+  ownedQty: number;
+  inDecksQty: number;
+  spareQty: number;
+  printListQty: number;
+  manaCost: string;
+  typeLine: string;
+  colors: string[];
+  rarity: string;
+  setName: string;
+  assignedDecks: InventoryDeckAssignment[];
+}
+
+export interface InventorySeedPayload {
+  schemaVersion: number;
+  generatedAt: string;
+  stats: {
+    uniqueCards: number;
+    totalOwnedCopies: number;
+    assignedCopies: number;
+    spareCopies: number;
+    printListOnlyCards: number;
+  };
+  cards: InventoryCard[];
+}
+
+export type CardGuideCategory =
+  | 'commander'
+  | 'special_land'
+  | 'ramp_fixing'
+  | 'draw_advantage'
+  | 'tutor'
+  | 'engine_synergy'
+  | 'interaction_protection'
+  | 'finisher_threat'
+  | 'sideboard';
+
+export interface CardGuideEntry {
+  cardName: string;
+  category: CardGuideCategory;
+  purpose: string;
+  playTip?: string;
+}
+
+export interface DeckCardGuide {
+  deckId: string;
+  manaBaseSummary: string;
+  entries: Record<string, CardGuideEntry>;
+}
+
+export interface CardGuidesSeedPayload {
+  schemaVersion: number;
+  generatedAt: string;
+  totalEntries: number;
+  decks: Record<string, DeckCardGuide>;
+}
